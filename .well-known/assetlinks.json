@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.kiboklee.livefitai",
+        "sha256_cert_fingerprints": ["8B:18:2C:4E:2D:9C:C8:56:AB:15:8A:51:63:25:CB:FA:A4:DD:7D:35:5D:84:31:60:70:6A:69:00:A9:D9:6D:A5"]
+      }
+    }]
