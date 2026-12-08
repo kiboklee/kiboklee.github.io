@@ -57,6 +57,8 @@
     min-height:100vh;
     line-height:1.6;
     letter-spacing:-0.01em;
+    word-break:keep-all;          /* 한글 단어 중간에서 줄바꿈되지 않도록 */
+    overflow-wrap:break-word;
   }
   .page{max-width:470px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom))}
 
@@ -111,7 +113,7 @@
   .ico svg{width:21px;height:21px;stroke:var(--gold-soft);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .txt{flex:1 1 auto;min-width:0}
   .t{display:block;font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
-  .s{display:block;margin-top:3px;font-size:12.5px;color:var(--text-dim);line-height:1.45}
+  .s{display:block;margin-top:3px;font-size:12.5px;color:var(--text-dim);line-height:1.45;text-wrap:balance}
   .chev{flex:0 0 16px;opacity:.5}
   .chev svg{width:16px;height:16px;stroke:var(--gold-soft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
