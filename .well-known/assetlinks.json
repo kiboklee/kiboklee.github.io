@@ -13,4 +13,12 @@
         "package_name": "io.github.kiboklee.coloringbook",
         "sha256_cert_fingerprints": ["E2:65:60:44:C3:4D:C4:59:14:EA:EE:D6:50:16:F3:41:1D:5F:2C:C6:0E:F7:51:22:A7:E7:BA:1E:91:8E:26:41"]
       }
+    },
+    {
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.kiboklee.procurementquiz",
+        "sha256_cert_fingerprints": ["10:4C:CC:56:5E:71:F9:A2:66:A3:00:6E:EA:35:F0:51:5D:19:87:EB:33:B6:F2:C3:EC:B0:69:F8:2F:57:2E:6A"]
+      }
     }]
