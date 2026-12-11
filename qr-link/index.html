@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이기복 · 단축 URL &amp; QR 스튜디오</title>
+<meta name="description" content="긴 주소는 짧게, 연결은 3초 만에. 단축 주소·고해상도 QR·묶음 링크 페이지를 한 화면에서 만드는 이기복 님 전용 링크 스튜디오.">
+<meta name="theme-color" content="#1F6E58">
+<meta property="og:title" content="이기복 · 단축 URL & QR 스튜디오">
+<meta property="og:description" content="단축 주소 · 1024px 고해상도 QR · 묶음 링크 페이지를 무료로.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <path d="M9.5 14.5 14.5 9.5"/><path d="M11 7.5 12.8 5.7a3.8 3.8 0 0 1 5.4 5.4L16.4 13"/>
+          <path d="M13 16.5 11.2 18.3a3.8 3.8 0 0 1-5.4-5.4L7.6 11"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-name">이기복</span>
+        <span class="brand-sub">단축 URL &amp; QR STUDIO</span>
+      </span>
+    </a>
+    <span class="top-chip"><i></i>무료 · 로그인 없이 바로</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Link &amp; QR Studio</p>
+      <h1 class="hero-title">긴 주소는 짧게,<br>연결은 <em>3초</em> 만에.</h1>
+      <p class="hero-lead">
+        강의 슬라이드, 현수막, 유인물에 주소를 불러 줄 필요 없이
+        <b>QR 한 장</b>이면 됩니다. 단축 주소와 <b>인쇄용 고해상도 QR</b>,
+        <b>링크 여러 개를 담은 묶음 페이지</b>까지 한 화면에서 만드세요.
+      </p>
+      <ul class="feature-list">
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>1024px 고해상도 QR</b> — 슬라이드·인쇄물에 또렷하게, 여백까지 계산한 선명한 PNG</span></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>QR 하나로 링크 여러 개</b> — 설문·자료실·오픈채팅을 버튼 목록 한 페이지에</span></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>만료일 · 비밀번호</b> — 공개 시점과 볼 사람을 정할 수 있습니다</span></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>생성 기록</b> — 만든 링크·메모를 이 브라우저에 저장, 원클릭 복사</span></li>
+      </ul>
+      <p class="hero-note">
+        서버 없이 브라우저에서 바로 생성
+        <span class="dot-sep"></span> 설치 없음
+        <span class="dot-sep"></span> 휴대폰에서도 동일하게
+      </p>
+    </div>
+
+    <div class="card" id="studio">
+      <div class="card-head">
+        <h2 class="card-title">링크 만들기</h2>
+        <span class="card-badge">FREE</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="생성 종류">
+        <button class="tab" role="tab" id="tab-single" aria-selected="true" aria-controls="pane-single" data-pane="single">단일 링크</button>
+        <button class="tab" role="tab" id="tab-bundle" aria-selected="false" aria-controls="pane-bundle" data-pane="bundle">묶음 페이지</button>
+      </div>
+
+      <!-- 단일 링크 -->
+      <form class="pane active" id="pane-single" role="tabpanel" aria-labelledby="tab-single" novalidate>
+        <div class="field">
+          <label for="s-url">원본 URL <span class="req">*</span></label>
+          <input class="input" id="s-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/아주-긴-주소">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="s-exp">만료일 <span class="opt">(선택)</span></label>
+            <select class="select" id="s-exp">
+              <option value="none">무기한</option>
+              <option value="7">7일 후</option>
+              <option value="30">30일 후</option>
+              <option value="90">90일 후</option>
+              <option value="custom">직접 지정</option>
+            </select>
+          </div>
+          <div class="field" id="s-date-wrap" hidden>
+            <label for="s-date">만료 날짜</label>
+            <input class="input" id="s-date" type="date">
+          </div>
+          <div class="field">
+            <label for="s-memo">메모 <span class="opt">(선택)</span></label>
+            <input class="input" id="s-memo" type="text" maxlength="60" placeholder="예) 12월 강의 설문">
+          </div>
+        </div>
+
+        <button class="adv-toggle" type="button" aria-expanded="false" aria-controls="s-adv">
+          <span>비밀번호 잠금 <span class="opt">(선택)</span></span>
+          <svg class="chev" width="11" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+        </button>
+        <div class="adv-body" id="s-adv">
+          <div class="field" style="margin-bottom:0">
+            <label for="s-pw">비밀번호 <span class="opt">4자 이상</span></label>
+            <input class="input" id="s-pw" type="text" autocomplete="off" placeholder="아는 사람만 열람">
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3z"/><path d="M15 15h3v3h-3zM21 15v3M15 21h6"/></svg>
+          단축 URL + QR 생성
+        </button>
+        <p class="form-note">단축 주소는 is.gd 를 거쳐 만들어지며, QR에는 그 짧은 주소가 담깁니다.</p>
+      </form>
+
+      <!-- 묶음 페이지 -->
+      <form class="pane" id="pane-bundle" role="tabpanel" aria-labelledby="tab-bundle" novalidate>
+        <div class="field">
+          <label for="b-title">페이지 제목 <span class="req">*</span></label>
+          <input class="input" id="b-title" type="text" maxlength="50" placeholder="예) 12월 AI 강의 자료실">
+        </div>
+        <div class="field">
+          <label for="b-desc">간단한 소개 <span class="opt">(선택)</span></label>
+          <textarea class="textarea" id="b-desc" maxlength="160" placeholder="예) 오늘 강의에서 쓸 자료와 설문입니다. 순서대로 눌러 주세요."></textarea>
+        </div>
+        <div class="field">
+          <span class="field-label">링크 <span class="opt">(최대 10개)</span></span>
+          <div class="links-editor" id="b-links"></div>
+          <button class="add-link" type="button" id="b-add">+ 링크 추가</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="b-exp">만료일 <span class="opt">(선택)</span></label>
+            <select class="select" id="b-exp">
+              <option value="none">무기한</option>
+              <option value="7">7일 후</option>
+              <option value="30">30일 후</option>
+              <option value="90">90일 후</option>
+              <option value="custom">직접 지정</option>
+            </select>
+          </div>
+          <div class="field" id="b-date-wrap" hidden>
+            <label for="b-date">만료 날짜</label>
+            <input class="input" id="b-date" type="date">
+          </div>
+        </div>
+
+        <button class="adv-toggle" type="button" aria-expanded="false" aria-controls="b-adv">
+          <span>비밀번호 잠금 <span class="opt">(선택)</span></span>
+          <svg class="chev" width="11" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+        </button>
+        <div class="adv-body" id="b-adv">
+          <div class="field" style="margin-bottom:0">
+            <label for="b-pw">비밀번호 <span class="opt">4자 이상</span></label>
+            <input class="input" id="b-pw" type="text" autocomplete="off" placeholder="수강생에게만 알려 줄 번호">
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3z"/><path d="M15 15h3v3h-3zM21 15v3M15 21h6"/></svg>
+          묶음 URL + QR 생성
+        </button>
+        <p class="form-note">버튼 목록 페이지가 만들어지고, 그 주소 하나로 QR을 만듭니다.</p>
+      </form>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="records" id="records">
+    <div class="section-head">
+      <div>
+        <h2>내 생성 기록 <span class="count-badge" id="rec-count">0</span></h2>
+        <p class="section-sub">이 브라우저에만 저장됩니다. QR 다시 보기·복사·삭제가 가능합니다.</p>
+      </div>
+      <button class="icon-btn" type="button" id="rec-clear" hidden>전체 삭제</button>
+    </div>
+    <div id="rec-body"></div>
+  </section>
+</main>
+
+<footer class="site-foot wrap">
+  <div class="foot-brand">
+    <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9.5 14.5 14.5 9.5"/><path d="M11 7.5 12.8 5.7a3.8 3.8 0 0 1 5.4 5.4L16.4 13"/><path d="M13 16.5 11.2 18.3a3.8 3.8 0 0 1-5.4-5.4L7.6 11"/></svg></span>
+    <span>© 2026 <b>이기복</b></span>
+  </div>
+  <div>단축 URL &amp; QR 스튜디오</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+  <div class="modal-card">
+    <h3 id="qr-modal-title">QR 코드</h3>
+    <p id="qr-modal-sub">인쇄·슬라이드용으로 내려받으세요.</p>
+    <div class="modal-qr"><canvas id="qr-modal-canvas" width="512" height="512"></canvas></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" type="button" id="qr-modal-1024">PNG 1024</button>
+      <button class="btn-ghost solid" type="button" id="qr-modal-2048">PNG 2048</button>
+    </div>
+    <button class="modal-close" type="button" id="qr-modal-close">닫기</button>
+  </div>
+</div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="assets/codec.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
