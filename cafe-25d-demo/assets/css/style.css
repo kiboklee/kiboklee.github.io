@@ -473,12 +473,12 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
   box-shadow:0 34px 50px -30px rgba(23,17,13,.6);
 }
 .stamp{
-  position:absolute;left:-22px;top:18px;width:112px;height:112px;
+  position:absolute;left:-14px;top:16px;width:108px;height:108px;
   display:grid;place-items:center;
   border-radius:50%;
   background:radial-gradient(circle at 32% 26%,#fdfaf4,#f3e7d5 70%,#ebdcc6);
-  border:1px solid rgba(154,98,56,.3);
-  box-shadow:0 22px 34px -18px rgba(23,17,13,.55),inset 0 0 0 5px rgba(253,250,244,.65);
+  border:1px solid rgba(154,98,56,.38);
+  box-shadow:0 22px 34px -16px rgba(23,17,13,.6),inset 0 0 0 5px rgba(253,250,244,.7);
   color:var(--caramel);
   animation:spin 34s linear infinite;
   z-index:3;
