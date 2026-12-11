@@ -171,7 +171,8 @@
     var body = $('#rec-body');
     var count = $('#rec-count');
     count.textContent = records.length;
-    $('#rec-clear').hidden = records.length === 0;
+    var clearBtn = $('#rec-clear');
+    if (clearBtn) clearBtn.style.display = records.length ? '' : 'none';
 
     if (!records.length) {
       body.innerHTML = '<div class="rec-empty"><b>아직 만든 링크가 없습니다</b>왼쪽(휴대폰은 위쪽)에서 첫 링크를 만들어 보세요. 만든 링크는 여기에 차곡차곡 쌓입니다.</div>';
