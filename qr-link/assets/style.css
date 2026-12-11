@@ -135,9 +135,7 @@ h1.hero-title em {
   white-space: nowrap;
 }
 h1.hero-title em {
-  background: linear-gradient(180deg, transparent 68%, rgba(31, 110, 88, .16) 68%);
-  padding: 0 .04em;
-  border-radius: 2px;
+  padding: 0 .02em;
 }
 
 .hero-lead {
@@ -460,9 +458,13 @@ form.pane.active { display: block; animation: fade .22s ease; }
 .pill.warn { background: #FDF3E7; color: #9A6B22; }
 
 .result-actions {
-  display: flex; flex-wrap: wrap; gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
   margin-top: 12px;
 }
+.result-actions .btn-ghost { justify-content: center; }
+.btn-ghost.wide { width: 100%; justify-content: center; margin-top: 6px; }
 .btn-ghost {
   border: 1px solid var(--line);
   background: #fff;

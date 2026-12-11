@@ -324,7 +324,8 @@
           '<div class="result-actions">' +
             '<button class="btn-ghost solid" type="button" id="res-dl1024"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19h15"/></svg>PNG 1024</button>' +
             '<button class="btn-ghost" type="button" id="res-dl2048">PNG 2048</button>' +
-            '<button class="btn-ghost" type="button" id="res-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>열어 보기</button>' +
+          '</div>' +
+          '<button class="btn-ghost wide" type="button" id="res-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>열어 보기</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
