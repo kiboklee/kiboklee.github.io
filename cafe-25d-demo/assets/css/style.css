@@ -324,10 +324,23 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
   .hero__cta .btn{width:100%}
   .map__poi,.map__road--v{display:none}
 }
-@media (max-height:620px){
-  .hero{min-height:auto;padding-top:calc(var(--head-h) + 30px);padding-bottom:40px}
+@media (max-height:660px) and (min-width:900px){
+  .hero{min-height:100svh;padding-top:calc(var(--head-h) + 18px);padding-bottom:30px}
+  .hero__title{font-size:clamp(2.2rem,4.4vw,3.5rem);margin-top:2px}
+  .hero .eyebrow{margin-bottom:12px}
+  .hero__sub{margin-top:14px;font-size:.98rem;line-height:1.7}
+  .hero__meta{margin-top:16px;gap:8px 20px}
+  .hero__cta{margin-top:20px}
+  .hero__cta .btn{min-height:48px}
+  .bean-card{width:228px;padding:18px 20px 16px}
+  .bean-card__name{font-size:1.18rem;margin-top:8px}
+  .bean-card__notes{margin-top:6px}
+  .bean-card__foot{margin-top:14px;padding-top:10px}
   .hero__scroll{display:none}
-  .hero__sub{margin-top:16px}
+}
+@media (max-height:560px) and (min-width:900px){
+  .hero__meta li:nth-child(n+3){display:none}
+  .hero .eyebrow{display:none}
 }
 
 /* ---------- marquee ---------- */
