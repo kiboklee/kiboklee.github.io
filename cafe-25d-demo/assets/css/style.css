@@ -589,14 +589,14 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
 .foot__sns a{color:var(--gold-2);border-bottom:1px solid rgba(220,180,124,.4)}
 .foot__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
 .foot__h{
-  font-size:.66rem;letter-spacing:.2em;font-weight:700;color:rgba(247,240,230,.42);
+  font-size:.66rem;letter-spacing:.2em;font-weight:700;color:rgba(247,240,230,.52);
   text-transform:uppercase;margin-bottom:14px;
 }
 .foot__nav a,.foot__nav button{display:block;padding:5px 0;color:rgba(247,240,230,.72);transition:color .25s}
 .foot__nav a:hover,.foot__nav button:hover{color:var(--gold-2)}
 .foot__bottom{border-top:1px solid rgba(247,240,230,.14);padding-block:26px 30px}
-.foot__biz,.foot__notice{font-size:.76rem;line-height:1.8;color:rgba(247,240,230,.5)}
-.foot__notice{margin-top:8px;color:rgba(247,240,230,.58)}
+.foot__biz,.foot__notice{font-size:.78rem;line-height:1.8;color:rgba(247,240,230,.56)}
+.foot__notice{margin-top:8px;color:rgba(247,240,230,.66)}
 .foot__notice strong{color:rgba(247,240,230,.68);font-weight:600}
 .foot__copy{
   margin-top:18px;padding-top:16px;border-top:1px solid rgba(247,240,230,.1);
