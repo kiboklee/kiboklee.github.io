@@ -27,6 +27,7 @@
   }
 
   function showError(title, sub) {
+    document.title = title + ' · 이기복';
     view.innerHTML =
       '<div class="redirect-body">' +
         '<div class="state-icon warn">' + ICON.warn + '</div>' +
@@ -53,6 +54,7 @@
 
   /* 만료 확인 */
   if (data.e && IGB.isExpired(data.e)) {
+    document.title = '공개 기간이 끝난 링크 · 이기복';
     view.innerHTML =
       '<div class="redirect-body">' +
         '<div class="state-icon warn">' + ICON.clock + '</div>' +
@@ -71,6 +73,7 @@
   }
 
   function askPassword() {
+    document.title = '비밀번호 확인 · 이기복';
     view.innerHTML =
       '<div class="redirect-body">' +
         '<div class="state-icon">' + ICON.lock + '</div>' +

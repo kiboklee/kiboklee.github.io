@@ -83,14 +83,14 @@
               <option value="custom">직접 지정</option>
             </select>
           </div>
-          <div class="field" id="s-date-wrap" hidden>
-            <label for="s-date">만료 날짜</label>
-            <input class="input" id="s-date" type="date">
-          </div>
           <div class="field">
             <label for="s-memo">메모 <span class="opt">(선택)</span></label>
             <input class="input" id="s-memo" type="text" maxlength="60" placeholder="예) 12월 강의 설문">
           </div>
+        </div>
+        <div class="field" id="s-date-wrap" hidden>
+          <label for="s-date">만료 날짜</label>
+          <input class="input" id="s-date" type="date">
         </div>
 
         <button class="adv-toggle" type="button" aria-expanded="false" aria-controls="s-adv">
@@ -126,21 +126,19 @@
           <div class="links-editor" id="b-links"></div>
           <button class="add-link" type="button" id="b-add">+ 링크 추가</button>
         </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="b-exp">만료일 <span class="opt">(선택)</span></label>
-            <select class="select" id="b-exp">
-              <option value="none">무기한</option>
-              <option value="7">7일 후</option>
-              <option value="30">30일 후</option>
-              <option value="90">90일 후</option>
-              <option value="custom">직접 지정</option>
-            </select>
-          </div>
-          <div class="field" id="b-date-wrap" hidden>
-            <label for="b-date">만료 날짜</label>
-            <input class="input" id="b-date" type="date">
-          </div>
+        <div class="field">
+          <label for="b-exp">만료일 <span class="opt">(선택)</span></label>
+          <select class="select" id="b-exp">
+            <option value="none">무기한</option>
+            <option value="7">7일 후</option>
+            <option value="30">30일 후</option>
+            <option value="90">90일 후</option>
+            <option value="custom">직접 지정</option>
+          </select>
+        </div>
+        <div class="field" id="b-date-wrap" hidden>
+          <label for="b-date">만료 날짜</label>
+          <input class="input" id="b-date" type="date">
         </div>
 
         <button class="adv-toggle" type="button" aria-expanded="false" aria-controls="b-adv">
