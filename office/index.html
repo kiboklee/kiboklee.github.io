@@ -2616,6 +2616,10 @@ var Room = (function(){
     if(paused || n.walking) return;
     var target = npcPick(n);
     var pts = routeTo(n.zone, target);
+    /* 같은 방에 여러 명이 겹치지 않게 자리를 조금씩 비켜 섭니다 */
+    var sp = (n.slot - 2) * 34;
+    var last = pts[pts.length-1];
+    pts[pts.length-1] = [last[0] + sp*0.8, last[1] + Math.abs(sp)*0.25 - 18];
     n.zone = target;
     walk(n, pts, 44 + Math.random()*14, function(){ npcArrive(n); });
   }
@@ -3211,9 +3215,9 @@ var Room = (function(){
     visitorActor.baseK = 1; visitorActor.k = 1;
     visitorActor.zone = "desk";
     actors.push(visitorActor);
-    NPCS.forEach(function(def){
+    NPCS.forEach(function(def, di){
       var a = makeActor(def.id, "npc", def.color, def.name);
-      a.home = def.home; a.zone = def.home;
+      a.home = def.home; a.zone = def.home; a.slot = di;
       a.k = 1;
       actors.push(a);
     });
