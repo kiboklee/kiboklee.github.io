@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  © 2026 이기복 (Lee Gibok) · All Rights Reserved.
+  이 페이지의 3D 일러스트·디자인·코드·문구는 이기복의 순수 창작물입니다.
+  무단 복제·변형·재배포 및 상업적 이용을 금합니다.
+  (Unauthorized copying, modification, redistribution or commercial use is prohibited.)
+-->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -6,6 +12,8 @@
 <title>실리콘밸리 AI 가상 오피스 | 이기복 · 딸깍 AI 교육</title>
 <meta name="description" content="이기복의 공개 가상 오피스. 위에서 내려다보는 3D 사무실을 둘러보며 AI 앱 6종을 체험하고, 책·강의·제작 의뢰를 벨라에게 바로 물어보세요. 설치 없이 브라우저에서 열립니다.">
 <meta name="author" content="이기복">
+<meta name="copyright" content="© 2026 이기복 · All Rights Reserved. 무단 복제·변형·재배포 및 상업적 이용 금지">
+<meta name="rights" content="All Rights Reserved">
 <meta name="theme-color" content="#faf5ec">
 <link rel="canonical" href="https://kiboklee.github.io/office/">
 
@@ -27,6 +35,7 @@
 <style>
 /* ─────────────────────────────────────────────
    실리콘밸리 AI 가상 오피스 · 3D 아이소메트릭 라운지
+   © 2026 이기복 · All Rights Reserved (무단 복제·변형·재배포 금지)
    단일 파일 웹앱
    ───────────────────────────────────────────── */
 :root{
@@ -632,7 +641,7 @@ a{color:inherit}
 .footBtn.kakao{background:#fff9d6;border-color:rgba(226,196,0,.4);color:#6b5a00}
 .footBtn.kakao:hover{background:#fff3b0}
 
-/* 명예의 전당 */
+/* AI 활용 7원칙 벽 */
 .hallLead{
   position:relative;padding:14px 14px 15px;margin:0 0 14px;border-radius:14px;
   background:linear-gradient(160deg,#fffdf6,#faf0d9 60%,#f6e8ca);
@@ -668,6 +677,7 @@ a{color:inherit}
 }
 .foot a{text-decoration:none;color:rgba(58,48,32,.58)}
 .foot a:hover{color:var(--gold-2)}
+.foot .copy{color:rgba(58,48,32,.66);font-weight:600}
 .foot .sep{flex:1 1 auto}
 
 /* ── 인트로 ───────────────────────────────── */
@@ -748,6 +758,10 @@ a{color:inherit}
   font-size:11px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
 }
 .introSkip:hover{color:var(--gold-2)}
+.introCopy{
+  margin:12px 0 0;font-size:9.8px;line-height:1.5;letter-spacing:.01em;
+  color:rgba(96,72,34,.9);font-weight:600;text-align:center;
+}
 
 /* 백드롭(모바일 시트) */
 .backdrop{
@@ -930,7 +944,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
       </div>
       <div class="panelBody" id="panelBody"></div>
       <div class="panelFoot">
-        <a class="footBtn kakao" href="https://pf.kakao.com/_McwxmX" target="_blank" rel="noopener">💬 카톡 상담</a>
+        <a class="footBtn kakao" href="https://pf.kakao.com/_McwxmX" target="_blank" rel="noopener">💬 채팅 상담</a>
         <a class="footBtn" href="tel:01033389730">📞 전화</a>
         <a class="footBtn" href="mailto:leki975988@gmail.com">✉️ 메일</a>
         <a class="footBtn" href="https://kiboklee.github.io/" target="_blank" rel="noopener">🪪 명함</a>
@@ -941,11 +955,12 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
   </main>
 
   <footer class="foot">
-    <span>© 2026 이기복 · 딸깍 AI 교육</span>
+    <span class="copy">© 2026 이기복 · All Rights Reserved</span>
+    <span class="copy">무단 복제·변형·재배포 및 상업적 이용 금지</span>
     <span>이 페이지는 방문객·수강생 안내용 가상 오피스입니다.</span>
     <span class="sep"></span>
     <a href="https://kiboklee.github.io/" target="_blank" rel="noopener">명함 페이지</a>
-    <a href="https://pf.kakao.com/_McwxmX" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://pf.kakao.com/_McwxmX" target="_blank" rel="noopener">상담 채널</a>
     <a href="mailto:leki975988@gmail.com">leki975988@gmail.com</a>
   </footer>
 </div>
@@ -963,7 +978,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     <div class="facts">
       <span class="fact">앱 6종 무료 체험</span>
       <span class="fact">책 8종 · 3종 판매 중</span>
-      <span class="fact">유튜브 3채널</span>
+      <span class="fact">영상 3채널</span>
     </div>
     <div class="personaGrid" id="personaGrid" role="group" aria-label="방문 목적 선택">
       <button class="persona" type="button" data-persona="founder" aria-pressed="false"><span class="em">🚀</span><b>예비 창업가</b><span>아이디어를 서비스로</span></button>
@@ -977,6 +992,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     </div>
     <p class="introNote">닉네임은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
     <button class="introSkip" id="skipBtn" type="button">닉네임 없이 구경하기</button>
+    <p class="introCopy">© 2026 이기복 · All Rights Reserved — 무단 복제·변형·재배포 및 상업적 이용 금지</p>
   </div>
 </div>
 
@@ -1379,7 +1395,7 @@ var Iso = (function(){
 })();
 
 /* ─────────────────────────────────────────────────────────────
-   Room — 실리콘밸리 AI 가상 오피스 (아이소메트릭 3D)
+   Room — AI 가상 오피스 · © 2026 이기복 (아이소메트릭 3D)
    ───────────────────────────────────────────────────────────── */
 var Room = (function(){
   "use strict";
@@ -1398,13 +1414,13 @@ var Room = (function(){
   };
 
   var LABELS = [
-    {id:"studio", x:225, y:190, z:214, ico:"🎬", name:"유튜브 스튜디오"},
+    {id:"studio", x:225, y:190, z:214, ico:"🎬", name:"영상 스튜디오"},
     {id:"library", x:225, y:520, z:212, ico:"📚", name:"출판 서재"},
     {id:"desk", x:640, y:496, z:150, ico:"🛎", name:"인포 데스크"},
     {id:"lounge", x:646, y:806, z:132, ico:"🛋", name:"강의·컨설팅 라운지"},
     {id:"apps", x:1085, y:800, z:140, ico:"🧪", name:"AI 앱 체험관"},
     {id:"boss", x:1085, y:196, z:206, ico:"🪑", name:"사장님실"},
-    {id:"hall", x:214, y:770, z:196, ico:"🏛", name:"명예의 전당"}
+    {id:"hall", x:214, y:770, z:196, ico:"🏛", name:"AI 활용 7원칙"}
   ];
   var back = "", flat = "", rugs = "", items = [];
   function add(d, s){ items.push({d:d, s:s}); }
@@ -1622,12 +1638,10 @@ var Room = (function(){
     return o;
   }
 
-  /* ── 명예의 전당 ─────────────────────────────────────── */
-  var MASTERS = [
-    ["샘 올트먼","Sam Altman","OpenAI"],["다리오 아모데이","Dario Amodei","Anthropic"],
-    ["순다르 피차이","Sundar Pichai","Google"],["마크 저커버그","Mark Zuckerberg","Meta"],
-    ["젠슨 황","Jensen Huang","NVIDIA"],["제프 베이조스","Jeff Bezos","Amazon"],
-    ["일론 머스크","Elon Musk","xAI"]
+  /* ── AI 활용 7원칙 벽 (이기복 고유 콘텐츠) ─────────────── */
+  var PRINCIPLES = [
+    ["말로 시킨다","ASK"],["하루 한 번","DAILY"],["돈부터 본다","VALUE"],["직접 만든다","BUILD"],
+    ["공개해 증명","SHOW"],["기록은 자동","AUTO"],["이웃에 먼저","SHARE"]
   ];
   function honorPanel(){
     var x=66, y=764, w=304, d=42, h=172;
@@ -1639,14 +1653,14 @@ var Room = (function(){
     o += '<g transform="matrix(.8660254 .5 0 1 '+e+' '+g0+')">';
     o += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="#5b3f26"/>';
     o += '<rect x="0" y="0" width="'+w+'" height="36" fill="#3c2917"/>';
-    o += '<text x="'+(w/2)+'" y="17" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="12" fill="#eed8a4" letter-spacing="1.6">명예의 전당</text>';
-    o += '<text x="'+(w/2)+'" y="30" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="6.4" fill="#a98a54" letter-spacing="1.4">GLOBAL AI VISION WALL</text>';
+    o += '<text x="'+(w/2)+'" y="17" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="12" fill="#eed8a4" letter-spacing="1.6">AI 활용 7원칙</text>';
+    o += '<text x="'+(w/2)+'" y="30" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="6.4" fill="#a98a54" letter-spacing="1.4">7 PRINCIPLES BY LEE GIBOK</text>';
     var colW=(w-18)/2, rowH=32, x0=6, y0=42;
     for(var i=0;i<7;i++){
       var cx = x0 + (i%2)*colW + 2, cy = y0 + Math.floor(i/2)*rowH;
       o += '<rect x="'+f(cx)+'" y="'+f(cy)+'" width="'+f(colW-5)+'" height="'+f(rowH-6)+'" fill="url(#gGoldF)" stroke="#f8e8bd" stroke-width=".8" rx="1.4"/>';
-      o += '<text x="'+f(cx+7)+'" y="'+f(cy+13.5)+'" font-family="Noto Serif KR, serif" font-size="9.6" fill="#3a2a10" letter-spacing=".2">'+MASTERS[i][0]+'</text>';
-      o += '<text x="'+f(cx+7)+'" y="'+f(cy+23.5)+'" font-family="Noto Sans KR, sans-serif" font-size="6.6" fill="#6a5326" letter-spacing=".4">'+MASTERS[i][2]+'</text>';
+      o += '<text x="'+f(cx+7)+'" y="'+f(cy+13.5)+'" font-family="Noto Serif KR, serif" font-size="9.6" fill="#3a2a10" letter-spacing=".2">'+PRINCIPLES[i][0]+'</text>';
+      o += '<text x="'+f(cx+7)+'" y="'+f(cy+23.5)+'" font-family="Noto Sans KR, sans-serif" font-size="6.6" fill="#6a5326" letter-spacing=".4">'+PRINCIPLES[i][1]+'</text>';
     }
     o += '</g>';
     o += '<ellipse cx="'+f(I.SX(x+w/2,y+d/2))+'" cy="'+f(I.SY(x+w/2,y+d/2,h)+8)+'" rx="'+(w*0.5)+'" ry="14" fill="#fff2c8" opacity=".25" filter="url(#soft)"/>';
@@ -2049,29 +2063,20 @@ var Room = (function(){
       ico:"🛎", bubble:"무엇이든 <b>물어보세요</b>", sx:.5},
     apps:{area:"apps", name:"AI 앱 체험관", kick:"App Lab", sub:"설치 없이 바로 쓰는 앱 6종",
       ico:"🧪", bubble:"<b>앱 6종</b> 바로 체험", sx:.72},
-    library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3 · 심사 3 · 집필 3",
-      ico:"📚", bubble:"<b>책 8종</b> 둘러보기", sx:.74},
-    studio:{area:"studio", name:"유튜브 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
-      ico:"🎬", bubble:"유튜브 <b>3채널</b>", sx:.7},
+    library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3종 · 집필 3종",
+      ico:"📚", bubble:"<b>책 3종</b> 바로 구매", sx:.74},
+    studio:{area:"studio", name:"영상 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
+      ico:"🎬", bubble:"영상 <b>3채널</b>", sx:.7},
     lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"출강 · 제작 의뢰 · 자문",
       ico:"🛋", bubble:"<b>출강·제작</b> 상담", sx:.76},
     boss:{area:"boss", name:"사장님실 · 이기복", kick:"CEO Office", sub:"경력과 일하는 방식",
       ico:"🪑", bubble:"<b>이기복</b> 소개", sx:.8},
-    hall:{area:null, name:"명예의 전당", kick:"Global AI Vision Wall", sub:"세계 AI 거장 7인 · 비전",
+    hall:{area:null, name:"AI 활용 7원칙", kick:"7 Principles", sub:"이기복이 지키는 AI 활용 7원칙",
       ico:"🏛", bubble:"", sx:.5}
   };
 
   var ORDER = ["desk","apps","library","studio","lounge","boss"];
 
-  var MASTERS = [
-    {n:"샘 올트먼", e:"Sam Altman", c:"OpenAI", t:"챗GPT · 코덱스", d:"대화형 AI를 세계의 기본 도구로 만든 사람"},
-    {n:"다리오 아모데이", e:"Dario Amodei", c:"Anthropic", t:"클로드 · 클로드 코드", d:"길게 생각하고 안전하게 일하는 AI"},
-    {n:"순다르 피차이", e:"Sundar Pichai", c:"Google", t:"제미나이 · 안드로이드", d:"검색·스마트폰·AI를 한 몸으로"},
-    {n:"마크 저커버그", e:"Mark Zuckerberg", c:"Meta", t:"오픈소스 AI · SNS 생태계", d:"AI를 열어 모두가 쓰게 만든 사람"},
-    {n:"젠슨 황", e:"Jensen Huang", c:"NVIDIA", t:"AI 반도체 · 가속 컴퓨팅", d:"AI를 실제로 돌게 만든 엔진"},
-    {n:"제프 베이조스", e:"Jeff Bezos", c:"Amazon", t:"AWS 클라우드 · KDP 글로벌 출판", d:"서버와 출판의 문턱을 없앤 사람"},
-    {n:"일론 머스크", e:"Elon Musk", c:"xAI", t:"실시간 X · 자율 기술", d:"실시간 정보와 자율주행의 끝을 미는 사람"}
-  ];
 
   var PERSONAS = {
     founder:{emo:"🚀", label:"예비 창업가",
@@ -2085,20 +2090,20 @@ var Room = (function(){
       chips:["가게 홍보 영상을 만들 수 있나요?","책 만들기 의뢰 비용","AI로 단골 늘리는 법","상담은 어떻게 하나요?"]},
     guest:{emo:"☕", label:"구경꾼",
       hello:"편하게 구경하세요, {name}님. 궁금한 게 있으면 저에게 말 걸어 주세요. 앱은 모두 무료로 체험할 수 있어요.",
-      chips:["여기는 어디예요?","명예의 전당은 뭐예요?","무료로 체험해 볼 앱이 있나요?","이기복은 누구인가요?"]}
+      chips:["여기는 어디예요?","AI 활용 7원칙은 뭐예요?","무료로 체험해 볼 앱이 있나요?","이기복은 누구인가요?"]}
   };
 
   /* 자주 묻는 질문 답변 (키워드 매칭) */
   var INTENTS = [
-    { id:"bookmake", keys:["책 만들","책만들","출간","책 제작","책제작","원고","조판","표지","책 의뢰","부크크 등록","책 내"],
+    { id:"bookmake", keys:["책 만들","책만들","출간","책 제작","책제작","원고","조판","표지","책 의뢰","출판 등록","책 내"],
       say:[
-        "책은 <b>부크크 주문형 출판(POD)</b>으로 냅니다. 원고만 주시면 표지·조판·등록·심사 대응까지 제가 끝까지 합니다.",
+        "책은 <b>주문형 출판(POD)</b>으로 냅니다. 원고만 주시면 표지·조판·등록·심사 대응까지 제가 끝까지 합니다.",
         "• 표지 + 등록 대행 — <b>45~60만 원</b>선",
         "• 조판까지 — <b>60~90만 원</b>선 (분량·사양에 따라 조정)",
-        "• ISBN·판권지·부크크 심사 대응 포함, 전자책과 아마존 KDP 영문판도 같은 원고로 제작합니다."
+        "• ISBN·판권지·출판사 심사 대응 포함, 전자책과 해외 영문판도 같은 원고로 제작합니다."
       ],
       note:"정확한 금액은 원고 분량과 사양을 본 뒤 서면으로 드립니다.",
-      ctas:[{t:"카톡으로 원고 상담",href:LINKS.kakao},{t:"출판 서재 구경",zone:"library"}] },
+      ctas:[{t:"채팅으로 원고 상담",href:LINKS.kakao},{t:"출판 서재 구경",zone:"library"}] },
 
     { id:"appmake", keys:["앱 만들","앱만들","앱 제작","앱제작","웹앱","개발 의뢰","앱 의뢰","프로그램 만들","사이트 만들","홈페이지","앱 개발"],
       say:[
@@ -2106,7 +2111,7 @@ var Room = (function(){
         "지금까지 만든 것: <b>사기 감별기</b>(규칙 51개·링크 검사 17종), <b>QR·단축링크 스튜디오</b>, <b>내비서 AI</b>(생활 돌봄·동행 시제품), <b>컬러링북</b>(도안 50), <b>공공조달관리사 모의고사</b>(필기 80·실기 24문항), <b>라이브핏 AI</b> 코칭.",
         "모두 설치 없이 브라우저에서 열리고, 홈 화면에 추가하면 앱처럼 씁니다. 서버가 필요한 앱(예약·결제·매칭)은 별도로 안내드립니다."
       ],
-      ctas:[{t:"앱 체험관 열기",zone:"apps"},{t:"카톡으로 상담",href:LINKS.kakao}] },
+      ctas:[{t:"앱 체험관 열기",zone:"apps"},{t:"채팅으로 상담",href:LINKS.kakao}] },
 
     { id:"cost", keys:["얼마","비용","가격","견적","금액","단가","출강료","강의료"],
       say:[
@@ -2116,14 +2121,14 @@ var Room = (function(){
         "• <b>앱·웹앱 제작</b> — 기능 수에 따라 달라 30분 상담 후 견적.",
         "소상공인 디지털 대행(블로그·SNS·홍보영상)은 월 29만 원부터 시작합니다. 정확한 금액은 일정과 내용을 확인한 뒤 서면으로 드립니다."
       ],
-      ctas:[{t:"카톡으로 견적 문의",href:LINKS.kakao},{t:"라운지에서 보기",zone:"lounge"}] },
+      ctas:[{t:"채팅으로 견적 문의",href:LINKS.kakao},{t:"라운지에서 보기",zone:"lounge"}] },
 
     { id:"lecture", keys:["강의","수업","교육","특강","출강","커리큘럼","가르","배울","배우","교안"],
       say:[
         "이기복은 <b>시니어·중장년과 소상공인</b>에게 '그날 바로 써먹는 AI'를 가르칩니다.",
         "• <b>AI 초급</b> — 스마트폰 기본기부터 생성형 AI 첫 사용까지",
-        "• <b>AI 활용</b> — 챗GPT·제미나이·클로드로 문서·이미지·번역",
-        "• <b>스마트폰 앱 활용</b> — 카톡·지도·병원·금융 앱 익히기",
+        "• <b>AI 활용</b> — AI 대화형 도구로 문서·이미지·번역",
+        "• <b>스마트폰 앱 활용</b> — 메신저·지도·병원·금융 앱 익히기",
         "• <b>쇼츠·영상 크리에이터</b> — 대본부터 업로드까지",
         "• <b>업무 자동화·AI 에이전트</b> — 반복 업무를 말로 시키기",
         "보통 2~3시간 단위로 하고, 3과목 묶음(6~9시간) 과정도 가능합니다."
@@ -2147,37 +2152,37 @@ var Room = (function(){
         "• 산책·영화·시장·병원 <b>동행 4종</b>",
         "지금은 발표·체험용 시제품이라 예시 이름과 데모 번호로 동작합니다. 정식 출시는 실제 수요를 확인한 뒤 진행합니다."
       ],
-      ctas:[{t:"시제품 열어 보기",href:LINKS.naebiseo},{t:"카톡으로 문의",href:LINKS.kakao}] },
+      ctas:[{t:"시제품 열어 보기",href:LINKS.naebiseo},{t:"채팅으로 문의",href:LINKS.kakao}] },
 
     { id:"scam", keys:["사기","피싱","스미싱","보이스","감별"],
       say:[
         "<b>사기 감별기</b>는 경찰청·금융감독원·KISA 공식 수법 자료만으로 만든 <b>규칙 기반</b> 앱입니다.",
         "• AI가 추측해서 판단하지 않습니다. 수작성 규칙 <b>51개</b> + 링크 구조 검사 <b>17종</b>",
-        "• 문자·카톡·링크를 붙여 넣으면 위험도와 근거를 보여 줍니다",
+        "• 문자·메신저·링크를 붙여 넣으면 위험도와 근거를 보여 줍니다",
         "• 애매하면 '확인 필요'로 알려 주고, 입력한 내용은 브라우저 밖으로 나가지 않습니다"
       ],
       ctas:[{t:"사기 감별기 열기",href:LINKS.scam}] },
 
-    { id:"books", keys:["책","전자책","종이책","예스24","부크크","저서","구매","사나요"],
+    { id:"books", keys:["책","전자책","종이책","저서","구매","사나요"],
       say:[
         "책은 모두 <b>8종</b>입니다. 지금 바로 살 수 있는 책은 <b>3종</b>이에요.",
         "• 《마음을 채우는 컬러링북》 — 종이책 13,900원 (시니어 컬러링북 1권·A4 114쪽·도안 50)",
         "• 《할머니의 비밀 정원 · 사계절 기억 여행》 — 종이책 13,900원 (2권·114쪽·ISBN 979-11-12-39741-6)",
-        "• 《나만의 AI 자동비서 만들기》 — 전자책 10,000원 (이기복·정종운 공저, 두온교육)",
-        "부크크 심사 중 3권 — 컬러링북 1권 전자책(9,900원), 《내비서 AI 에이전트》(147쪽), 《눈 오는 날, 할머니의 따뜻한 보따리》(동화책·14,900원)",
-        "집필·원고 완성 3권 — 《라이브핏 AI로 준비하는 나의 첫 판매》(180쪽), 《AI 왕초보 탈출기》(크라운출판사), 《AI 에이전트 왕초보 활용서》(223쪽·가제)"
+        "• 《나만의 AI 자동비서 만들기》 — 전자책 10,000원 (이기복·정종운 공저)",
+        "출판 심사 중 3권 — 컬러링북 1권 전자책(9,900원), 《내비서 AI 에이전트》(147쪽), 《눈 오는 날, 할머니의 따뜻한 보따리》(동화책·14,900원)",
+        "집필·원고 완성 3권 — 《라이브핏 AI로 준비하는 나의 첫 판매》(180쪽), 《AI 왕초보 탈출기》, 《AI 에이전트 왕초보 활용서》(223쪽·가제)"
       ],
-      ctas:[{t:"출판 서재에서 보기",zone:"library"},{t:"예스24 전자책",href:LINKS.yes24}] },
+      ctas:[{t:"출판 서재에서 보기",zone:"library"},{t:"전자책 구매 페이지",href:LINKS.yes24}] },
 
-    { id:"youtube", keys:["유튜브","쇼츠","영상","구독","채널","릴스"],
+    { id:"youtube", keys:["쇼츠","영상","구독","채널","릴스"],
       say:[
-        "유튜브 채널은 <b>3개</b>입니다.",
+        "영상 채널은 <b>3개</b>입니다.",
         "• <b>이기복 TV</b> — AI·라이브핏 쇼츠",
         "• <b>이기복 AI TV</b> — 시니어를 위한 가장 쉬운 AI 활용법",
         "• <b>인생멜로디</b> — 따뜻한 4060 힐링·창작 캐럴",
         "스튜디오 방에서 바로 열 수 있어요."
       ],
-      ctas:[{t:"유튜브 스튜디오",zone:"studio"}] },
+      ctas:[{t:"영상 스튜디오",zone:"studio"}] },
 
     { id:"career", keys:["경력","누구","이력","프로필","소개","교수","대표","어떤 분","무슨 일"],
       say:[
@@ -2188,32 +2193,32 @@ var Room = (function(){
       ],
       ctas:[{t:"사장님실에서 보기",zone:"boss"},{t:"명함 페이지",href:LINKS.home}] },
 
-    { id:"contact", keys:["연락","카톡","전화","메일","상담","문의","예약","연결","어떻게 연"],
+    { id:"contact", keys:["연락","전화","메일","상담","문의","예약","연결","어떻게 연"],
       say:[
-        "가장 빠른 길은 <b>카카오톡 채널</b>입니다. 24시간 접수되고 제가 직접 확인합니다.",
-        "• 카톡 채널 — pf.kakao.com/_McwxmX",
+        "가장 빠른 길은 <b>상담 채팅 채널</b>입니다. 24시간 접수되고 제가 직접 확인합니다.",
+        "• 상담 채널 — pf.kakao.com/_McwxmX",
         "• 전화 — 010-3338-9730",
         "• 메일 — leki975988@gmail.com",
         "강의 일정은 캘린더로 조율해 확정해 드립니다."
       ],
-      ctas:[{t:"카톡 채널 열기",href:LINKS.kakao},{t:"전화 걸기",href:LINKS.tel},{t:"메일 쓰기",href:LINKS.mail}] },
+      ctas:[{t:"상담 채널 열기",href:LINKS.kakao},{t:"전화 걸기",href:LINKS.tel},{t:"메일 쓰기",href:LINKS.mail}] },
 
-    { id:"region", keys:["어디","지역","출장","인천","서울","경기","온라인","줌","원격","전국"],
+    { id:"region", keys:["어디","지역","출장","인천","서울","경기","온라인","화상","원격","전국"],
       say:[
         "대면 강의는 <b>인천·서울·경기</b>를 중심으로 하고, 먼 곳은 일정에 따라 협의합니다.",
-        "원거리는 <b>줌(온라인)</b>으로도 진행합니다. 개인 노트북만 있으면 참여할 수 있게 준비합니다."
+        "원거리는 <b>온라인 화상</b>으로도 진행합니다. 개인 노트북만 있으면 참여할 수 있게 준비합니다."
       ],
       ctas:[{t:"출강 문의",href:LINKS.kakao}] },
 
-    { id:"promo", keys:["홍보","영상 만들","마케팅","단골","가게","블로그","인스타","sns","광고"],
+    { id:"promo", keys:["홍보","영상 만들","마케팅","단골","가게","블로그","sns","광고"],
       say:[
         "소상공인에게는 <b>매출로 이어지는 것</b>부터 합니다.",
         "• 가게 홍보 <b>쇼츠 1편</b> — 대본·촬영 안내·편집·업로드까지",
-        "• 네이버 블로그·인스타그램 운영 대행 — 월 단위",
+        "• 블로그·SNS 운영 대행 — 월 단위",
         "• AI로 상담 답변·메뉴 소개·리뷰 답글 자동화",
         "대행은 월 29만 원부터, 단건 제작은 범위를 확인한 뒤 견적을 드립니다."
       ],
-      ctas:[{t:"카톡으로 상담",href:LINKS.kakao},{t:"유튜브 스튜디오",zone:"studio"}] },
+      ctas:[{t:"채팅으로 상담",href:LINKS.kakao},{t:"영상 스튜디오",zone:"studio"}] },
 
     { id:"money", keys:["수익","돈","부업","창업","사업","매출","월급","벌","먹고살"],
       say:[
@@ -2223,21 +2228,20 @@ var Room = (function(){
         "• <b>대신 해 주기</b> — 홍보영상·블로그·SNS 대행",
         "도구를 배우는 것보다 '누구에게 무엇을 팔 것인가'를 먼저 정하는 게 빠릅니다. 그 순서로 같이 정리해 드릴 수 있어요."
       ],
-      ctas:[{t:"라운지에서 상담",zone:"lounge"},{t:"카톡으로 문의",href:LINKS.kakao}] },
+      ctas:[{t:"라운지에서 상담",zone:"lounge"},{t:"채팅으로 문의",href:LINKS.kakao}] },
 
-    { id:"vision", keys:["명예의전당","명예의 전당","거장","올트먼","아모데이","피차이","저커버그","젠슨","베이조스","머스크","비전"],
+    { id:"vision", keys:["원칙","7원칙","AI 활용 7원칙","비전","비전의 벽","거장"],
       say:[
-        "오피스 가운데 <b>금빛 명판</b>이 명예의 전당(<b>Global AI Vision Wall</b>)입니다.",
-        "• <b>샘 올트먼</b> OpenAI — 챗GPT · 코덱스",
-        "• <b>다리오 아모데이</b> Anthropic — 클로드 · 클로드 코드",
-        "• <b>순다르 피차이</b> Google — 제미나이 · 안드로이드",
-        "• <b>마크 저커버그</b> Meta — 오픈소스 AI · SNS 생태계",
-        "• <b>젠슨 황</b> NVIDIA — AI 반도체 · 가속 컴퓨팅",
-        "• <b>제프 베이조스</b> Amazon — AWS 클라우드 · KDP 글로벌 출판",
-        "• <b>일론 머스크</b> xAI — 실시간 X · 자율 기술",
-        "이 거장들이 만든 AI를 한 사람 손끝에 모은 오피스입니다."
+        "오피스 가운데 <b>금빛 벽</b>은 <b>AI 활용 7원칙</b>입니다. 남의 이름이 아니라, 제가 강의에서 지키는 순서를 새겨 두었습니다.",
+        "• <b>말로 시킨다</b> — 손 대신 말로 일을 맡긴다",
+        "• <b>하루 한 번</b> — 매일 한 가지만 직접 해 본다",
+        "• <b>돈부터 본다</b> — 배움은 수익으로 확인한다",
+        "• <b>직접 만든다</b> — 책·앱·영상을 손으로 만든다",
+        "• <b>공개해 증명</b> — 만든 것은 열어 보여 준다",
+        "• <b>기록은 자동</b> — 반복은 기계에 맡긴다",
+        "• <b>이웃에 먼저</b> — 가족과 이웃에 먼저 써 본다"
       ],
-      ctas:[{t:"명예의 전당 열기",hall:true},{t:"앱 체험관",zone:"apps"}] },
+      ctas:[{t:"AI 활용 7원칙 열기",hall:true},{t:"앱 체험관",zone:"apps"}] },
 
     { id:"office", keys:["여기","오피스","가상","조작","이동","방향키","어떻게 쓰","이 페이지"],
       say:[
@@ -2250,10 +2254,10 @@ var Room = (function(){
 
     { id:"student", keys:["자료","수강","교재","pdf","과제","수업 자료"],
       say:[
-        "수업 자료는 <b>PDF</b>로 정리해 드리고, 수업 뒤에는 카톡 채널이나 메일로 받으실 수 있습니다.",
+        "수업 자료는 <b>PDF</b>로 정리해 드리고, 수업 뒤에는 상담 채널이나 메일로 받으실 수 있습니다.",
         "현장에서 바로 따라 할 수 있게 '한 가지를 직접 해 보는' 순서로 만들고, 스마트폰 화면 순서 그대로 안내합니다."
       ],
-      ctas:[{t:"카톡 채널",href:LINKS.kakao},{t:"메일로 요청",href:LINKS.mail}] },
+      ctas:[{t:"상담 채널",href:LINKS.kakao},{t:"메일로 요청",href:LINKS.mail}] },
 
     { id:"qr", keys:["qr","큐알","단축","링크 줄","링크"],
       say:[
@@ -2868,15 +2872,15 @@ var Room = (function(){
     return {
       say:[
         "조금 더 구체적으로 여쭤봐 주세요. 아래에서 골라 주셔도 됩니다.",
-        "급하시면 카카오톡 채널로 남겨 주세요. 제가 직접 확인합니다."
+        "급하시면 상담 채팅 채널로 남겨 주세요. 제가 직접 확인합니다."
       ],
-      ctas:[{t:"카톡 채널",href:LINKS.kakao},{t:"앱 체험관",zone:"apps"},{t:"라운지 상담",zone:"lounge"}]
+      ctas:[{t:"상담 채널",href:LINKS.kakao},{t:"앱 체험관",zone:"apps"},{t:"라운지 상담",zone:"lounge"}]
     };
   }
   /* ── 정적 패널 템플릿 ─────────────────────── */
   function tplApps(){
     var apps = [
-      {ico:"🛡", n:"사기 감별기", d:"문자·카톡·링크 사기 위험도 검사", u:LINKS.scam, tag:"규칙 51개"},
+      {ico:"🛡", n:"사기 감별기", d:"문자·메신저·링크 사기 위험도 검사", u:LINKS.scam, tag:"규칙 51개"},
       {ico:"🔗", n:"QR · 단축링크 스튜디오", d:"긴 주소를 짧게, QR 이미지까지", u:LINKS.qr, tag:"무료"},
       {ico:"🛎", n:"내비서 AI", d:"생활 돌봄·동행 시제품 앱", u:LINKS.naebiseo, tag:"시제품"},
       {ico:"🎨", n:"컬러링북 웹앱", d:"도안 50 · 터치로 색칠하고 저장", u:LINKS.color, tag:"무료"},
@@ -2918,12 +2922,12 @@ var Room = (function(){
   function tplLounge(){
     return '<div class="blk"><h3>강의 분야</h3><ul>' +
       "<li><b>AI 초급</b> — 스마트폰 기본기부터 생성형 AI 첫 사용</li>" +
-      "<li><b>AI 활용</b> — 챗GPT·제미나이·클로드로 문서·이미지·번역</li>" +
-      "<li><b>스마트폰 앱 활용</b> — 카톡·지도·병원·금융 앱</li>" +
+      "<li><b>AI 활용</b> — AI 대화형 도구로 문서·이미지·번역</li>" +
+      "<li><b>스마트폰 앱 활용</b> — 메신저·지도·병원·금융 앱</li>" +
       "<li><b>쇼츠·영상 크리에이터</b> — 대본부터 업로드까지</li>" +
       "<li><b>업무 자동화·AI 에이전트</b> — 반복 업무를 말로 시키기</li>" +
       "</ul></div>" +
-      '<div class="blk"><h3>진행 방식</h3><p>2~3시간 단위, 3과목 묶음(6~9시간)도 가능합니다. 대면은 인천·서울·경기, 원거리는 줌으로 진행합니다. 개인 노트북만 있으면 바로 실습합니다.</p></div>' +
+      '<div class="blk"><h3>진행 방식</h3><p>2~3시간 단위, 3과목 묶음(6~9시간)도 가능합니다. 대면은 인천·서울·경기, 원거리는 온라인 화상으로 진행합니다. 개인 노트북만 있으면 바로 실습합니다.</p></div>' +
       '<div class="blk"><h3>비용</h3>' +
         '<div class="priceRow"><span class="pr"><b>기관·기업 특강</b><small>1회 · 2시간 기준</small></span><span class="amt">70~150만 원</span></div>' +
         '<div class="priceRow"><span class="pr"><b>소상공인 디지털 대행</b><small>블로그·SNS·홍보영상</small></span><span class="amt">월 29만 원~</span></div>' +
@@ -2931,11 +2935,11 @@ var Room = (function(){
         '<p class="tiny" style="margin-top:9px">준비 범위·이동 거리·인원에 따라 달라지며, 확정 금액은 일정 확인 후 서면으로 드립니다.</p>' +
       "</div>" +
       '<div class="blk"><div class="btnRow">' +
-        '<a class="btn gold" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡 상담</a>' +
+        '<a class="btn gold" href="'+LINKS.kakao+'" target="_blank" rel="noopener">채팅 상담</a>' +
         '<a class="btn" href="'+LINKS.tel+'">010-3338-9730</a>' +
         '<a class="btn" href="'+LINKS.mail+'">메일</a>' +
       "</div></div>" +
-      '<div class="blk"><button class="btn wide" type="button" data-hall="1" style="border-color:rgba(184,145,63,.5)">🏛 명예의 전당 보기</button></div>';
+      '<div class="blk"><button class="btn wide" type="button" data-hall="1" style="border-color:rgba(184,145,63,.5)">🏛 AI 활용 7원칙 보기</button></div>';
   }
 
   function tplBoss(){
@@ -2955,42 +2959,18 @@ var Room = (function(){
         "<li>전) 국제라이온스협회 354-F지구 1지역부총재</li>" +
       "</ul></div>" +
       '<div class="blk"><h3>만든 것</h3><ul>' +
-        "<li>책 8종 — 판매 3종 · 부크크 심사 3권 · 집필·원고 3권</li>" +
+        "<li>책 8종 — 판매 3종 · 출판 심사 3권 · 집필·원고 3권</li>" +
         "<li>웹앱 6종 (사기 감별기 · QR 스튜디오 · 내비서 AI · 컬러링북 · 공공조달 · 라이브핏)</li>" +
-        "<li>유튜브 채널 3개</li>" +
+        "<li>영상 채널 3개</li>" +
       "</ul></div>" +
       '<div class="blk"><div class="btnRow">' +
         '<a class="btn gold" href="'+LINKS.home+'" target="_blank" rel="noopener">명함 페이지</a>' +
-        '<a class="btn" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡 채널</a>' +
+        '<a class="btn" href="'+LINKS.kakao+'" target="_blank" rel="noopener">상담 채널</a>' +
         '<a class="btn" href="'+LINKS.mail+'">메일</a>' +
-      "</div></div>";
+      "</div></div>" +
+      '<div class="blk"><p class="tiny" style="color:rgba(58,48,32,.8);font-weight:600;line-height:1.6">© 2026 이기복 · All Rights Reserved<br>무단 복제·변형·재배포 및 상업적 이용을 금합니다.</p></div>';
   }
 
-  function tplHall(){
-    var rows = MASTERS.map(function(m, i){
-      return '<div class="hallRow">' +
-        '<span class="hallNo">' + (i+1 < 10 ? "0"+(i+1) : (i+1)) + '</span>' +
-        '<span class="hallName"><b>'+m.n+'</b><i>'+m.e+'</i></span>' +
-        '<span class="hallCo">'+m.c+'</span>' +
-        '<span class="hallTech">'+m.t+' — '+m.d+'</span>' +
-      '</div>';
-    }).join("");
-
-    return '<div class="hallLead">' +
-        '<p>이 거장들이 만든 AI를<br>한 사람 손끝에 모은 오피스.</p>' +
-        '<small>Global AI Vision Wall · 이기복의 딸깍 AI 교육</small>' +
-      '</div>' +
-      '<div class="blk"><h3>거장 7인 · 회사 · 핵심 기술</h3>' + rows + '</div>' +
-      '<div class="blk"><h3>왜 이 벽을 세웠나</h3>' +
-        '<p>세계의 AI는 한 사람이 혼자 만든 것이 아니라, 서로 다른 회사의 도구가 이어져 쓸 수 있게 되면서 생활의 도구가 되었습니다.</p>' +
-        '<p>강의에서는 그 도구들을 <b>직접 써서</b> 책·앱·영상까지 만들고, 수강생이 같은 날 바로 따라 할 수 있게 가르칩니다. 이름을 외우는 수업이 아니라 <b>손에 쥐어 드리는 수업</b>입니다.</p>' +
-      '</div>' +
-      '<div class="blk"><h3>바로 써 보기</h3><div class="btnRow">' +
-        '<button class="btn gold" type="button" data-go="apps">앱 체험관</button>' +
-        '<button class="btn" type="button" data-go="lounge">강의·컨설팅 라운지</button>' +
-        '<a class="btn" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡 상담</a>' +
-      '</div></div>';
-  }
 
   function bindHall(){
     Array.prototype.forEach.call(panelBody.querySelectorAll("[data-go]"), function(b){
@@ -2999,7 +2979,8 @@ var Room = (function(){
   }
 
   /* ── 출판 서재: 책 전체 목록 ─────────────────
-     판매 중 · 부크크 심사 중 · 집필/원고 완성까지 한 번에 보여 준다. */
+     판매 중 · 출판 심사 중 · 집필/원고 완성까지 한 번에 보여 준다.
+     (판매처 이름은 화면에 쓰지 않고, 구매는 카드 링크로 바로 연결) */
   var BOOKS = {
     sale:[
       {ico:"🎨", n:"마음을 채우는 컬러링북", tag:"판매중",
@@ -3007,23 +2988,23 @@ var Room = (function(){
       {ico:"🌷", n:"할머니의 비밀 정원 · 사계절 기억 여행", tag:"판매중",
        d:"컬러링북 2권 · 종이책 114쪽 · 13,900원 · ISBN 979-11-12-39741-6", u:LINKS.bookk2},
       {ico:"🤖", n:"나만의 AI 자동비서 만들기", tag:"판매중",
-       d:"전자책 · 이기복·정종운 공저 · 두온교육 · 예스24 10,000원", u:LINKS.yes24}
+       d:"전자책 · 이기복·정종운 공저 · 10,000원", u:LINKS.yes24}
     ],
     review:[
       {ico:"🖍", n:"마음을 채우는 컬러링북 전자책", tag:"심사중",
-       d:"PDF 전자책 9,900원 · ISBN 979-11-12-39936-6 · 부크크 726550"},
+       d:"PDF 전자책 9,900원 · ISBN 979-11-12-39936-6 · 접수 726550"},
       {ico:"🛎", n:"내비서 AI 에이전트", tag:"심사중",
-       d:"147쪽 · 말로 시켜서 책·앱·유튜브까지 끝내는 실전 가이드 · 부크크 728165"},
+       d:"147쪽 · 말로 시켜서 책·앱·영상까지 끝내는 실전 가이드 · 접수 728165"},
       {ico:"❄️", n:"눈 오는 날, 할머니의 따뜻한 보따리", tag:"심사중",
-       d:"그림 동화책 1권 · B5 57쪽 · 14,900원 · 부크크 726660"}
+       d:"그림 동화책 1권 · B5 57쪽 · 14,900원 · 접수 726660"}
     ],
     wip:[
       {ico:"🚀", n:"라이브핏 AI로 준비하는 나의 첫 판매", tag:"집필",
        d:"180쪽 · 내 상품 설명에서 첫 판매 영상까지 · 표지·조판·등록 예정"},
       {ico:"📗", n:"AI 왕초보 탈출기", tag:"출간예정",
-       d:"크라운출판사 · 176쪽 교정 64건 반영 · 인쇄 일정 조율 중"},
+       d:"출판사 계약 · 176쪽 교정 64건 반영 · 인쇄 일정 조율 중"},
       {ico:"🧭", n:"AI 에이전트 왕초보 활용서 (가제)", tag:"원고완성",
-       d:"223쪽 · 피클·닷츠·메타 뮤즈·클로드 듀엣 + 지휘자 실습"}
+       d:"223쪽 · 최신 AI 비서 4종 비교 + 지휘자 실습"}
     ]
   };
 
@@ -3045,17 +3026,60 @@ var Room = (function(){
   function tplLibrary(){
     return '<div class="libSum">' +
         '<span>📚 책 8종</span><span>🛒 지금 판매 3종</span>' +
-        '<span>⏳ 부크크 심사 3권</span><span>✍️ 집필·원고 3권</span>' +
+        '<span>⏳ 출판 심사 3권</span><span>✍️ 집필·원고 3권</span>' +
       '</div>' +
       bookBlock("지금 살 수 있는 책", BOOKS.sale) +
-      bookBlock("부크크 심사 중 — 승인되면 여기서 바로 열립니다", BOOKS.review) +
+      bookBlock("출판 심사 중 — 승인되면 여기서 바로 열립니다", BOOKS.review) +
       bookBlock("집필 · 원고 완성", BOOKS.wip) +
       '<div class="blk"><h3>책 만들기 의뢰</h3>' +
-        '<p>원고만 있으면 표지·조판·부크크 등록·심사 대응까지 맡습니다. 전자책과 아마존 KDP 영문판도 같은 원고로 만듭니다.</p>' +
-        '<div class="priceRow"><span class="pr"><b>표지 + 등록 대행</b><small>부크크 POD 기준</small></span><span class="amt">45~60만 원</span></div>' +
+        '<p>원고만 있으면 표지·조판·출판 등록·심사 대응까지 맡습니다. 전자책과 해외 영문판도 같은 원고로 만듭니다.</p>' +
+        '<div class="priceRow"><span class="pr"><b>표지 + 등록 대행</b><small>주문형 출판(POD) 기준</small></span><span class="amt">45~60만 원</span></div>' +
         '<div class="priceRow"><span class="pr"><b>조판까지</b><small>분량·사양에 따라 조정</small></span><span class="amt">60~90만 원</span></div>' +
-        '<div class="btnRow"><a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡으로 원고 상담하기</a></div>' +
-      "</div>";
+        '<div class="btnRow"><a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">상담 채널로 원고 문의</a></div>' +
+      '</div>';
+  }
+
+  /* ── AI 활용 7원칙 벽 (이기복 고유 콘텐츠) ─────────────
+     세계 AI 기업·인물 이름은 쓰지 않고, 대표님이 직접 지키는 원칙만 담는다. */
+  var HALLW = [
+    {n:"말로 시킨다", e:"Ask", d:"손으로 누르던 일을 말로 맡긴다. AI 비서·음성·채팅이 그 시작입니다."},
+    {n:"하루 한 번", e:"Daily", d:"매일 한 가지만 직접 해 본다. 많이 아는 것보다 한 번 해 본 것이 남습니다."},
+    {n:"돈부터 본다", e:"Value", d:"배움은 수익으로 확인한다. 강의·책·앱 중 무엇이 돈이 되는지 먼저 정합니다."},
+    {n:"직접 만든다", e:"Build", d:"책·앱·영상을 손으로 만든다. 남의 것을 베끼지 않고 내 원고·내 화면으로 짓습니다."},
+    {n:"공개해 증명", e:"Show", d:"만든 것은 열어 보여 준다. 링크 하나로 누구나 바로 써 보게 합니다."},
+    {n:"기록은 자동", e:"Auto", d:"반복되는 입력·정리·안내는 기계에 맡긴다. 사람은 판단과 인사에 집중합니다."},
+    {n:"이웃에 먼저", e:"Share", d:"가족과 이웃, 동네 가게에 먼저 써 본다. 그 자리가 곧 다음 강의의 교재가 됩니다."}
+  ];
+  function tplHall(){
+    var rows = HALLW.map(function(m, i){
+      return '<div class="hallRow">' +
+        '<span class="hallNo">' + (i+1 < 10 ? "0"+(i+1) : (i+1)) + '</span>' +
+        '<span class="hallName"><b>'+m.n+'</b><i>'+m.e+'</i></span>' +
+        '<span class="hallCo">원칙 '+(i+1)+'</span>' +
+        '<span class="hallTech">'+m.d+'</span>' +
+      '</div>';
+    }).join("");
+
+    return '<div class="hallLead">' +
+        '<p>AI는 배우는 것보다<br>부려서 남기는 것이 먼저입니다.</p>' +
+        '<small>이기복의 AI 활용 7원칙 · 딸깍 AI 교육</small>' +
+      '</div>' +
+      '<div class="blk"><h3>AI 활용 7원칙</h3>' + rows + '</div>' +
+      '<div class="blk"><h3>왜 이 벽을 세웠나</h3>' +
+        '<p>도구는 계속 바뀌어도, AI를 써서 남기는 방법은 몇 가지로 정리됩니다. 그 원칙을 오피스 가운데 금빛 벽에 새겨 두었습니다.</p>' +
+        '<p>강의에서도 이 순서로 진행합니다. 이름과 이론을 외우는 수업이 아니라, <b>오늘 하나를 직접 해 보고 결과를 손에 쥐는 수업</b>입니다.</p>' +
+      '</div>' +
+      '<div class="blk"><h3>이 원칙으로 만든 것</h3><ul>' +
+        "<li>책 8종 — 시니어 컬러링북 1·2권, 그림 동화책, AI 실전서</li>" +
+        "<li>웹앱 6종 — 사기 감별기 · QR 스튜디오 · 내비서 AI · 컬러링북 · 공공조달 문제 · 라이브핏 AI</li>" +
+        "<li>강의 3과목 — AI 초급 · AI 활용 · 스마트폰 앱 활용</li>" +
+      "</ul></div>" +
+      '<div class="blk"><h3>바로 써 보기</h3><div class="btnRow">' +
+        '<button class="btn gold" type="button" data-go="apps">앱 체험관</button>' +
+        '<button class="btn" type="button" data-go="lounge">강의·컨설팅 라운지</button>' +
+        '<a class="btn" href="'+LINKS.kakao+'" target="_blank" rel="noopener">채팅 상담</a>' +
+      '</div></div>' +
+      '<div class="blk"><p class="tiny" style="color:rgba(58,48,32,.8);font-weight:600">© 2026 이기복 · All Rights Reserved. 무단 복제·변형·재배포 및 상업적 이용을 금합니다.</p></div>';
   }
 
   /* ── 방문자 ───────────────────────────────── */
@@ -3107,7 +3131,7 @@ var Room = (function(){
     var rail = $("zoneRail");
     rail.innerHTML = ORDER.map(function(id){
       return '<button type="button" class="railBtn" data-zone="'+id+'" role="tab">'+ZONES[id].ico+" "+short[id]+'</button>';
-    }).join("") + '<button type="button" class="railBtn hall" data-hall="1" role="tab">🏛 명예의 전당</button>';
+    }).join("") + '<button type="button" class="railBtn hall" data-hall="1" role="tab">🏛 AI 활용 7원칙</button>';
     Array.prototype.forEach.call(rail.querySelectorAll("[data-zone]"), function(b){
       b.addEventListener("click", function(){ walkTo(b.getAttribute("data-zone"), true); });
     });
@@ -3118,7 +3142,7 @@ var Room = (function(){
     var chips = $("chipsRail");
     chips.innerHTML = ORDER.map(function(id){
       return '<button type="button" data-zone="'+id+'" role="tab">'+ZONES[id].ico+" "+short[id]+'</button>';
-    }).join("") + '<button type="button" data-hall="1">🏛 명예의 전당</button>';
+    }).join("") + '<button type="button" data-hall="1">🏛 AI 활용 7원칙</button>';
     Array.prototype.forEach.call(chips.querySelectorAll("[data-zone]"), function(b){
       b.addEventListener("click", function(){ walkTo(b.getAttribute("data-zone"), true); });
     });
@@ -3293,6 +3317,11 @@ var Room = (function(){
 
   /* ── 시작 ─────────────────────────────────── */
   function boot(){
+    /* © 2026 이기복 · All Rights Reserved — 무단 복제·변형·재배포 및 상업적 이용 금지 */
+    try{
+      console.log("%c© 2026 이기복 · All Rights Reserved", "font-weight:700;color:#8d6c22");
+      console.log("%c이 페이지의 3D 일러스트·디자인·코드·문구는 이기복의 순수 창작물입니다. 무단 복제·변형·재배포 및 상업적 이용을 금합니다.", "color:#4a3a1e");
+    }catch(e){}
     world.innerHTML = Room.build();
     var svg = world.querySelector("svg");
     if(svg) svg.setAttribute("preserveAspectRatio","xMidYMid meet");
