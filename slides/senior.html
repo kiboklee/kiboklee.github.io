@@ -695,12 +695,16 @@ function startStudent(){
   state.n = Math.min(48, Math.max(1, parseInt(q.get('n')||'1',10)));
   state.s = Math.min(8, Math.max(1, parseInt(q.get('s')||'1',10)));
   renderStudent(); fitStudent();
-  try{
-    const saved = JSON.parse(localStorage.getItem('senior48/sync')||'null');
-    if(saved && saved.from==='instructor' && saved.ts > Date.now()-1000*60*60*8){
-      state.n = saved.n; state.s = saved.s; setBlack(!!saved.black); renderStudent();
-    }
-  }catch(e){}
+  // 주소에 회차·장이 지정돼 있으면 그 장을 그대로 엽니다(복습·공유 링크).
+  const hasDeepLink = q.has('n') || q.has('s');
+  if(!hasDeepLink){
+    try{
+      const saved = JSON.parse(localStorage.getItem('senior48/sync')||'null');
+      if(saved && saved.from==='instructor' && saved.ts > Date.now()-1000*60*60*8){
+        state.n = saved.n; state.s = saved.s; setBlack(!!saved.black); renderStudent();
+      }
+    }catch(e){}
+  }
   if(ch) ch.postMessage({type:'hello'});
   if(window.innerWidth < 760){
     const t = $('#sTip'); t.classList.add('on');
