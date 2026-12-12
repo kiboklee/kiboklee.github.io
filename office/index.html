@@ -1883,11 +1883,14 @@ a{color:inherit}
     n.timer = setTimeout(function(){ npcStep(n); }, 1700 + Math.random() * 3600);
   }
 
+  var npcLastHandoff = 0;
   function npcHandoff(n){
+    if(Date.now() - npcLastHandoff < 7000) return;   /* 서류 전달은 가끔만 */
     for(var i=0;i<npcs.length;i++){
       var o = npcs[i];
       if(o === n || o.zone !== n.zone) continue;
       if(n.carry){
+        npcLastHandoff = Date.now();
         n.carry = false; n.el.classList.remove("carry");
         o.carry = true; o.el.classList.add("carry");
         npcSay(n, "서류 넘깁니다", true);
@@ -1895,6 +1898,7 @@ a{color:inherit}
         return;
       }
       if(Math.random() < .45){
+        npcLastHandoff = Date.now();
         o.carry = true; o.el.classList.add("carry");
         npcSay(n, "이거 전달해 주세요", true);
         return;
