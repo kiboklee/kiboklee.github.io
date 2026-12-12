@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>frame test</title>
+<style>html,body{margin:0;background:#2a2a2a;font:12px sans-serif;color:#ddd}iframe{border:0;transform-origin:top left;display:block}#wrap{display:flex;gap:0}</style>
+</head><body>
+<div id="wrap"></div>
+<script>
+var p=new URLSearchParams(location.search);
+var w=+(p.get('w')||390), h=+(p.get('h')||844), s=+(p.get('s')||0.6);
+var d=document.createElement('div');
+d.style.cssText='width:'+(w*s)+'px;height:'+(h*s)+'px;overflow:hidden;margin:8px;box-shadow:0 0 0 1px #555';
+var f=document.createElement('iframe');
+f.src='/office/';
+f.width=w; f.height=h;
+f.style.transform='scale('+s+')';
+d.appendChild(f);
+document.getElementById('wrap').appendChild(d);
+</script>
+</body></html>

@@ -419,11 +419,11 @@ a{color:inherit}
   background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer;
 }
 .phClose svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.zoneRail{display:flex;gap:5px;margin-top:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.zoneRail{display:flex;gap:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .zoneRail::-webkit-scrollbar{display:none}
 .railBtn{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-  padding:5px 9px;border-radius:999px;font-size:10.5px;white-space:nowrap;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 8px;border-radius:999px;font-size:10px;white-space:nowrap;
   background:rgba(255,255,255,.045);border:1px solid var(--line-soft);
   color:var(--dim);cursor:pointer;transition:.18s;
 }
@@ -604,9 +604,9 @@ a{color:inherit}
   display:grid;place-items:center;
   padding:20px;
   background:
-    radial-gradient(90% 60% at 50% 0%,rgba(22,48,79,.75),rgba(6,11,18,.94) 62%),
-    rgba(4,8,13,.92);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    radial-gradient(90% 60% at 50% 0%,rgba(22,48,79,.55),rgba(6,11,18,.88) 62%),
+    rgba(4,8,13,.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   transition:opacity .45s,visibility .45s;
 }
 .intro[hidden]{display:none}
@@ -739,7 +739,7 @@ a{color:inherit}
   .persona span{font-size:10px}
 }
 @media (max-height:700px){
-  .zRole{display:none}
+  .zRole{font-size:9.5px;-webkit-line-clamp:1}
   .zone{padding:8px 10px;gap:2px}
   .zIco{width:22px;height:22px;border-radius:7px}
   .zIco svg{width:12px;height:12px}
@@ -1365,8 +1365,15 @@ a{color:inherit}
       avatar.classList.remove("walking");
       avatar.setAttribute("data-here","true");
       avatar.style.transitionDuration = "";
-      showBubble(ZONES[id].bubble);
-      if(open !== false) openZone(id, false);
+      if(open !== false){
+        if(isMobile()){
+          /* 모바일: 말풍선 인사 → 잠시 뒤 상세 시트 */
+          showBubble(ZONES[id].bubble);
+          setTimeout(function(){ if(state.zone === id) openZone(id, false); }, 950);
+        } else {
+          openZone(id, false);
+        }
+      }
     }, dur + 30);
 
     highlight(id);
@@ -1748,7 +1755,7 @@ a{color:inherit}
     highlight("desk");
     setTimeout(function(){
       placeAvatar(false);
-      showBubble(ZONES.desk.bubble);
+      if(isMobile()) showBubble(ZONES.desk.bubble);
     }, 80);
     // 모바일에서는 사무실 장면을 먼저 보여 주고, 인포 데스크를 누르면 상담이 열립니다.
   }
