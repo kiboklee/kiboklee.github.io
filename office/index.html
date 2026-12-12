@@ -276,7 +276,7 @@ a{color:inherit}
 @keyframes stepA{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-15deg)}}
 @keyframes stepB{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(13deg)}}
 .actor .tag{
-  position:absolute;left:0;bottom:-18px;transform:translateX(-50%) scale(var(--inv,1));
+  position:absolute;left:0;bottom:-4px;transform:translate(-50%,0) scale(var(--inv,1));
   transform-origin:50% 0;
   padding:2px 8px;border-radius:7px;white-space:nowrap;
   background:rgba(255,253,248,.95);border:1px solid rgba(184,145,63,.34);
@@ -317,6 +317,28 @@ a{color:inherit}
   filter:drop-shadow(0 2px 3px rgba(90,64,30,.35));
 }
 .actor.carry .doc{opacity:1}
+
+/* 말풍선 오버레이 */
+.bubbles{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.bub2{
+  position:absolute;left:0;top:0;
+  width:max-content;max-width:230px;
+  padding:7px 11px;border-radius:12px;
+  background:rgba(255,253,248,.98);
+  border:1px solid rgba(184,145,63,.5);
+  box-shadow:0 16px 30px -18px rgba(74,55,24,.72);
+  font-size:11.5px;line-height:1.42;color:#332a1d;text-align:center;
+  white-space:normal;
+  opacity:0;transition:opacity .28s, transform .28s;
+  transform:translate(-50%,-100%);
+}
+.bub2.show{opacity:1}
+.bub2 b{color:var(--gold-2)}
+.bub2::after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:rgba(255,253,248,.98);
+}
+.bub2.npc{font-size:11px;max-width:190px;padding:6px 9px}
 
 /* HUD */
 .hudLive{
@@ -831,6 +853,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     <section class="stage" id="stage" aria-label="3차원 가상 오피스. 끌어서 둘러보고, 부서 이름을 눌러 이동합니다.">
       <div class="world" id="world"></div>
       <div class="labels" id="labels"></div>
+      <div class="bubbles" id="bubbles"></div>
       <div class="hudLive"><i></i>AI 직원 5명 근무 중 · 3D 오피스</div>
       <p class="hint"><b>끌어서</b> 둘러보기 · <b>＋</b> 확대 · 부서를 누르면 이동합니다</p>
       <div class="hudCtl">
@@ -2207,7 +2230,7 @@ var Room = (function(){
   var state = { nick:"방문객", persona:"guest", zone:"desk", chat:[], chips:[], typing:false };
 
   var $ = function(id){ return document.getElementById(id); };
-  var stage = $("stage"), world = $("world"), labelsEl = $("labels"),
+  var stage = $("stage"), world = $("world"), labelsEl = $("labels"), bubLayer = $("bubbles"),
       panel = $("panel"), panelBody = $("panelBody"), intro = $("intro"), backdrop = $("backdrop");
 
   var VB = Room.VB, COS = Math.cos(Math.PI/6);
@@ -2293,8 +2316,12 @@ var Room = (function(){
     Room.LABELS.forEach(function(L){
       var el = labelEls[L.id]; if(!el) return;
       el.setAttribute("data-pin", pin ? "1" : "0");
-      el.style.left = (view.x + WX(L.x,L.y)*view.z).toFixed(1)+"px";
-      el.style.top  = (view.y + WY(L.x,L.y,L.z)*view.z).toFixed(1)+"px";
+      var sw = stageBox().w;
+      var lx = view.x + WX(L.x,L.y)*view.z;
+      var ly = view.y + WY(L.x,L.y,L.z)*view.z;
+      lx = Math.max(pin ? 24 : 74, Math.min(sw - (pin ? 24 : 74), lx));
+      el.style.left = lx.toFixed(1)+"px";
+      el.style.top  = ly.toFixed(1)+"px";
     });
     if(actors && actors.length){
       var k = Math.max(1, Math.min(1.36, 0.245/view.z));
@@ -2365,16 +2392,18 @@ var Room = (function(){
   function makeActor(id, kind, color, name){
     var el = document.createElement("div");
     el.className = "actor " + kind;
-    el.innerHTML = '<span class="shadow"></span><span class="ring"></span>' +
+    el.innerHTML = '<span class="ashadow"></span><span class="ring"></span>' +
       '<span class="actorFlip">' + actorSvg(kind, color) + '</span>' +
       '<span class="tag">' + name + '</span>' +
-      '<span class="doc">📄</span>' +
-      '<span class="bub"></span>';
+      '<span class="doc">📄</span>';
     world.appendChild(el);
+    var bub = document.createElement("div");
+    bub.className = "bub2" + (kind === "npc" ? " npc" : "");
+    bubLayer.appendChild(bub);
     return {
       id:id, kind:kind, name:name, el:el,
       flip:el.querySelector(".actorFlip"),
-      bub:el.querySelector(".bub"),
+      bub:bub,
       tag:el.querySelector(".tag"),
       x:0, y:0, path:[], speed:50, walking:false, dwellUntil:0,
       bubbleT:0, carry:false
@@ -2384,6 +2413,15 @@ var Room = (function(){
   function renderActor(a){
     var px = WX(a.x, a.y), py = WY(a.x, a.y, 0);
     a.el.style.transform = "translate("+px.toFixed(1)+"px,"+py.toFixed(1)+"px) scale("+a.k+")";
+    if(a.bub.classList.contains("show")){
+      var s = stageBox();
+      var sx = view.x + px*view.z;
+      var sy = view.y + py*view.z - (a.kind === "visitor" ? 174 : 152)*a.k*view.z - 8;
+      var hw = (a.bubW || a.bub.offsetWidth || 100)/2 + 8;
+      sx = Math.max(hw, Math.min(s.w - hw, sx));
+      sy = Math.max(48, sy);
+      a.bub.style.transform = "translate("+sx.toFixed(1)+"px,"+sy.toFixed(1)+"px) translate(-50%,-100%)";
+    }
   }
 
   function setPos(a, x, y){ a.x = x; a.y = y; renderActor(a); }
@@ -2439,18 +2477,9 @@ var Room = (function(){
       if(actors[i] !== a) actors[i].bub.classList.remove("show");
     }
     a.bub.innerHTML = html;
-    a.bub.style.setProperty("--bx","0px");
     a.bub.classList.add("show");
-    /* 화면 밖으로 나가지 않게 좌우로 밀어 넣기 */
-    (function(el, actor){
-      var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
-      var bx = 0;
-      if(r.width){
-        if(r.left < s.left + 8) bx = (s.left + 8) - r.left;
-        else if(r.right > s.right - 8) bx = (s.right - 8) - r.right;
-      }
-      if(bx) el.style.setProperty("--bx", (bx/(actor.k||1)).toFixed(1)+"px");
-    })(a.bub, a);
+    a.bubW = a.bub.offsetWidth;
+    renderActor(a);
     speechBusy = now + (dur||3400);
     clearTimeout(a.bubbleT);
     a.bubbleT = setTimeout(function(){
@@ -2471,7 +2500,7 @@ var Room = (function(){
     [650,668],[650,948],[860,385],[1080,668],[1080,948],[1220,948],[240,668]
   ];
   var EDGES = [[0,3],[3,1],[1,8],[8,2],[2,9],[9,10],[10,7],[7,6],[6,1],[6,4],[3,4],[4,5],[5,7],[4,12]];
-  var ANODE = { studio:3, library:4, desk:6, lounge:6, apps:10, boss:2, hall:5, entry:11 };
+  var ANODE = { studio:3, library:4, desk:6, lounge:7, apps:10, boss:2, hall:5, entry:11 };
 
   function nodeAdj(){
     var adj = {};
