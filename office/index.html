@@ -1351,7 +1351,7 @@ var Room = (function(){
   };
   var ANCHOR = {
     entry:{x:1200, y:975}, studio:{x:330, y:378}, library:{x:430, y:560}, desk:{x:650, y:634},
-    lounge:{x:636, y:686}, apps:{x:1080, y:690}, boss:{x:1060, y:352}, hall:{x:300, y:900}
+    lounge:{x:620, y:918}, apps:{x:1080, y:884}, boss:{x:1060, y:352}, hall:{x:300, y:900}
   };
 
   var LABELS = [
@@ -2576,10 +2576,9 @@ var Room = (function(){
     var pts = routeTo(from, zone);
     highlight(zone);
     state.zone = zone;
-    if(open && isMobile()){ openZone(zone, false); focusZone(zone); }
-    walk(visitorActor, pts, 128, function(){
+    if(open){ openZone(zone, false); focusZone(zone); }
+    walk(visitorActor, pts, 150, function(){
       visitorActor.el.classList.add("here");
-      if(open !== false && !isMobile()) openZone(zone, false);
       if(done) done();
       scheduleStroll();
     });
