@@ -141,6 +141,7 @@
 
   /* 표지 */
   .cover{justify-content:space-between}
+  .cover .brand{display:none}
   .cover .ctop{display:flex;gap:10px;align-items:center}
   .cover .pill{font-size:20px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:6px 18px}
   .cover .pill.ghost{background:none;color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 40%,#fff)}
@@ -232,6 +233,8 @@
   .student .shud{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;padding:0 18px;font-size:13px;color:#5C6878;pointer-events:none}
   .student .sblack{position:absolute;inset:0;background:#000;display:none}
   .student .sblack.on{display:block}
+  .stip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(10,16,22,.82);color:#E8ECF2;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  .stip.on{opacity:1}
 
   /* 모달 */
   .modal{position:fixed;inset:0;background:rgba(10,16,22,.72);z-index:950;display:none;align-items:center;justify-content:center;padding:20px}
@@ -249,9 +252,10 @@
   /* 모바일 강사 화면 */
   @media(max-width:760px){
     .teach.on{display:block;height:auto;overflow:auto}
+    .tbar .ico[onclick^="scriptFont"]{display:none}
     .tbar{position:sticky;top:0;z-index:40;gap:6px;padding:7px 8px}
     .tbar .tinfo b{font-size:13px;max-width:40vw}
-    .stagewrap{padding:8px 8px 96px}
+    .stagewrap{padding:8px 8px 14px}
     .nextbar{display:none}
     .panel{border-left:0;border-top:1px solid #202B38}
     .script p{font-size:16px}
@@ -352,6 +356,7 @@
 <div id="student" class="student">
   <div class="swrap" id="swrap"><div id="sSlide"></div></div>
   <div class="sblack" id="sBlack"></div>
+  <div class="stip" id="sTip">화면 왼쪽·오른쪽을 누르면 넘어갑니다 · 두 손가락으로 벌리면 크게 볼 수 있습니다</div>
 </div>
 
 <div class="black" id="black"><b>화면을 잠시 비웁니다</b><span style="font-size:13px">선생님이 다시 켭니다</span></div>
@@ -697,6 +702,10 @@ function startStudent(){
     }
   }catch(e){}
   if(ch) ch.postMessage({type:'hello'});
+  if(window.innerWidth < 760){
+    const t = $('#sTip'); t.classList.add('on');
+    setTimeout(()=>t.classList.remove('on'), 5000);
+  }
   document.title = `수강생 화면 · ${L[state.n-1].n}강 ${L[state.n-1].t}`;
 }
 
@@ -719,10 +728,29 @@ function copyLink(){
 
 /* QR은 빌드 때 미리 만든 것을 재사용합니다(외부 API 없음). */
 
+/* 수강생 화면: 좌/우 탭으로 넘기기 */
+document.addEventListener('click', e=>{
+  if(!$('#student').classList.contains('on')) return;
+  if($('#modal').classList.contains('on')) return;
+  const x = e.clientX / window.innerWidth;
+  if(x < 0.32) stepStudent(-1); else if(x > 0.68) stepStudent(1);
+});
+function stepStudent(d){
+  const s2 = state.s + d;
+  if(s2 < 1){ if(state.n > 1){ state.n--; state.s = 8; } else return; }
+  else if(s2 > 8){ if(state.n < 48){ state.n++; state.s = 1; } else return; }
+  else state.s = s2;
+  renderStudent();
+}
+
 /* ── 키보드 ── */
 document.addEventListener('keydown', e=>{
   if(/input|textarea/i.test(e.target.tagName)) return;
-  if($('#student').classList.contains('on')) return;
+  if($('#student').classList.contains('on')){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); stepStudent(1); }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); stepStudent(-1); }
+    return;
+  }
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); step(1); }
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); step(-1); }
   else if(e.key==='b'||e.key==='B'){ toggleBlack(); }
