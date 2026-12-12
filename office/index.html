@@ -240,7 +240,7 @@ a{color:inherit}
   padding:clamp(9px,1.1vw,14px);
   text-align:left;
   border-radius:clamp(12px,1.2vw,16px);
-  background:linear-gradient(168deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 62%,rgba(255,255,255,.012));
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.032) 40%,rgba(255,255,255,.008) 100%);
   border:1px solid rgba(255,255,255,.11);
   backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px);
@@ -290,9 +290,14 @@ a{color:inherit}
   color:var(--dim-2);line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
+.zone::after{ /* 방 앞쪽 가장자리 라인 */
+  content:"";position:absolute;left:9%;right:9%;bottom:5px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(216,180,120,.28),transparent);
+  opacity:.55;pointer-events:none;
+}
 .zone .zArt{
-  position:absolute;right:-6px;bottom:-8px;width:62px;height:62px;
-  opacity:.085;pointer-events:none;
+  position:absolute;right:-14px;bottom:-18px;width:96px;height:96px;
+  opacity:.09;pointer-events:none;
   transition:opacity .3s;
 }
 .zone .zArt svg{width:100%;height:100%;stroke:var(--gold-2);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
@@ -729,6 +734,7 @@ a{color:inherit}
   .zStatus{display:none}
   .zName{font-size:11.5px;line-height:1.22}
   .zRole{font-size:9px;-webkit-line-clamp:2}
+  .zArt{width:80px;height:80px;right:-12px;bottom:-14px}
   .avInner{width:44px;height:56px}
   .avSprite{width:38px;height:52px}
   .avBubble{max-width:min(66vw,260px);font-size:11.5px;padding:8px 10px}
@@ -744,7 +750,7 @@ a{color:inherit}
   .zIco{width:22px;height:22px;border-radius:7px}
   .zIco svg{width:12px;height:12px}
   .zName{font-size:clamp(11px,1vw,13px)}
-  .zArt{width:48px;height:48px;opacity:.07}
+  .zArt{width:72px;height:72px;opacity:.08}
   .avBubble{font-size:11px;padding:6px 9px;max-width:180px}
   .introCard{padding:18px 20px}
   .introCard h2{font-size:clamp(18px,2.6vw,22px)}
@@ -1325,7 +1331,7 @@ a{color:inherit}
     var r = zoneEls[id].getBoundingClientRect();
     var s = scene.getBoundingClientRect();
     var x = r.left - s.left + r.width * 0.5;
-    var y = r.top - s.top + r.height - 8;
+    var y = r.top - s.top + r.height - (isMobile() ? 3 : 7);
     y = Math.max(40, Math.min(s.height - 4, y));
     return {x:x, y:y};
   }
