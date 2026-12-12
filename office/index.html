@@ -503,6 +503,15 @@ a{color:inherit}
   color:var(--emerald-2);background:rgba(43,122,97,.1);border:1px solid rgba(43,122,97,.22);
   vertical-align:1px;
 }
+.linkCard .badge.rev{color:#8a5a00;background:rgba(214,152,32,.13);border-color:rgba(214,152,32,.3)}
+.linkCard .badge.wip{color:#3d5b8a;background:rgba(71,110,168,.1);border-color:rgba(71,110,168,.24)}
+.linkCard .lcTxt .sub2{display:block;margin-top:3px;font-size:10.5px;color:rgba(58,48,32,.5)}
+.libSum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.libSum span{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:600;color:#4a3a1e;
+  background:rgba(255,253,248,.9);border:1px solid rgba(184,145,63,.32);
+}
 
 .btnRow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .btn{
@@ -796,6 +805,40 @@ a{color:inherit}
   .brandTxt h1{font-size:13.4px}
   .brandTxt .kick{font-size:7.4px;letter-spacing:.1em}
 }
+
+/* ── 세로형 화면(폰·세로 태블릿): 방 전체를 위에, 벨라 안내를 아래에 ──
+   방(가로:세로 ≈ 1.35)을 세로 화면(≈0.48)에 잘리지 않고 넣으려면
+   방은 화면 폭에 꼭 맞춰 위에 두고, 남는 세로 공간은 안내 패널이 채운다. */
+@media (max-width:1024px) and (orientation:portrait){
+  .main{flex-direction:column;gap:8px;padding:8px 8px 8px}
+  .stage{
+    flex:0 0 auto;
+    height:min(calc((100vw - 16px) * 0.775), 52dvh);
+    min-height:0;
+    border-radius:18px;
+  }
+  .panel{
+    position:relative;left:auto;right:auto;bottom:auto;
+    width:auto;margin:0;max-height:none;
+    flex:1 1 auto;min-height:0;
+    border:1px solid rgba(184,145,63,.34);border-radius:18px;
+    transform:none;
+  }
+  .panel.open{transform:none}
+  .panelHead{padding:11px 13px 9px}
+  .panelHead::before{display:none}
+  .phClose{display:none}
+  .backdrop{display:none}
+  .chipsRail{display:none!important}
+  .hint{display:none}
+  /* 시야 조절은 방 위쪽 하늘 자리로 (바닥·가구를 가리지 않게) */
+  .hudCtl{top:9px;right:9px;bottom:auto;gap:5px}
+  .hudCtl button{width:30px;height:30px;border-radius:10px}
+  .hudCtl button svg{width:15px;height:15px}
+  .hudCtl .zoomBtn{font-size:15px}
+  .panelBody{padding:12px 13px}
+  .panelFoot{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+}
 @media (max-height:700px){
   .introCard{padding:18px 20px}
   .introCard h2{font-size:clamp(18px,2.6vw,22px)}
@@ -919,7 +962,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     <p class="lead">위에서 내려다보는 입체 사무실입니다. 소파와 서재, 스튜디오 사이를 천천히 걸어 다니며 앱을 체험하고, 책·강의·제작 의뢰를 벨라에게 바로 물어보세요.</p>
     <div class="facts">
       <span class="fact">앱 6종 무료 체험</span>
-      <span class="fact">책 3종 판매 중</span>
+      <span class="fact">책 8종 · 3종 판매 중</span>
       <span class="fact">유튜브 3채널</span>
     </div>
     <div class="personaGrid" id="personaGrid" role="group" aria-label="방문 목적 선택">
@@ -2006,8 +2049,8 @@ var Room = (function(){
       ico:"🛎", bubble:"무엇이든 <b>물어보세요</b>", sx:.5},
     apps:{area:"apps", name:"AI 앱 체험관", kick:"App Lab", sub:"설치 없이 바로 쓰는 앱 6종",
       ico:"🧪", bubble:"<b>앱 6종</b> 바로 체험", sx:.72},
-    library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3종 · 집필 3종",
-      ico:"📚", bubble:"<b>책 3종</b> 바로 구매", sx:.74},
+    library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3 · 심사 3 · 집필 3",
+      ico:"📚", bubble:"<b>책 8종</b> 둘러보기", sx:.74},
     studio:{area:"studio", name:"유튜브 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
       ico:"🎬", bubble:"유튜브 <b>3채널</b>", sx:.7},
     lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"출강 · 제작 의뢰 · 자문",
@@ -2117,11 +2160,12 @@ var Room = (function(){
 
     { id:"books", keys:["책","전자책","종이책","예스24","부크크","저서","구매","사나요"],
       say:[
-        "지금 살 수 있는 책은 <b>3종</b>입니다.",
-        "• 《마음을 채우는 컬러링북》 — 종이책 13,900원 (A4 114쪽·도안 50)",
-        "• 《할머니의 비밀 정원 · 사계절 기억 여행》 — 종이책 13,900원 (114쪽)",
+        "책은 모두 <b>8종</b>입니다. 지금 바로 살 수 있는 책은 <b>3종</b>이에요.",
+        "• 《마음을 채우는 컬러링북》 — 종이책 13,900원 (시니어 컬러링북 1권·A4 114쪽·도안 50)",
+        "• 《할머니의 비밀 정원 · 사계절 기억 여행》 — 종이책 13,900원 (2권·114쪽·ISBN 979-11-12-39741-6)",
         "• 《나만의 AI 자동비서 만들기》 — 전자책 10,000원 (이기복·정종운 공저, 두온교육)",
-        "《내비서 AI 에이전트》, 《라이브핏 AI로 준비하는 나의 첫 판매》, 《AI 왕초보 탈출기》는 집필·감수 중입니다."
+        "부크크 심사 중 3권 — 컬러링북 1권 전자책(9,900원), 《내비서 AI 에이전트》(147쪽), 《눈 오는 날, 할머니의 따뜻한 보따리》(동화책·14,900원)",
+        "집필·원고 완성 3권 — 《라이브핏 AI로 준비하는 나의 첫 판매》(180쪽), 《AI 왕초보 탈출기》(크라운출판사), 《AI 에이전트 왕초보 활용서》(223쪽·가제)"
       ],
       ctas:[{t:"출판 서재에서 보기",zone:"library"},{t:"예스24 전자책",href:LINKS.yes24}] },
 
@@ -2234,13 +2278,15 @@ var Room = (function(){
       panel = $("panel"), panelBody = $("panelBody"), intro = $("intro"), backdrop = $("backdrop");
 
   var VB = Room.VB, COS = Math.cos(Math.PI/6);
+  /* 실제로 그려진 방의 경계(SVG 좌표). 빌드된 그림에서 다시 측정한다. */
+  var BB = { x:VB.x, y:VB.y, w:VB.w, h:VB.h };
   function WX(x,y){ return (x-y)*COS - VB.x; }        /* world 픽셀 */
   function WY(x,y,z){ return (x+y)*0.5-(z||0) - VB.y; }
 
   /* ── 화면(카메라) ─────────────────────────── */
   var view = { z:0.5, x:0, y:0, min:0.12, max:2.4 };
   function stageBox(){ var r = stage.getBoundingClientRect(); return { w:r.width, h:r.height }; }
-  function fitZoom(){ var s = stageBox(); return Math.min(s.w/VB.w, s.h/VB.h); }
+  function fitZoom(){ var s = stageBox(); return Math.min(s.w/BB.w, s.h/BB.h); }
 
   function clampPan(){
     var s = stageBox(), w = VB.w*view.z, h = VB.h*view.z;
@@ -2252,11 +2298,12 @@ var Room = (function(){
     world.style.setProperty("--inv", Math.max(0.75, Math.min(4.6, 1/view.z)).toFixed(3));
     layoutLabels();
   }
+  /* 전체 보기: 방 그림 전체(벽·창·모든 방)가 잘림 없이 한 화면에 꼭 맞게 */
   function fitView(){
     var s = stageBox();
-    view.z = Math.min(s.w/VB.w, s.h/VB.h) * 0.985;
-    view.x = (s.w - VB.w*view.z)/2;
-    view.y = (s.h - VB.h*view.z)/2;
+    view.z = Math.min(s.w/BB.w, s.h/BB.h) * 0.965;
+    view.x = (s.w - BB.w*view.z)/2 - (BB.x - VB.x)*view.z;
+    view.y = (s.h - BB.h*view.z)/2 - (BB.y - VB.y)*view.z;
     applyView();
   }
   function focusZone(id){
@@ -2651,6 +2698,8 @@ var Room = (function(){
 
   /* ── 패널 ─────────────────────────────────── */
   function isMobile(){ return window.matchMedia("(max-width:1024px)").matches; }
+  /* 폰·세로 화면은 안내 패널이 아래에 늘 붙어 있는 레이아웃 */
+  function isPhone(){ return window.matchMedia("(max-width:1024px) and (orientation:portrait)").matches; }
   function openZone(id, alreadyHere){
     highlight(id);
     renderPanel(id);
@@ -2845,30 +2894,6 @@ var Room = (function(){
       '<div class="blk"><p class="tiny">내비서 AI는 예시 이름과 데모 번호로 동작하는 발표·체험용 시제품입니다. 실제 개인정보는 들어 있지 않습니다.</p></div>';
   }
 
-  function tplLibrary(){
-    var books = [
-      {ico:"🎨", n:"마음을 채우는 컬러링북", d:"종이책 · A4 114쪽 · 도안 50 · 13,900원", u:LINKS.bookk1},
-      {ico:"🌷", n:"할머니의 비밀 정원", d:"사계절 기억 여행 · 종이책 114쪽 · 13,900원", u:LINKS.bookk2},
-      {ico:"🤖", n:"나만의 AI 자동비서 만들기", d:"전자책 · 이기복·정종운 공저 · 10,000원", u:LINKS.yes24}
-    ];
-    return '<div class="blk"><h3>지금 살 수 있는 책</h3>' + books.map(function(b){
-        return '<a class="linkCard" href="'+b.u+'" target="_blank" rel="noopener">' +
-          '<span class="lcIco" aria-hidden="true">'+b.ico+'</span>' +
-          '<span class="lcTxt"><b>'+b.n+'</b><span>'+b.d+'</span></span>' +
-          '<span class="lcArrow" aria-hidden="true">↗</span></a>';
-      }).join("") + "</div>" +
-      '<div class="blk"><h3>집필 · 감수 중</h3><ul>' +
-        "<li>《내비서 AI 에이전트》 — 말로 시켜서 책·앱·유튜브까지</li>" +
-        "<li>《라이브핏 AI로 준비하는 나의 첫 판매》</li>" +
-        "<li>《AI 왕초보 탈출기》 — 크라운출판사</li>" +
-      "</ul></div>" +
-      '<div class="blk"><h3>책 만들기 의뢰</h3>' +
-        '<p>원고만 있으면 표지·조판·부크크 등록·심사 대응까지 맡습니다. 전자책과 아마존 KDP 영문판도 같은 원고로 만듭니다.</p>' +
-        '<div class="priceRow"><span class="pr"><b>표지 + 등록 대행</b><small>부크크 POD 기준</small></span><span class="amt">45~60만 원</span></div>' +
-        '<div class="priceRow"><span class="pr"><b>조판까지</b><small>분량·사양에 따라 조정</small></span><span class="amt">60~90만 원</span></div>' +
-        '<div class="btnRow"><a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡으로 원고 상담하기</a></div>' +
-      "</div>";
-  }
 
   function tplStudio(){
     var ch = [
@@ -2930,7 +2955,7 @@ var Room = (function(){
         "<li>전) 국제라이온스협회 354-F지구 1지역부총재</li>" +
       "</ul></div>" +
       '<div class="blk"><h3>만든 것</h3><ul>' +
-        "<li>책 3종 판매 · 3종 집필 중</li>" +
+        "<li>책 8종 — 판매 3종 · 부크크 심사 3권 · 집필·원고 3권</li>" +
         "<li>웹앱 6종 (사기 감별기 · QR 스튜디오 · 내비서 AI · 컬러링북 · 공공조달 · 라이브핏)</li>" +
         "<li>유튜브 채널 3개</li>" +
       "</ul></div>" +
@@ -2971,6 +2996,66 @@ var Room = (function(){
     Array.prototype.forEach.call(panelBody.querySelectorAll("[data-go]"), function(b){
       b.addEventListener("click", function(){ walkTo(b.getAttribute("data-go"), true); });
     });
+  }
+
+  /* ── 출판 서재: 책 전체 목록 ─────────────────
+     판매 중 · 부크크 심사 중 · 집필/원고 완성까지 한 번에 보여 준다. */
+  var BOOKS = {
+    sale:[
+      {ico:"🎨", n:"마음을 채우는 컬러링북", tag:"판매중",
+       d:"시니어 컬러링북 1권 · 종이책 A4 114쪽 · 도안 50 · 13,900원", u:LINKS.bookk1},
+      {ico:"🌷", n:"할머니의 비밀 정원 · 사계절 기억 여행", tag:"판매중",
+       d:"컬러링북 2권 · 종이책 114쪽 · 13,900원 · ISBN 979-11-12-39741-6", u:LINKS.bookk2},
+      {ico:"🤖", n:"나만의 AI 자동비서 만들기", tag:"판매중",
+       d:"전자책 · 이기복·정종운 공저 · 두온교육 · 예스24 10,000원", u:LINKS.yes24}
+    ],
+    review:[
+      {ico:"🖍", n:"마음을 채우는 컬러링북 전자책", tag:"심사중",
+       d:"PDF 전자책 9,900원 · ISBN 979-11-12-39936-6 · 부크크 726550"},
+      {ico:"🛎", n:"내비서 AI 에이전트", tag:"심사중",
+       d:"147쪽 · 말로 시켜서 책·앱·유튜브까지 끝내는 실전 가이드 · 부크크 728165"},
+      {ico:"❄️", n:"눈 오는 날, 할머니의 따뜻한 보따리", tag:"심사중",
+       d:"그림 동화책 1권 · B5 57쪽 · 14,900원 · 부크크 726660"}
+    ],
+    wip:[
+      {ico:"🚀", n:"라이브핏 AI로 준비하는 나의 첫 판매", tag:"집필",
+       d:"180쪽 · 내 상품 설명에서 첫 판매 영상까지 · 표지·조판·등록 예정"},
+      {ico:"📗", n:"AI 왕초보 탈출기", tag:"출간예정",
+       d:"크라운출판사 · 176쪽 교정 64건 반영 · 인쇄 일정 조율 중"},
+      {ico:"🧭", n:"AI 에이전트 왕초보 활용서 (가제)", tag:"원고완성",
+       d:"223쪽 · 피클·닷츠·메타 뮤즈·클로드 듀엣 + 지휘자 실습"}
+    ]
+  };
+
+  function bookCard(b){
+    var bcls = b.tag === "심사중" ? " rev" : (b.tag === "판매중" ? "" : " wip");
+    var inner =
+      '<span class="lcIco" aria-hidden="true">'+b.ico+'</span>' +
+      '<span class="lcTxt"><b>'+b.n+'<span class="badge'+bcls+'">'+b.tag+'</span></b>' +
+      '<span>'+b.d+'</span></span>' +
+      (b.u ? '<span class="lcArrow" aria-hidden="true">↗</span>' : "");
+    return b.u
+      ? '<a class="linkCard" href="'+b.u+'" target="_blank" rel="noopener">'+inner+'</a>'
+      : '<div class="linkCard">'+inner+'</div>';
+  }
+  function bookBlock(title, list){
+    return '<div class="blk"><h3>'+title+'</h3>' + list.map(bookCard).join("") + '</div>';
+  }
+
+  function tplLibrary(){
+    return '<div class="libSum">' +
+        '<span>📚 책 8종</span><span>🛒 지금 판매 3종</span>' +
+        '<span>⏳ 부크크 심사 3권</span><span>✍️ 집필·원고 3권</span>' +
+      '</div>' +
+      bookBlock("지금 살 수 있는 책", BOOKS.sale) +
+      bookBlock("부크크 심사 중 — 승인되면 여기서 바로 열립니다", BOOKS.review) +
+      bookBlock("집필 · 원고 완성", BOOKS.wip) +
+      '<div class="blk"><h3>책 만들기 의뢰</h3>' +
+        '<p>원고만 있으면 표지·조판·부크크 등록·심사 대응까지 맡습니다. 전자책과 아마존 KDP 영문판도 같은 원고로 만듭니다.</p>' +
+        '<div class="priceRow"><span class="pr"><b>표지 + 등록 대행</b><small>부크크 POD 기준</small></span><span class="amt">45~60만 원</span></div>' +
+        '<div class="priceRow"><span class="pr"><b>조판까지</b><small>분량·사양에 따라 조정</small></span><span class="amt">60~90만 원</span></div>' +
+        '<div class="btnRow"><a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">카톡으로 원고 상담하기</a></div>' +
+      "</div>";
   }
 
   /* ── 방문자 ───────────────────────────────── */
@@ -3187,7 +3272,10 @@ var Room = (function(){
   backdrop.addEventListener("click", closeSheet);
 
   window.addEventListener("resize", function(){
-    clampPan(); applyView(); layoutLabels();
+    /* 전체 보기 상태에서 화면이 바뀌면(회전·주소창) 다시 꼭 맞춤 */
+    if(view.z <= fitZoom()*1.02) fitView();
+    else { clampPan(); applyView(); }
+    layoutLabels();
   });
 
   /* ── 루프 ─────────────────────────────────── */
@@ -3208,6 +3296,13 @@ var Room = (function(){
     world.innerHTML = Room.build();
     var svg = world.querySelector("svg");
     if(svg) svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+    /* 방 그림의 실제 경계를 재서 전체 보기가 방에 꼭 맞게 */
+    try{
+      var gb = svg && svg.getBBox && svg.getBBox();
+      if(gb && gb.width > 400 && gb.height > 300){
+        BB = { x:gb.x, y:gb.y, w:gb.width, h:gb.height };
+      }
+    }catch(e){}
 
     actors.forEach(function(a){ world.removeChild(a.el); });
     actors.length = 0;
@@ -3246,31 +3341,29 @@ var Room = (function(){
     renderPanel("desk");
     applyMotion();
 
-    /* 카메라: 살짝 당겨 들어갔다가 전체 보기로 부드럽게 */
-    var s = stageBox(), desk = Room.PLACE.desk;
-    var z0 = fitZoom()*1.42;
-    view.z = z0;
-    view.x = s.w*0.5 - WX(desk.x, desk.y)*z0;
-    view.y = s.h*0.55 - WY(desk.x, desk.y, 40)*z0;
-    clampPan(); applyView();
-    setTimeout(function(){
-      if(stageBox().w < 720){
-        var z1 = Math.max(fitZoom(), 0.30), s1 = stageBox();
-        view.z = z1;
-        view.x = s1.w*0.5 - WX(desk.x, desk.y)*z1;
-        view.y = s1.h*0.44 - WY(desk.x, desk.y, 60)*z1;
-        clampPan(); applyView();
-      }else{
-        fitView();
-      }
-    }, 700);
+    /* 카메라: 폰은 처음부터 전체 보기, 넓은 화면은 살짝 당겨 들어갔다가 전체 보기로 */
+    fitView();
+    if(!isPhone()){
+      var s = stageBox(), desk = Room.PLACE.desk;
+      var z0 = fitZoom()*1.42;
+      view.z = z0;
+      view.x = s.w*0.5 - WX(desk.x, desk.y)*z0;
+      view.y = s.h*0.55 - WY(desk.x, desk.y, 40)*z0;
+      clampPan(); applyView();
+      setTimeout(function(){ fitView(); }, 700);
+    }
 
     requestAnimationFrame(loop);
     setTimeout(function(){ startNpcs(); }, 1600);
 
-    window.addEventListener("load", function(){ clampPan(); applyView(); });
+    window.addEventListener("load", function(){
+      if(view.z <= fitZoom()*1.02) fitView(); else { clampPan(); applyView(); }
+    });
     if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-      document.fonts.ready.then(function(){ layoutLabels(); });
+      document.fonts.ready.then(function(){
+        if(view.z <= fitZoom()*1.02) fitView();
+        layoutLabels();
+      });
     }
   }
   boot();
