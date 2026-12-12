@@ -475,10 +475,10 @@ a{color:inherit}
 }
 .linkCard .lcTxt{flex:1 1 auto;min-width:0}
 .linkCard .lcTxt b{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
-.linkCard .lcTxt span{display:block;margin-top:2px;font-size:11px;color:var(--dim-2);line-height:1.4}
+.linkCard .lcTxt > span{display:block;margin-top:2px;font-size:11px;color:var(--dim-2);line-height:1.4}
 .linkCard .lcArrow{flex:0 0 auto;font-size:11px;color:rgba(216,180,120,.7)}
 .linkCard .badge{
-  display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:9px;font-weight:700;
+  display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:9px;line-height:1.5;font-weight:700;
   color:var(--emerald);background:rgba(56,211,166,.12);border:1px solid rgba(56,211,166,.24);
   vertical-align:1px;
 }
@@ -1437,8 +1437,8 @@ a{color:inherit}
       panel.classList.add("open");
       backdrop.classList.add("show");
       document.body.classList.add("sheetOpen");
-      panelBody.scrollTop = 0;
     }
+    if(id !== "desk") panelBody.scrollTop = 0;
   }
   function closeSheet(){
     panel.classList.remove("open");
