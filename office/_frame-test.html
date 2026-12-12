@@ -9,7 +9,7 @@ var w=+(p.get('w')||390), h=+(p.get('h')||844), s=+(p.get('s')||0.6);
 var d=document.createElement('div');
 d.style.cssText='width:'+(w*s)+'px;height:'+(h*s)+'px;overflow:hidden;margin:8px;box-shadow:0 0 0 1px #555';
 var f=document.createElement('iframe');
-f.src='/office/';
+f.src='/office/?t='+Date.now();
 f.width=w; f.height=h;
 f.style.transform='scale('+s+')';
 d.appendChild(f);
