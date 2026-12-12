@@ -353,6 +353,37 @@ a{color:inherit}
 }
 .bub2.npc{font-size:11px;max-width:190px;padding:6px 9px}
 
+/* ── 아바타 작업 말풍선 (머리 위 작은 글씨 · 늘 떠 있음) ─────────── */
+.works{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.wk{
+  position:absolute;left:0;top:0;
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 6px 2px 5px;border-radius:8px;
+  transform:translate(-50%,-100%);
+  background:rgba(255,253,248,.94);
+  border:1px solid rgba(184,145,63,.42);
+  box-shadow:0 6px 12px -9px rgba(74,55,24,.8);
+  font-size:9px;line-height:1.25;font-weight:600;color:#4b3a1d;
+  letter-spacing:-.01em;white-space:nowrap;max-width:136px;
+  overflow:hidden;text-overflow:ellipsis;
+  opacity:0;transition:opacity .45s;
+}
+.wk.on{opacity:1}
+.wk i{width:4.4px;height:4.4px;border-radius:50%;background:var(--emerald);flex:0 0 auto;
+  box-shadow:0 0 0 2px rgba(43,122,97,.14);animation:pulse 2.6s infinite}
+.wk::after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:4px solid transparent;border-top-color:rgba(255,253,248,.94);
+}
+.wk[data-st="done"]{border-color:rgba(184,145,63,.55)}
+.wk[data-st="done"] i{background:var(--gold-2);box-shadow:0 0 0 2px rgba(184,145,63,.16);animation:none}
+.wk[data-st="wait"]{border-color:rgba(192,127,34,.5)}
+.wk[data-st="wait"] i{background:#c07f22;box-shadow:0 0 0 2px rgba(192,127,34,.14);animation:none}
+@media (max-width:620px){
+  .wk{font-size:8px;max-width:110px;padding:1px 5px 1px 4px;border-radius:7px}
+  .wk::after{border-width:3px}
+}
+
 /* HUD */
 .hudLive{
   position:absolute;left:clamp(10px,1.4vw,16px);top:clamp(10px,1.4vw,16px);z-index:8;
@@ -951,6 +982,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     <section class="stage" id="stage" aria-label="3차원 가상 오피스. 끌어서 둘러보고, 부서 이름을 눌러 이동합니다.">
       <div class="world" id="world"></div>
       <div class="labels" id="labels"></div>
+      <div class="works" id="works" aria-hidden="true"></div>
       <div class="bubbles" id="bubbles"></div>
       <div class="hudLive"><i></i>AI 직원 5명 근무 중 · 3D 오피스</div>
       <p class="hint"><b>끌어서</b> 둘러보기 · <b>＋</b> 확대 · 부서를 누르면 이동합니다</p>
@@ -1079,6 +1111,8 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
   <linearGradient id="gWalnutF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#88633f"/><stop offset="1" stop-color="#553821"/></linearGradient>
   <linearGradient id="gOakF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2ab7c"/><stop offset="1" stop-color="#9a7246"/></linearGradient>
   <linearGradient id="gLeatherF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c69a6e"/><stop offset="1" stop-color="#865b35"/></linearGradient>
+  <linearGradient id="gExecF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4630"/><stop offset=".45" stop-color="#4a2e1c"/><stop offset="1" stop-color="#2a1a0d"/></linearGradient>
+  <linearGradient id="gVelvetF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e8f76"/><stop offset=".5" stop-color="#3a7861"/><stop offset="1" stop-color="#2a5847"/></linearGradient>
   <linearGradient id="gCreamF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5ecd8"/><stop offset="1" stop-color="#dbcdac"/></linearGradient>
   <linearGradient id="gGoldF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e7bd"/>
     <stop offset=".45" stop-color="#dcb973"/><stop offset="1" stop-color="#b18b40"/></linearGradient>
@@ -1120,6 +1154,7 @@ var Iso = (function(){
     leather: {t:"#c79769", f:"url(#gLeatherF)",s:"#815733"},
     cream:   {t:"#f7efdb", f:"url(#gCreamF)",  s:"#cdb995"},
     sand:    {t:"#efe2c6", f:"#e2d2b1",        s:"#cdb894"},
+    sandD:   {t:"#ead7b2", f:"#dec9a2",        s:"#c6ae84"},
     emerald: {t:"#4d8e75", f:"#37705b",        s:"#295847"},
     gold:    {t:"#f4dcaa", f:"url(#gGoldF)",   s:"#a9863f"},
     brass:   {t:"#edcf92", f:"url(#gBrassF)",  s:"#a5843c"},
@@ -1311,6 +1346,86 @@ var Iso = (function(){
     o += leafBall(x+8*s, y+12*s, 26*s+44*s, 12*s, g);
     return o;
   }
+  /* 중역 가죽 의자 — face = 앉은 사람이 보는 방향(+y / -y) */
+  function execChair(x,y,face){
+    var L = {t:"#6f4a2e", f:"url(#gExecF)", s:"#33200f"};
+    var B = {t:"#7d5636", f:"url(#gExecF)", s:"#2c1a0c"};
+    var cx = x+34, cy = y+31, o = shadow(x-8,y-8,84,80,.22);
+    /* 5발 받침 · 바퀴 */
+    for(var i=0;i<5;i++){
+      var a=i/5*Math.PI*2+0.35, ex=cx+Math.cos(a)*25, ey=cy+Math.sin(a)*25;
+      o += quad([[cx,cy,9],[ex,ey,3],[ex,ey,5.6],[cx,cy,12]], "#2c2118");
+      o += cyl(ex,ey,2.6,0,3.4,"#1c1410",8);
+    }
+    o += cyl(cx,cy,11,3.4,3,"#2c2118",16);
+    o += cyl(cx,cy,4.4,6,26,"brass",12);
+    o += box(cx-4,cy-4,30,8,8,5,"#2c2118");
+    /* 좌판 · 두툼한 쿠션 */
+    o += box(x+6,y+12,34,56,46,12,L);
+    o += quad([[x+8,y+14,46],[x+60,y+14,46],[x+60,y+56,46],[x+8,y+56,46]],"rgba(255,255,255,.10)");
+    o += box(x+9,y+15,46,50,40,3.4,{t:"#8a5f3a",f:"url(#gExecF)",s:"#3b2514"});
+    /* 등판(높은 등) — 앉은 사람 등 뒤 */
+    var by = (face === "-y") ? y+46 : y+2;
+    o += box(x+4,by,42,60,14,66,B);
+    /* 등판 쿠션 채널 + 버튼 장식 */
+    o += quad([[x+8,by+13.6,46],[x+60,by+13.6,46],[x+60,by+13.6,102],[x+8,by+13.6,102]],"rgba(255,255,255,.07)");
+    for(var c0=0;c0<3;c0++){
+      o += '<path d="M'+f(SX(x+16+c0*18,by+14.2))+' '+f(SY(x+16+c0*18,by+14.2,48))+' L'+f(SX(x+16+c0*18,by+14.2))+' '+f(SY(x+16+c0*18,by+14.2,100))+'" stroke="rgba(30,18,8,.34)" stroke-width="1.2"/>';
+    }
+    for(var r0=0;r0<4;r0++){
+      for(var c1=0;c1<4;c1++){
+        var bx = x+13+c1*13.4, bz = 54+r0*13;
+        o += '<ellipse cx="'+f(SX(bx,by+14.3))+'" cy="'+f(SY(bx,by+14.3,bz))+'" rx="1.9" ry="1.5" fill="rgba(28,16,6,.42)"/>';
+        o += '<ellipse cx="'+f(SX(bx,by+14.3)-0.5)+'" cy="'+f(SY(bx,by+14.3,bz)-0.6)+'" rx=".9" ry=".7" fill="rgba(255,240,214,.22)"/>';
+      }
+    }
+    /* 머리 받침 */
+    o += box(x+10,by-1,104,48,16,9,B);
+    o += box(x+12,by,113,44,15,7,{t:"#8a5f3a",f:"url(#gExecF)",s:"#2c1a0c"});
+    o += quad([[x+14,by+15.2,113],[x+54,by+15.2,113],[x+54,by+15.2,119],[x+14,by+15.2,119]],"rgba(255,255,255,.09)");
+    /* 팔걸이 */
+    o += box(x-2,y+14,52,8,40,5,"#2c2118");
+    o += box(x-3,y+13,56,10,42,7,B);
+    o += box(x+62,y+14,52,8,40,5,"#2c2118");
+    o += box(x+61,y+13,56,10,42,7,B);
+    /* 금장 스터드 */
+    for(var s0=0;s0<6;s0++){
+      o += '<circle cx="'+f(SX(x+5.2,by+14.4))+'" cy="'+f(SY(x+5.2,by+14.4,50+s0*11))+'" r=".95" fill="#e8cf94" opacity=".85"/>';
+      o += '<circle cx="'+f(SX(x+62.8,by+14.4))+'" cy="'+f(SY(x+62.8,by+14.4,50+s0*11))+'" r=".95" fill="#e8cf94" opacity=".85"/>';
+    }
+    return o;
+  }
+  /* 큰 관엽수 — 잎이 넓은 대형 화분 나무 */
+  function bigLeaf(x,y,s,z0){
+    s = s||1; z0 = z0||0;
+    var pot = 30*s, o = shadow(x-17*s,y-17*s,34*s,34*s,.18);
+    o += cone(x,y,15*s,20*s,z0,pot,"stone",18);
+    o += cyl(x,y,20.6*s,z0+pot-2.4*s,2.4*s,"marbleD",18);
+    o += cyl(x,y,17.4*s,z0+pot,1.6*s,"#3a2a1c",16);
+    var base = z0+pot+2*s, top = base+92*s;
+    /* 줄기 3개 */
+    o += '<path d="M'+P(x,y,base)+' Q '+f(SX(x,y)-3*s)+' '+f(SY(x,y,base)-38*s)+' '+f(SX(x,y)+2*s)+' '+f(SY(x,y,top))+'" stroke="#4e6b45" stroke-width="'+(3.2*s)+'" fill="none"/>';
+    o += '<path d="M'+P(x,y,base)+' Q '+f(SX(x,y)+5*s)+' '+f(SY(x,y,base)-26*s)+' '+f(SX(x,y)+7*s)+' '+f(SY(x,y,base)-62*s)+'" stroke="#45603d" stroke-width="'+(2.2*s)+'" fill="none"/>';
+    o += '<path d="M'+P(x,y,base)+' Q '+f(SX(x,y)-6*s)+' '+f(SY(x,y,base)-30*s)+' '+f(SX(x,y)-8*s)+' '+f(SY(x,y,base)-70*s)+'" stroke="#3e5837" stroke-width="'+(2*s)+'" fill="none"/>';
+    /* 큰 잎 — 줄기 끝에서 사방으로 */
+    var T = [[x, y, top], [x+7*s, y, base+62*s], [x-8*s, y, base+70*s]];
+    var angs = [-158,-124,-96,-64,-30,14,52,88,124,156];
+    var cols = ["#2f6b4c","#3a7b57","#275c40","#468f68","#316f4e"];
+    for(var i=0;i<angs.length;i++){
+      var t0 = T[i%3], ang = angs[i];
+      var len = (30 + (i%3)*5)*s, wid = (8.4 + (i%4)*1.1)*s;
+      var ax = SX(t0[0],t0[1]), ay = SY(t0[0],t0[1],t0[2]);
+      var cx0 = ax + Math.cos(ang*Math.PI/180)*len*0.5;
+      var cy0 = ay + Math.sin(ang*Math.PI/180)*len*0.5;
+      var fill = cols[i%cols.length];
+      o += '<g transform="rotate('+ang+' '+f(cx0)+' '+f(cy0)+')">'+
+           '<ellipse cx="'+f(cx0)+'" cy="'+f(cy0)+'" rx="'+f(len*0.56)+'" ry="'+f(wid)+'" fill="'+fill+'"/>'+
+           '<path d="M'+f(cx0-len*0.5)+' '+f(cy0)+' L'+f(cx0+len*0.48)+' '+f(cy0)+'" stroke="rgba(18,52,34,.45)" stroke-width="'+(1.2*s)+'"/>'+
+           '<path d="M'+f(cx0-len*0.34)+' '+f(cy0-1.7*s)+' L'+f(cx0+len*0.3)+' '+f(cy0-1.7*s)+'" stroke="rgba(255,255,255,.18)" stroke-width="'+(1.1*s)+'"/>'+
+           '</g>';
+    }
+    return o;
+  }
   /* 의자 — face = 앉은 사람이 보는 방향 */
   function chair(x,y,w,d,face,m){
     var K=m||"cream", o = shadow(x-2,y-2,w+4,d+4,.14);
@@ -1354,23 +1469,40 @@ var Iso = (function(){
     var body = opts.m||"leather", cush = opts.cushion||"cream";
     var frame = {t:"#6b4a2e",f:"#4d331d",s:"#3b2715"};
     var armL = opts.armL!==false, armR = opts.armR!==false;
+    var chh = opts.ch||13, bh = opts.bh||42, tuft = !!opts.tuft;
     var aw = 18, o = "";
     o += box(x,y,0,len,dep-6,11,frame);
     o += box(x+3,y+3,11,len-6,dep-12,26,body);
     var cx0 = x + (armL?aw:0) + 3, cw = len - (armL?aw:0) - (armR?aw:0) - 6;
     var n = Math.max(1, Math.round(cw/(opts.seat||92))), sw = cw/n;
     for(var i=0;i<n;i++){
-      o += box(cx0+i*sw+1.5, y+dep*0.28, 37, sw-3, dep*0.68, 13, cush);
-      o += quad([[cx0+i*sw+3,y+dep*0.28+2,50],[cx0+i*sw+sw-4,y+dep*0.28+2,50],
-                 [cx0+i*sw+sw-4,y+dep-4,50],[cx0+i*sw+3,y+dep-4,50]], "rgba(255,255,255,.16)");
+      o += box(cx0+i*sw+1.5, y+dep*0.28, 37, sw-3, dep*0.68, chh, cush);
+      o += quad([[cx0+i*sw+3,y+dep*0.28+2,37+chh+1],[cx0+i*sw+sw-4,y+dep*0.28+2,37+chh+1],
+                 [cx0+i*sw+sw-4,y+dep-4,37+chh+1],[cx0+i*sw+3,y+dep-4,37+chh+1]], "rgba(255,255,255,.16)");
+      o += '<path d="M'+f(SX(cx0+i*sw+3,y+dep*0.28+3))+' '+f(SY(cx0+i*sw+3,y+dep*0.28+3,37+chh+1))+' L'+f(SX(cx0+i*sw+sw-4,y+dep*0.28+3))+' '+f(SY(cx0+i*sw+sw-4,y+dep*0.28+3,37+chh+1))+'" stroke="rgba(255,246,222,.35)" stroke-width="1"/>';
+    }
+    for(var ii=1;ii<n;ii++){
+      o += '<path d="M'+f(SX(cx0+ii*sw,y+dep*0.28+3))+' '+f(SY(cx0+ii*sw,y+dep*0.28+3,37+chh+1.2))+' L'+f(SX(cx0+ii*sw,y+dep-4))+' '+f(SY(cx0+ii*sw,y+dep-4,37+chh+1.2))+'" stroke="rgba(150,120,70,.24)" stroke-width="1"/>';
     }
     o += box(x+(armL?aw:0), y, 0, len-(armL?aw:0)-(armR?aw:0), 15, 84, body);
     for(var j=0;j<n;j++){
-      o += box(cx0+j*sw+2, y+2, 40, sw-4, 15, 42, body);
-      o += quad([[cx0+j*sw+3,y+3,82],[cx0+j*sw+sw-3,y+3,82],[cx0+j*sw+sw-3,y+16,82],[cx0+j*sw+3,y+16,82]],"rgba(255,255,255,.10)");
+      o += box(cx0+j*sw+2, y+2, 40, sw-4, 15, bh, body);
+      o += quad([[cx0+j*sw+3,y+3,40+bh],[cx0+j*sw+sw-3,y+3,40+bh],[cx0+j*sw+sw-3,y+16,40+bh],[cx0+j*sw+3,y+16,40+bh]],"rgba(255,255,255,.12)");
+      if(tuft){
+        for(var tr=0;tr<2;tr++){
+          for(var tc=0;tc<2;tc++){
+            var bx=cx0+j*sw+sw*(tc?0.68:0.32), bz=58+tr*14;
+            o += '<ellipse cx="'+f(SX(bx,y+17.4))+'" cy="'+f(SY(bx,y+17.4,bz))+'" rx="1.9" ry="1.5" fill="rgba(52,32,14,.34)"/>';
+            o += '<ellipse cx="'+f(SX(bx,y+17.4)-0.5)+'" cy="'+f(SY(bx,y+17.4,bz)-0.6)+'" rx=".9" ry=".7" fill="rgba(255,244,220,.26)"/>';
+          }
+        }
+        o += '<path d="M'+f(SX(cx0+j*sw+3,y+17.6))+' '+f(SY(cx0+j*sw+3,y+17.6,40+bh))+' L'+f(SX(cx0+j*sw+sw-3,y+17.6))+' '+f(SY(cx0+j*sw+sw-3,y+17.6,40+bh))+'" stroke="rgba(255,246,222,.30)" stroke-width="1"/>';
+      }
     }
-    if(armL){ o += box(x,y-2,0,aw,dep+2,54,body); o += box(x-2,y-3,54,aw+4,dep+4,6,body); }
-    if(armR){ o += box(x+len-aw,y-2,0,aw,dep+2,54,body); o += box(x+len-aw-2,y-3,54,aw+4,dep+4,6,body); }
+    if(armL){ o += box(x,y-2,0,aw,dep+2,58,body); o += box(x-2,y-3,58,aw+4,dep+4,8,body); }
+    if(armR){ o += box(x+len-aw,y-2,0,aw,dep+2,58,body); o += box(x+len-aw-2,y-3,58,aw+4,dep+4,8,body); }
+    /* 금장 월트(앞단 배색) + 시트 앞쪽 둥근 코 */
+    o += '<path d="M'+f(SX(cx0,y+dep-3.6))+' '+f(SY(cx0,y+dep-3.6,37+chh+1.4))+' L'+f(SX(cx0+cw,y+dep-3.6))+' '+f(SY(cx0+cw,y+dep-3.6,37+chh+1.4))+'" stroke="rgba(236,214,168,.55)" stroke-width="1.2"/>';
     return o;
   }
   /* 소파: y축 길이 (등받이는 -x 쪽) */
@@ -1379,23 +1511,34 @@ var Iso = (function(){
     var body = opts.m||"leather", cush = opts.cushion||"cream";
     var frame = {t:"#6b4a2e",f:"#4d331d",s:"#3b2715"};
     var armA = opts.armA!==false, armB = opts.armB!==false;
+    var chh = opts.ch||13, bh = opts.bh||42, tuft = !!opts.tuft;
     var aw = 18, o = "";
     o += box(x,y,0,dep-6,len,11,frame);
     o += box(x+3,y+3,11,dep-12,len-6,26,body);
     var cy0 = y + (armA?aw:0) + 3, cl = len - (armA?aw:0) - (armB?aw:0) - 6;
     var n = Math.max(1, Math.round(cl/(opts.seat||92))), sl = cl/n;
     for(var i=0;i<n;i++){
-      o += box(x+dep*0.28, cy0+i*sl+1.5, 37, dep*0.68, sl-3, 13, cush);
-      o += quad([[x+dep*0.28+2,cy0+i*sl+3,50],[x+dep-4,cy0+i*sl+3,50],
-                 [x+dep-4,cy0+i*sl+sl-4,50],[x+dep*0.28+2,cy0+i*sl+sl-4,50]], "rgba(255,255,255,.16)");
+      o += box(x+dep*0.28, cy0+i*sl+1.5, 37, dep*0.68, sl-3, chh, cush);
+      o += quad([[x+dep*0.28+2,cy0+i*sl+3,37+chh+1],[x+dep-4,cy0+i*sl+3,37+chh+1],
+                 [x+dep-4,cy0+i*sl+sl-4,37+chh+1],[x+dep*0.28+2,cy0+i*sl+sl-4,37+chh+1]], "rgba(255,255,255,.16)");
     }
     o += box(x, y+(armA?aw:0), 0, 15, len-(armA?aw:0)-(armB?aw:0), 84, body);
     for(var j=0;j<n;j++){
-      o += box(x+2, cy0+j*sl+2, 40, 15, sl-4, 42, body);
-      o += quad([[x+3,cy0+j*sl+3,82],[x+16,cy0+j*sl+3,82],[x+16,cy0+j*sl+sl-3,82],[x+3,cy0+j*sl+sl-3,82]],"rgba(255,255,255,.10)");
+      o += box(x+2, cy0+j*sl+2, 40, 15, sl-4, bh, body);
+      o += quad([[x+3,cy0+j*sl+3,40+bh],[x+16,cy0+j*sl+3,40+bh],[x+16,cy0+j*sl+sl-3,40+bh],[x+3,cy0+j*sl+sl-3,40+bh]],"rgba(255,255,255,.12)");
+      if(tuft){
+        for(var tr2=0;tr2<2;tr2++){
+          for(var tc2=0;tc2<2;tc2++){
+            var by2=cy0+j*sl+sl*(tc2?0.68:0.32), bz2=58+tr2*14;
+            o += '<ellipse cx="'+f(SX(x+17.4,by2))+'" cy="'+f(SY(x+17.4,by2,bz2))+'" rx="1.9" ry="1.5" fill="rgba(52,32,14,.34)"/>';
+            o += '<ellipse cx="'+f(SX(x+17.4,by2)-0.5)+'" cy="'+f(SY(x+17.4,by2,bz2)-0.6)+'" rx=".9" ry=".7" fill="rgba(255,244,220,.26)"/>';
+          }
+        }
+      }
     }
-    if(armA){ o += box(x-2,y,0,dep+2,aw,54,body); o += box(x-3,y-2,54,dep+4,aw+4,6,body); }
-    if(armB){ o += box(x-2,y+len-aw,0,dep+2,aw,54,body); o += box(x-3,y+len-aw-2,54,dep+4,aw+4,6,body); }
+    if(armA){ o += box(x-2,y,0,dep+2,aw,58,body); o += box(x-3,y-2,58,dep+4,aw+4,8,body); }
+    if(armB){ o += box(x-2,y+len-aw,0,dep+2,aw,58,body); o += box(x-3,y+len-aw-2,58,dep+4,aw+4,8,body); }
+    o += '<path d="M'+f(SX(x+dep-3.6,cy0))+' '+f(SY(x+dep-3.6,cy0,37+chh+1.4))+' L'+f(SX(x+dep-3.6,cy0+cl))+' '+f(SY(x+dep-3.6,cy0+cl,37+chh+1.4))+'" stroke="rgba(236,214,168,.55)" stroke-width="1.2"/>';
     return o;
   }
   function pillow(x,y,z,w,d,h,m,rot){
@@ -1430,8 +1573,8 @@ var Iso = (function(){
   return {
     C:C, SX:SX, SY:SY, P:P, poly:poly, quad:quad, box:box, slab:slab, cyl:cyl, cone:cone,
     disc:disc, shadow:shadow, legs:legs, booksX:booksX, monitor:monitor, laptop:laptop,
-    keyboard:keyboard, deskLamp:deskLamp, tableLamp:tableLamp, plant:plant, tallPlant:tallPlant,
-    chair:chair, officeChair:officeChair, sofaX:sofaX, sofaY:sofaY, pillow:pillow, plaque:plaque, faceText:faceText, facePanel:facePanel,
+    keyboard:keyboard, deskLamp:deskLamp, tableLamp:tableLamp, plant:plant, tallPlant:tallPlant, bigLeaf:bigLeaf,
+    chair:chair, officeChair:officeChair, execChair:execChair, sofaX:sofaX, sofaY:sofaY, pillow:pillow, plaque:plaque, faceText:faceText, facePanel:facePanel,
     rug:rug, mat:mat
   };
 })();
@@ -1551,6 +1694,48 @@ var Room = (function(){
       g += '<rect x="'+(m*330-3.5)+'" y="0" width="7" height="290" fill="#cebb97"/>';
       g += '<rect x="'+(m*330-3.5)+'" y="0" width="2.4" height="290" fill="#ffffff" opacity=".35"/>';
     }
+
+    /* ── 고급 드레이프 커튼 — 금장 봉 · 발란스 · 양 끝 무거운 원단 ── */
+    function drape(u,w){
+      var pinch = w*0.24, xl = u+pinch, xr = u+w-pinch, bt = 8, o = "";
+      var path = 'M'+f(u)+' 10 L'+f(u+w)+' 10 '+
+        'C '+f(u+w)+' 74 '+f(xr+2)+' 108 '+f(xr)+' 132 '+
+        'C '+f(xr-1)+' 180 '+f(u+w-bt)+' 236 '+f(u+w-bt)+' 282 '+
+        'L '+f(u+bt)+' 282 '+
+        'C '+f(u+bt)+' 236 '+f(xl+1)+' 180 '+f(xl)+' 132 '+
+        'C '+f(xl-2)+' 108 '+f(u)+' 74 '+f(u)+' 10 Z';
+      o += '<path d="'+path+'" fill="#f6ebd4"/>';
+      var N = 6, tones = ["#fbf3e0","#e5d0a8","#f7edd9","#e1cba1","#f5e9d1","#e7d4af"];
+      for(var i=0;i<N;i++){
+        var t0=i/N, t1=(i+1)/N;
+        var xt0=u+w*t0, xt1=u+w*t1;
+        var xm0=xl+(xr-xl)*t0, xm1=xl+(xr-xl)*t1;
+        var xb0=(u+bt)+((u+w-bt)-(u+bt))*t0, xb1=(u+bt)+((u+w-bt)-(u+bt))*t1;
+        o += '<path d="M'+f(xt0)+' 10 L'+f(xt1)+' 10 L'+f(xm1)+' 132 L'+f(xb1)+' 282 L'+f(xb0)+' 282 L'+f(xm0)+' 132 Z" fill="'+tones[i%tones.length]+'"/>';
+      }
+      for(var j=1;j<N;j++){
+        var t2=j/N;
+        var xt=u+w*t2, xm=xl+(xr-xl)*t2, xb=(u+bt)+((u+w-bt)-(u+bt))*t2;
+        o += '<path d="M'+f(xt)+' 10 C '+f(xt)+' 74 '+f(xm)+' 108 '+f(xm)+' 132 C '+f(xm)+' 180 '+f(xb)+' 236 '+f(xb)+' 282" stroke="rgba(146,112,64,.28)" stroke-width="1.5" fill="none"/>';
+      }
+      o += '<rect x="'+f(xl-3)+'" y="127" width="'+f(xr-xl+6)+'" height="8" rx="4" fill="url(#gBrassF)"/>';
+      o += '<rect x="'+f(xl-3)+'" y="128" width="'+f(xr-xl+6)+'" height="1.6" fill="#fff6d8" opacity=".65"/>';
+      o += '<circle cx="'+f(u+w/2)+'" cy="142" r="5.6" fill="url(#gGoldF)" stroke="#a9863f" stroke-width=".7"/>';
+      o += '<path d="M'+f(u+w/2-3.6)+' 147 l-2.6 17 M'+f(u+w/2+3.6)+' 147 l2.6 17" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round"/>';
+      o += '<ellipse cx="'+f(u+w/2)+'" cy="284" rx="'+f(w*0.62)+'" ry="5" fill="rgba(80,58,26,.20)" filter="url(#soft)"/>';
+      return o;
+    }
+    g += '<rect x="-14" y="2" width="1348" height="7" rx="3.4" fill="url(#gBrassF)"/>';
+    g += '<circle cx="-12" cy="5.4" r="6.6" fill="url(#gGoldF)"/><circle cx="1332" cy="5.4" r="6.6" fill="url(#gGoldF)"/>';
+    g += drape(-6, 124) + drape(1192, 124);
+    /* 발란스(상단 천판) — 스캘럽 밑단 + 금장 브레이드 */
+    var sca = 'M0 36';
+    for(var vq=0; vq<W; vq+=40) sca += ' q 20 14 40 0';
+    g += '<rect x="0" y="10" width="'+W+'" height="26" fill="#f3e6c8"/>';
+    g += '<path d="'+sca+' L'+W+' 10 L0 10 Z" fill="#efdfbd" stroke="rgba(146,112,64,.22)" stroke-width=".8"/>';
+    g += '<path d="'+sca+'" fill="none" stroke="url(#gGoldLine)" stroke-width="1.7"/>';
+    g += '<rect x="0" y="10" width="'+W+'" height="2.6" fill="#fbf4e2"/>';
+    g += '<rect x="0" y="43" width="'+W+'" height="8" fill="rgba(120,92,52,.06)"/>';
     g += '</g>';
     return g;
   }
@@ -1847,15 +2032,21 @@ var Room = (function(){
   function lounge(){
     var o = "";
     rugAt(486,714,310,182,"#eadfc4","rgba(184,145,63,.45)");
-    /* L자 소파 */
+    /* L자 소파 — 두툼한 가죽 쿠션 · 버튼 장식 · 금장 배색 */
     var o2 = "";
-    o2 += I.shadow(500,714,300,180,.20);
-    o2 += I.sofaX(512,730,262,74,{m:"leather",cushion:"cream",armL:false,armR:true,seat:92});
-    o2 += I.sofaY(512,730,150,74,{m:"leather",cushion:"cream",armA:false,armB:true,seat:92});
-    /* 쿠션 */
-    o2 += I.box(596,744,44,32,11,30,{t:"#f8f0dd",f:"#eadfc4",s:"#d8c9a8"});
-    o2 += I.box(700,744,44,32,11,30,{t:"#3f7f68",f:"#336b57",s:"#28594a"});
-    o2 += I.box(530,800,44,11,30,30,{t:"#f8f0dd",f:"#eadfc4",s:"#d8c9a8"});
+    o2 += I.shadow(500,714,300,180,.22);
+    o2 += I.sofaX(512,730,262,74,{m:{t:"#46866c",f:"url(#gVelvetF)",s:"#2a5847"},cushion:"sandD",armL:false,armR:true,seat:92,ch:17,bh:44,tuft:true});
+    o2 += I.sofaY(512,730,150,74,{m:{t:"#46866c",f:"url(#gVelvetF)",s:"#2a5847"},cushion:"sandD",armA:false,armB:true,seat:92,ch:17,bh:44,tuft:true});
+    /* 쿠션 (벨벳 · 금장 배색) */
+    o2 += I.box(596,744,56,32,11,30,{t:"#f8f0dd",f:"#eadfc4",s:"#d8c9a8"});
+    o2 += I.box(700,744,56,32,11,30,{t:"#3f7f68",f:"#336b57",s:"#28594a"});
+    o2 += I.box(530,802,56,11,30,30,{t:"#f8f0dd",f:"#eadfc4",s:"#d8c9a8"});
+    o2 += I.box(636,748,56,26,10,24,{t:"#c9a45c",f:"#b18b40",s:"#8d6c22"});
+    /* 무릎 담요 (오른쪽 팔걸이에 걸쳐 둠) */
+    o2 += I.quad([[750,726,61],[782,726,61],[782,810,61],[750,810,61]], "#f2e7cf");
+    o2 += I.quad([[750,810,61],[782,810,61],[782,814,22],[750,814,22]], "#e6d7b6");
+    for(var fr=0;fr<6;fr++) o2 += I.quad([[752+fr*5.2,814,22],[754+fr*5.2,814,22],[754+fr*5.2,814,13],[752+fr*5.2,814,13]], "#d9c9a6");
+    o2 += I.quad([[752,730,61.6],[780,730,61.6],[780,808,61.6],[752,808,61.6]], "none", 'stroke="rgba(180,150,96,.35)" stroke-width="1"');
     /* 커피 테이블 */
     var tx=628, ty=816, tw=134, td=70;
     o2 += I.shadow(tx-4,ty-4,tw+8,td+8,.16);
@@ -1952,8 +2143,8 @@ var Room = (function(){
     o += I.cyl(dx+52,dy+16,4,80,9,"white",12);
     o += I.plaque(dx+88,dy+44,80,44,12);
     o += I.faceText(dx+90,dy+50,82,40,9,"이기복",7,"#3a2a10","Noto Serif KR, serif",.4,"middle");
-    /* 의자 */
-    o += I.officeChair(1086,64,"+y","#3a2f22");
+    /* 중역 가죽 의자 (높은 등 · 버튼 장식 · 금장 받침) */
+    o += I.execChair(1058,14,"+y");
     o += I.chair(1016,236,54,50,"-y","leather");
     o += I.chair(1148,236,54,50,"-y","leather");
     /* 수납장 */
@@ -2033,6 +2224,12 @@ var Room = (function(){
     add(840, I.tallPlant(452,382,.72));
     add(1760, I.tallPlant(1292,466,.78));
     add(1400, I.plant(920,470,.62));
+    /* 구석마다 큰 관엽수 */
+    add(690, I.bigLeaf(52,44,1.42));
+    add(1585, I.bigLeaf(1268,32,1.3));
+    add(1010, I.bigLeaf(58,660,1.18));
+    add(1905, I.bigLeaf(28,998,1.2));
+    add(2295, I.bigLeaf(1292,994,1.1));
     /* 중앙 오브제 */
     var o = I.shadow(690,930,50,50,.10);
     o += I.cyl(704,944,6,0,2,"brass",12);
@@ -2230,7 +2427,7 @@ var Room = (function(){
     { id:"career", keys:["경력","누구","이력","프로필","소개","교수","대표","어떤 분","무슨 일"],
       say:[
         "<b>이기복</b> — 지우티엔씨 대표 · AI 실전 교육 교수.",
-        "현) 인천시민대학 교수 · 고려직업전문학교 교수 · 필리핀 GTCC대학 객원교수 · 재단법인 국제평생교육개발원 교수 · 재단법인 국제유니버시티평생교육원 교수 · 사단법인 국제레크리에이션협회 교수 · 한국전문직업능력개발원 교수.",
+        "현) 인천시민대학 AI 시민교수 · 고려직업전문학교 교수 · 필리핀 GTCC대학 객원교수 · 재단법인 국제평생교육개발원 교수 · 사단법인 국제유니버시티평생교육원 교수 · 사단법인 국제레크리에이션협회 교수 · 한국전문직업능력개발원 교수.",
         "전) 국제라이온스협회 354-F지구 1지역부총재.",
         "AI 강의와 책·앱을 함께 만들고, 만든 것을 직접 공개해 증명하는 방식으로 일합니다."
       ],
@@ -2322,6 +2519,7 @@ var Room = (function(){
 
   var $ = function(id){ return document.getElementById(id); };
   var stage = $("stage"), world = $("world"), labelsEl = $("labels"), bubLayer = $("bubbles"),
+      worksEl = $("works"),
       panel = $("panel"), panelBody = $("panelBody"), intro = $("intro"), backdrop = $("backdrop");
 
   var VB = Room.VB, COS = Math.cos(Math.PI/6);
@@ -2344,6 +2542,7 @@ var Room = (function(){
     world.style.transform = "translate("+view.x.toFixed(2)+"px,"+view.y.toFixed(2)+"px) scale("+view.z+")";
     world.style.setProperty("--inv", Math.max(0.75, Math.min(4.6, 1/view.z)).toFixed(3));
     layoutLabels();
+    updateWorkChips();
   }
   /* 전체 보기: 방 그림 전체(벽·창·모든 방)가 잘림 없이 한 화면에 꼭 맞게 */
   function fitView(){
@@ -2417,12 +2616,25 @@ var Room = (function(){
       el.style.left = lx.toFixed(1)+"px";
       el.style.top  = ly.toFixed(1)+"px";
     });
+    measureLabels();
     if(actors && actors.length){
       var k = Math.max(1, Math.min(1.36, 0.245/view.z));
       actors.forEach(function(a){
         if(a.k !== k){ a.k = k; renderActor(a); }
       });
     }
+  }
+  /* 방 이름표 자리 — 작업 말풍선이 이름표를 덮지 않도록 */
+  var labelBoxes = [];
+  function measureLabels(){
+    var st = stage.getBoundingClientRect();
+    labelBoxes = [];
+    Room.LABELS.forEach(function(L){
+      var el = labelEls[L.id]; if(!el) return;
+      var r = el.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      labelBoxes.push({ x:r.left-st.left+r.width/2, y:r.top-st.top, w:r.width, h:r.height });
+    });
   }
 
   /* ── 직원·아바타 ───────────────────────────── */
@@ -2446,6 +2658,16 @@ var Room = (function(){
     plan:["library","boss","lounge","desk"],
     build:["studio","apps","library","lounge"],
     dev:["apps","desk","studio","library"]
+  };
+
+  /* ── 머리 위 작업 말풍선 (공개용 · 쇼룸 대표 작업만) ─────────────────
+     개인정보·내부 일·금액은 올리지 않는다. 두세 개를 천천히 돌려 “일하는 중”을 보인다. */
+  var WORK = {
+    bella:   [{t:"책 8종 원고 다듬는 중", st:"doing"}, {t:"상담 접수 정리 중", st:"doing"}],
+    research:[{t:"앱 4종 품질 점검 중", st:"doing"}, {t:"강의 공고 살피는 중", st:"doing"}],
+    plan:    [{t:"4트랙 강의안 정리 중", st:"doing"}, {t:"출판 심사 대기 중", st:"wait"}],
+    build:   [{t:"유튜브 4채널 기획 중", st:"doing"}, {t:"새 책 표지 다듬는 중", st:"doing"}],
+    dev:     [{t:"상표·저작권 안내 중", st:"doing"}, {t:"앱 업데이트 준비 중", st:"doing"}]
   };
 
   function actorSvg(kind, color){
@@ -2494,14 +2716,95 @@ var Room = (function(){
     var bub = document.createElement("div");
     bub.className = "bub2" + (kind === "npc" ? " npc" : "");
     bubLayer.appendChild(bub);
+    var wk = document.createElement("div");
+    wk.className = "wk";
+    wk.innerHTML = '<i></i><span class="wkt"></span>';
+    wk.setAttribute("aria-hidden", "true");
+    worksEl.appendChild(wk);
     return {
       id:id, kind:kind, name:name, el:el,
       flip:el.querySelector(".actorFlip"),
-      bub:bub,
+      bub:bub, wk:wk, wkt:wk.querySelector(".wkt"),
+      works: (kind === "npc" && WORK[id]) ? WORK[id] : null,
+      wi:0, wkW:0, chipOn:false,
       tag:el.querySelector(".tag"),
       x:0, y:0, path:[], speed:50, walking:false, dwellUntil:0,
       bubbleT:0, carry:false
     };
+  }
+
+  /* 말풍선 글자를 바꾸고 폭을 다시 잰다 (숨겨져 있어도 폭은 잴 수 있다) */
+  function setWork(a){
+    if(!a.works || !a.works.length) return;
+    var it = a.works[a.wi % a.works.length];
+    a.wk.setAttribute("data-st", it.st || "doing");
+    a.wkt.textContent = it.t;
+    a.wkW = Math.min(138, Math.ceil(a.wk.offsetWidth || 0));
+  }
+
+  /* 다섯 명의 작업 말풍선을 한꺼번에 배치한다 — 겹치는 것은 숨긴다. */
+  function updateWorkChips(){
+    if(!actors.length) return;
+    var s = stageBox(), list = [], show = !!intro.hidden;
+    for(var i=0;i<actors.length;i++){
+      var a = actors[i];
+      if(!a.wk || a.kind !== "npc" || !a.works || !show){
+        if(a.wk && a.chipOn){ a.chipOn = false; a.wk.classList.remove("on"); }
+        continue;
+      }
+      var px = WX(a.x,a.y), py = WY(a.x,a.y,0);
+      var headY = view.y + (py - 150*a.k)*view.z;
+      var w = a.wkW || 60;
+      var x = view.x + px*view.z;
+      x = Math.max(w/2 + 3, Math.min(s.w - w/2 - 3, x));
+      list.push({a:a, x:x, y:Math.max(26, headY - 2), w:w});
+    }
+    /* 화면 앞쪽(아래) 직원부터 놓고, 겹치면 위로 한 칸씩 올려 다섯 개가 모두 보이게 */
+    list.sort(function(p,q){ return q.y - p.y; });
+    var placed = [];
+    for(var k=0;k<list.length;k++){
+      var it = list[k], chosen = null, fallback = null;
+      for(var tries=0;tries<5;tries++){
+        var cy = it.y - tries*18, hit = false;
+        for(var j=0;j<placed.length;j++){
+          var p2 = placed[j];
+          if(Math.abs(p2.x - it.x) < (p2.w + it.w)/2 + 2 && Math.abs(p2.y - cy) < 17){ hit = true; break; }
+        }
+        if(hit) continue;
+        if(fallback === null) fallback = cy;
+        var lhit = false;
+        for(var b0=0;b0<labelBoxes.length;b0++){
+          var lb = labelBoxes[b0];
+          if(Math.abs(lb.x - it.x) < (lb.w + it.w)/2 + 2 && cy > lb.y - 2 && cy - 15 < lb.y + lb.h + 2){ lhit = true; break; }
+        }
+        if(!lhit){ chosen = cy; break; }
+      }
+      if(chosen === null) chosen = fallback;      /* 이름표 피할 자리가 없으면 겹쳐도 보인다 */
+      if(chosen === null){
+        if(it.a.chipOn){ it.a.chipOn = false; it.a.wk.classList.remove("on"); }
+        it.a.wk.style.transform = "translate("+it.x.toFixed(1)+"px,"+it.y.toFixed(1)+"px) translate(-50%,-100%)";
+        continue;
+      }
+      placed.push({x:it.x, y:chosen, w:it.w});
+      if(!it.a.chipOn){ it.a.chipOn = true; it.a.wk.classList.add("on"); }
+      it.a.wk.style.transform = "translate("+it.x.toFixed(1)+"px,"+chosen.toFixed(1)+"px) translate(-50%,-100%)";
+    }
+  }
+
+  /* 작업 말풍선을 천천히 돌린다 (한 명씩 · 11초) */
+  var workTurn = 0;
+  function startWorkClock(){
+    setInterval(function(){
+      if(paused || !intro.hidden) return;
+      var pool = actors.filter(function(a){ return a.kind === "npc" && a.works && a.works.length > 1; });
+      if(!pool.length) return;
+      workTurn = (workTurn + 1) % pool.length;
+      var a = pool[workTurn];
+      a.wi = (a.wi + 1) % a.works.length;
+      setWork(a);
+      updateWorkChips();
+      if(a.bub.classList.contains("show")) renderActor(a);
+    }, 11000);
   }
 
   function renderActor(a){
@@ -2510,7 +2813,9 @@ var Room = (function(){
     if(a.bub.classList.contains("show")){
       var s = stageBox();
       var sx = view.x + px*view.z;
-      var sy = view.y + py*view.z - (a.kind === "visitor" ? 174 : 152)*a.k*view.z - 8;
+      /* 말풍선은 머리 위로 — 작업 말풍선이 떠 있으면 그 위로 올린다 */
+      var headY = view.y + (py - (a.kind === "visitor" ? 170 : 150)*a.k)*view.z;
+      var sy = headY - (a.chipOn ? 21 : 6);
       var hw = (a.bubW || a.bub.offsetWidth || 100)/2 + 8;
       sx = Math.max(hw, Math.min(s.w - hw, sx));
       sy = Math.max(48, sy);
@@ -2969,12 +3274,12 @@ var Room = (function(){
       '<p>AI를 처음 접하는 분도 그날 바로 써먹을 수 있게 가르칩니다. 강의로 가르친 것을 책과 앱으로 직접 만들어 공개하고, 만든 앱은 무료로 열어 둡니다.</p>' +
       '<p>국내 교수 · 필리핀 GTCC 객원교수로 강단에 서고, 시니어·중장년·소상공인 대상 실전 교육을 합니다.</p></div>' +
       '<div class="blk"><h3>경력</h3><ul>' +
+        "<li>인천시민대학 AI 시민교수</li>" +
         "<li>지우티엔씨 대표</li>" +
-        "<li>인천시민대학 교수</li>" +
         "<li>고려직업전문학교 교수</li>" +
         "<li>필리핀 GTCC대학 객원교수</li>" +
         "<li>재단법인 국제평생교육개발원 교수</li>" +
-        "<li>재단법인 국제유니버시티평생교육원 교수</li>" +
+        "<li>사단법인 국제유니버시티평생교육원 교수</li>" +
         "<li>사단법인 국제레크리에이션협회 교수</li>" +
         "<li>한국전문직업능력개발원 교수</li>" +
         "<li>전) 국제라이온스협회 354-F지구 1지역부총재</li>" +
@@ -3405,6 +3710,7 @@ var Room = (function(){
         if(actors[i].path.length) stepActor(actors[i], dt);
       }
     }
+    updateWorkChips();
     requestAnimationFrame(loop);
   }
 
@@ -3442,6 +3748,7 @@ var Room = (function(){
     buildLabels();
     buildRail();
     fitView();
+    actors.forEach(function(a){ if(a.kind === "npc") setWork(a); });
 
     var start = Room.ANCHOR.entry;
     setPos(visitorActor, start.x, start.y);
@@ -3476,6 +3783,7 @@ var Room = (function(){
     }
 
     requestAnimationFrame(loop);
+    startWorkClock();
     setTimeout(function(){ startNpcs(); }, 1600);
 
     window.addEventListener("load", function(){
