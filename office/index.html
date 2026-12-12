@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>실리콘밸리 AI 가상 오피스 | 이기복 · 딸깍 AI 교육</title>
+<title>실리콘밸리 AI 가상 오피스 | 이기복 · 지우티엔씨 대표 · AI 실전 교육 교수</title>
 <meta name="description" content="이기복의 공개 가상 오피스. 위에서 내려다보는 3D 사무실을 둘러보며 AI 앱 6종을 체험하고, 책·강의·제작 의뢰를 벨라에게 바로 물어보세요. 설치 없이 브라우저에서 열립니다.">
 <meta name="author" content="이기복">
 <meta name="copyright" content="© 2026 이기복 · All Rights Reserved. 무단 복제·변형·재배포 및 상업적 이용 금지">
@@ -19,7 +19,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="이기복 · 딸깍 AI 교육">
+<meta property="og:site_name" content="이기복 · 지우티엔씨 대표 · AI 실전 교육 교수">
 <meta property="og:title" content="실리콘밸리 AI 가상 오피스 | 이기복">
 <meta property="og:description" content="3D 사무실을 둘러보며 앱 체험·책·강의 상담까지. 24시간 열려 있는 공개 오피스.">
 <meta property="og:url" content="https://kiboklee.github.io/office/">
@@ -134,6 +134,10 @@ a{color:inherit}
   overflow:hidden;text-overflow:ellipsis;
 }
 .brandTxt h1 em{font-style:normal;color:var(--gold-2)}
+.brandTxt .role{
+  display:block;margin-top:1px;font-size:9.5px;font-weight:700;letter-spacing:.02em;
+  color:rgba(58,48,32,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 .topbar .spacer{flex:1 1 auto}
 .livePill{
   display:inline-flex;align-items:center;gap:7px;
@@ -745,6 +749,10 @@ a{color:inherit}
 .introCard .kick{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(141,108,34,.85);font-weight:700}
 .introCard h2{margin:8px 0 0;font-family:var(--serif);font-size:clamp(21px,3.2vw,27px);font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
 .introCard h2 em{font-style:normal;color:var(--gold-2)}
+.introCard .introRole{
+  margin:7px auto 0;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  color:rgba(141,108,34,.92);
+}
 .introCard .lead{margin:9px auto 0;max-width:380px;font-size:12.8px;line-height:1.7;color:var(--dim)}
 .facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .fact{
@@ -830,6 +838,7 @@ a{color:inherit}
   .emblem{flex:0 0 32px;width:32px;height:32px;border-radius:10px}
   .emblem svg{width:17px;height:17px}
   .brandTxt .kick{font-size:8px;letter-spacing:.14em}
+  .brandTxt .role{font-size:8.5px}
   .livePill{display:none}
   .main{padding:8px 8px 0}
   .stage{border-radius:18px}
@@ -848,6 +857,7 @@ a{color:inherit}
   .visitor{padding:6px 7px;max-width:44px}
   .brandTxt h1{font-size:13.4px}
   .brandTxt .kick{font-size:7.4px;letter-spacing:.1em}
+  .brandTxt .role{font-size:7.6px}
 }
 
 /* ── 세로형 화면(폰·세로 태블릿): 방 전체를 위에, 벨라 안내를 아래에 ──
@@ -926,6 +936,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
       <span class="brandTxt">
         <span class="kick">Silicon Valley · 3D Virtual Office</span>
         <h1>실리콘밸리 AI 가상 오피스 <em>· 이기복</em></h1>
+        <span class="role">지우티엔씨 대표 · AI 실전 교육 교수</span>
       </span>
     </div>
     <span class="spacer"></span>
@@ -1004,6 +1015,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     </div>
     <div class="kick">Welcome to the Lounge</div>
     <h2 id="introTitle">어서 오세요,<br><em>이기복의 3D AI 오피스</em>입니다</h2>
+    <p class="introRole">지우티엔씨 대표 · AI 실전 교육 교수</p>
     <p class="lead">위에서 내려다보는 입체 사무실입니다. 소파와 서재, 스튜디오 사이를 천천히 걸어 다니며 앱을 체험하고, 책·강의·제작 의뢰를 벨라에게 바로 물어보세요.</p>
     <div class="facts">
       <span class="fact">앱 6종 무료 체험</span>
@@ -1011,7 +1023,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
       <span class="fact">영상 3채널</span>
     </div>
     <div class="personaGrid" id="personaGrid" role="group" aria-label="방문 목적 선택">
-      <button class="persona" type="button" data-persona="founder" aria-pressed="false"><span class="em">🚀</span><b>예비 창업가</b><span>아이디어를 서비스로</span></button>
+      <button class="persona" type="button" data-persona="founder" aria-pressed="false"><span class="em">🛠</span><b>제작 의뢰</b><span>앱·책·영상 만들기</span></button>
       <button class="persona" type="button" data-persona="student" aria-pressed="false"><span class="em">🎓</span><b>수강생</b><span>수업·자료 안내</span></button>
       <button class="persona" type="button" data-persona="owner" aria-pressed="false"><span class="em">🏪</span><b>소상공인</b><span>홍보·매출 이야기</span></button>
       <button class="persona" type="button" data-persona="guest" aria-pressed="false"><span class="em">☕</span><b>구경꾼</b><span>그냥 둘러보기</span></button>
@@ -2109,8 +2121,8 @@ var Room = (function(){
 
 
   var PERSONAS = {
-    founder:{emo:"🚀", label:"예비 창업가",
-      hello:"안녕하세요, {name}님. 벨라입니다. 아이디어를 앱·책·강의로 바꾸는 일을 돕고 있어요. 사업 검증부터 웹앱 제작 견적까지 편하게 물어보세요.",
+    founder:{emo:"🛠", label:"제작 의뢰",
+      hello:"안녕하세요, {name}님. 벨라입니다. 아이디어를 앱·책·영상으로 만드는 일을 돕고 있어요. 만들고 싶은 것과 견적을 편하게 물어보세요.",
       chips:["앱 제작 의뢰는 얼마인가요?","어떤 AI 강의를 하시나요?","무료로 체험해 볼 앱이 있나요?","AI로 수익 만드는 법"]},
     student:{emo:"🎓", label:"수강생",
       hello:"안녕하세요, {name}님! 벨라입니다. 수업에서 배우는 내용, 강의 자료, 실습 앱 체험을 안내해 드릴게요.",
@@ -2217,7 +2229,7 @@ var Room = (function(){
 
     { id:"career", keys:["경력","누구","이력","프로필","소개","교수","대표","어떤 분","무슨 일"],
       say:[
-        "<b>이기복</b> — 지우티엔씨 대표, 딸깍 AI 교육.",
+        "<b>이기복</b> — 지우티엔씨 대표 · AI 실전 교육 교수. 앱·책·강의로 만든 것을 무료로 열어 둡니다.",
         "현) 인천시민대학 교수 · 고려직업전문학교 교수 · 필리핀 GTCC대학 객원교수 · 재단법인 국제평생교육개발원 교수 · 재단법인 국제유니버시티평생교육원 교수 · 사단법인 국제레크리에이션협회 교수 · 한국전문직업능력개발원 교수.",
         "전) 국제라이온스협회 354-F지구 1지역부총재.",
         "AI 강의와 책·앱을 함께 만들고, 만든 것을 직접 공개해 증명하는 방식으로 일합니다."
@@ -2953,7 +2965,7 @@ var Room = (function(){
 
   function tplBoss(){
     return '<div class="blk">' +
-      '<p style="font-size:14px;line-height:1.7"><b>이기복</b><br><span style="font-size:12px;color:var(--dim-2)">지우티엔씨 대표 · 딸깍 AI 교육</span></p>' +
+      '<p style="font-size:14px;line-height:1.7"><b>이기복</b><br><span style="font-size:12px;color:var(--dim-2)">지우티엔씨 대표 · AI 실전 교육 교수</span></p>' +
       '<p>AI를 처음 접하는 분도 그날 바로 써먹을 수 있게 가르칩니다. 강의로 가르친 것을 책과 앱으로 직접 만들어 공개하고, 만든 앱은 무료로 열어 둡니다.</p>' +
       '<p>국내 교수 · 필리핀 GTCC 객원교수로 강단에 서고, 시니어·중장년·소상공인 대상 실전 교육을 합니다.</p></div>' +
       '<div class="blk"><h3>경력</h3><ul>' +
@@ -3074,7 +3086,7 @@ var Room = (function(){
 
     return '<div class="hallLead">' +
         '<p>AI는 배우는 것보다<br>부려서 남기는 것이 먼저입니다.</p>' +
-        '<small>이기복의 AI 활용 7원칙 · 딸깍 AI 교육</small>' +
+        '<small>이기복의 AI 활용 7원칙 · 지우티엔씨 대표 · AI 실전 교육 교수</small>' +
       '</div>' +
       '<div class="blk"><h3>AI 활용 7원칙</h3>' + rows + '</div>' +
       '<div class="blk"><h3>왜 이 벽을 세웠나</h3>' +
@@ -3109,7 +3121,7 @@ var Room = (function(){
       out:"코딩 없이 하루 만에 내 명함 페이지 · 웹앱 · 가상 오피스 완성(링크로 공개)",
       fee:"1:1 3시간 <b>30만 원부터</b> · 4회 과정 <b>70만 원부터</b>" },
     { no:"03", name:"소상공인 AI 마케팅 · 매출 패키지",
-      who:"자영업 · 예비 창업자",
+      who:"자영업 · 소상공인 · 매장 운영자",
       time:"3시간 특강 · 또는 1:1 4회",
       out:"매장 홍보 글 · 쇼츠 영상 · 상담 채널을 한 번에 세팅",
       fee:"1:1 4회 <b>70만 원부터</b> · 매장 홍보 대행 월 <b>29만 원부터</b>" },
