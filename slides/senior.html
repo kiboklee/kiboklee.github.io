@@ -553,7 +553,7 @@ function openStudent(n){
 }
 function openStudentWindow(n, s){
   const u = new URL(location.href);
-  u.search = `?mode=student&n=${n||state.n}&s=${s||state.s}`; u.hash='';
+  u.search = `?mode=student&n=${n||state.n}&s=${s||state.s}&sync=1`; u.hash='';
   const w = window.open(u.toString(), 'senior48student', 'width=1280,height=760');
   if(!w) alert('팝업이 막혀 있습니다. 주소창 오른쪽의 팝업 차단을 허용해 주세요.');
 }
@@ -661,8 +661,10 @@ function sync(role){
   if(ch) ch.postMessage(msg);
   try{ localStorage.setItem('senior48/sync', JSON.stringify(msg)); }catch(e){}
 }
+let studentFollow = true;
 function applyState(m){
   if(!m || m.ts < lastSync) return;
+  if($('#student').classList.contains('on') && !studentFollow) return;
   if(m.from === 'student') return;
   lastSync = m.ts;
   state.n = m.n; state.s = m.s;
@@ -697,7 +699,8 @@ function startStudent(){
   renderStudent(); fitStudent();
   // 주소에 회차·장이 지정돼 있으면 그 장을 그대로 엽니다(복습·공유 링크).
   const hasDeepLink = q.has('n') || q.has('s');
-  if(!hasDeepLink){
+  studentFollow = q.get('sync') === '1';
+  if(!hasDeepLink && studentFollow){
     try{
       const saved = JSON.parse(localStorage.getItem('senior48/sync')||'null');
       if(saved && saved.from==='instructor' && saved.ts > Date.now()-1000*60*60*8){
