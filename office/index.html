@@ -2612,6 +2612,12 @@ var Room = (function(){
       if(!r.width || !r.height) return;
       labelBoxes.push({ x:r.left-st.left+r.width/2, y:r.top-st.top, w:r.width, h:r.height });
     });
+    /* “AI 직원 5명 근무 중” 알약도 피해 간다 */
+    var hud = document.querySelector(".hudLive");
+    if(hud){
+      var hr = hud.getBoundingClientRect();
+      if(hr.width) labelBoxes.push({ x:hr.left-st.left+hr.width/2, y:hr.top-st.top, w:hr.width, h:hr.height });
+    }
   }
 
   /* ── 직원·아바타 ───────────────────────────── */
