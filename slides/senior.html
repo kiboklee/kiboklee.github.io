@@ -235,6 +235,68 @@
   .student .sblack.on{display:block}
   .stip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(10,16,22,.82);color:#E8ECF2;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
   .stip.on{opacity:1}
+  .mnav{display:none}
+  /* 폰 세로 화면: 16:9 대신 읽기 좋은 세로 카드로 */
+  body.mstudent{background:#FFFDF8}
+  body.mstudent .student{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body.mstudent .swrap{position:static;transform:none!important;width:100%}
+  body.mstudent .slide{width:100%;height:auto;min-height:100vh;padding:20px 18px 84px;overflow:visible}
+  body.mstudent .slide h2{font-size:30px;margin-top:10px;line-height:1.28}
+  body.mstudent .slide .lead{font-size:17px}
+  body.mstudent .tag{font-size:14px;padding:4px 12px}
+  body.mstudent .cover{justify-content:flex-start;gap:16px}
+  body.mstudent .cover .pill{font-size:14px;padding:4px 12px}
+  body.mstudent .cover .cnum{font-size:68px}
+  body.mstudent .cover h1{font-size:34px}
+  body.mstudent .cover .csub{font-size:18px;margin-top:8px}
+  body.mstudent .cover .cgoal{font-size:18px;margin-top:16px;padding-left:14px;border-left-width:4px}
+  body.mstudent .cover .cgoal b{font-size:14px}
+  body.mstudent .cover .cfoot{font-size:14px;margin-top:18px}
+  body.mstudent .cover .brand{display:none}
+  body.mstudent .agenda{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  body.mstudent .ag{padding:12px;border-radius:12px}
+  body.mstudent .ag b{font-size:26px} body.mstudent .ag b small{font-size:14px}
+  body.mstudent .ag span{font-size:15px} body.mstudent .ag em{font-size:12px}
+  body.mstudent .goalbox{margin-top:16px;padding:14px}
+  body.mstudent .goalbox span{font-size:13px}
+  body.mstudent .goalbox p{font-size:19px}
+  body.mstudent .why{grid-template-columns:1fr;gap:9px;margin-top:14px;align-items:stretch}
+  body.mstudent .wy{padding:14px 16px;border-radius:14px;gap:4px}
+  body.mstudent .wy .n{font-size:18px} body.mstudent .wy h3{font-size:21px} body.mstudent .wy p{font-size:16px}
+  body.mstudent .steps h2{font-size:26px}
+  body.mstudent .steplist{margin-top:12px;gap:8px}
+  body.mstudent .steplist li{padding:10px 12px;gap:10px;border-radius:12px}
+  body.mstudent .steplist .sn{width:30px;height:30px;font-size:15px}
+  body.mstudent .steplist b{font-size:18px} body.mstudent .steplist p{font-size:14.5px}
+  body.mstudent .tip{font-size:14px;padding:9px 12px;margin-top:10px}
+  body.mstudent .mission{flex-direction:column;padding:20px 18px 84px;gap:14px}
+  body.mstudent .mission h2{font-size:27px}
+  body.mstudent .mlist{margin-top:12px;gap:10px}
+  body.mstudent .mlist li{font-size:17px;padding-left:30px}
+  body.mstudent .mlist li::before{width:16px;height:16px;top:7px;border-width:2.5px}
+  body.mstudent .mhelp{font-size:13.5px;margin-top:14px}
+  body.mstudent .m-right{flex:none;gap:8px}
+  body.mstudent .m-note{font-size:13px}
+  body.mstudent .appcard{flex-direction:row;align-items:center;gap:10px;padding:10px}
+  body.mstudent .appcard .qwrap{width:104px;height:104px;flex:0 0 auto}
+  body.mstudent .appcard .aname{font-size:16px} body.mstudent .appcard .adesc{font-size:12px}
+  body.mstudent .appcard .atask{font-size:13px} body.mstudent .appcard .aurl{font-size:11px}
+  body.mstudent .appcard .ascan{font-size:11px}
+  body.mstudent .carelist{margin-top:14px;gap:10px;justify-content:flex-start}
+  body.mstudent .careitem{padding:14px;gap:12px;border-radius:12px;border-left-width:6px}
+  body.mstudent .careitem .ci{font-size:22px}
+  body.mstudent .careitem p{font-size:17.5px}
+  body.mstudent .recaplist{margin:14px 0 0;gap:8px}
+  body.mstudent .recaplist li{font-size:17px;padding:12px;gap:10px}
+  body.mstudent .recaplist .ck{width:30px;height:30px;font-size:15px}
+  body.mstudent .nextbox{padding:16px;gap:10px;border-radius:14px;margin-top:14px}
+  body.mstudent .nextbox b{font-size:12px} body.mstudent .nextbox p{font-size:17px}
+  body.mstudent .slide .snum{display:none}
+  body.mstudent .slide .brand{position:static;margin-top:14px;font-size:12px}
+  body.mstudent .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0B1219;
+    border-top:1px solid #24303C;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;align-items:center}
+  body.mstudent .mnav button{flex:1;height:46px;border-radius:10px;background:#18232F;color:#E8ECF2;font-size:15px;font-weight:800}
+  body.mstudent .mnav span{color:#A9B4C2;font-size:13px;min-width:52px;text-align:center}
 
   /* 모달 */
   .modal{position:fixed;inset:0;background:rgba(10,16,22,.72);z-index:950;display:none;align-items:center;justify-content:center;padding:20px}
@@ -356,6 +418,7 @@
 <div id="student" class="student">
   <div class="swrap" id="swrap"><div id="sSlide"></div></div>
   <div class="sblack" id="sBlack"></div>
+  <div class="mnav" id="mnav"><button onclick="stepStudent(-1)">‹ 이전</button><span id="mnum">1 / 8</span><button onclick="stepStudent(1)">다음 ›</button></div>
   <div class="stip" id="sTip">화면 왼쪽·오른쪽을 누르면 넘어갑니다 · 두 손가락으로 벌리면 크게 볼 수 있습니다</div>
 </div>
 
@@ -603,6 +666,7 @@ function fitNext(){
 }
 function fitStudent(){
   const wrap = $('#swrap'); if(!wrap) return;
+  if(document.body.classList.contains('mstudent')) return;
   const k = Math.min(window.innerWidth/1280, window.innerHeight/720);
   wrap.style.transform = `translate(-50%,-50%) scale(${k})`;
 }
@@ -688,11 +752,14 @@ function renderStudent(){
   const l = L[state.n-1];
   $('#sSlide').innerHTML = slideHTML(l, state.s);
   fitStudent();
+  const mn = $('#mnum'); if(mn) mn.textContent = `${state.s} / 8`;
+  if(document.body.classList.contains('mstudent')) $('#student').scrollTop = 0;
   const q = new URL(location.href); q.search = `?mode=student&n=${state.n}&s=${state.s}`;
   history.replaceState(null,'',q);
 }
 function startStudent(){
   $('#home').style.display='none'; $('#teach').classList.remove('on'); $('#student').classList.add('on');
+  if(window.matchMedia('(max-width:760px)').matches) document.body.classList.add('mstudent');
   const q = new URLSearchParams(location.search);
   state.n = Math.min(48, Math.max(1, parseInt(q.get('n')||'1',10)));
   state.s = Math.min(8, Math.max(1, parseInt(q.get('s')||'1',10)));
@@ -709,9 +776,11 @@ function startStudent(){
     }catch(e){}
   }
   if(ch) ch.postMessage({type:'hello'});
-  if(window.innerWidth < 760){
-    const t = $('#sTip'); t.classList.add('on');
-    setTimeout(()=>t.classList.remove('on'), 5000);
+  if(document.body.classList.contains('mstudent')){
+    const t = $('#sTip');
+    t.textContent = '아래 ‘이전·다음’으로 넘깁니다 · 두 손가락으로 벌리면 더 크게 볼 수 있습니다';
+    t.classList.add('on');
+    setTimeout(()=>t.classList.remove('on'), 4000);
   }
   document.title = `수강생 화면 · ${L[state.n-1].n}강 ${L[state.n-1].t}`;
 }
@@ -738,6 +807,7 @@ function copyLink(){
 /* 수강생 화면: 좌/우 탭으로 넘기기 */
 document.addEventListener('click', e=>{
   if(!$('#student').classList.contains('on')) return;
+  if(document.body.classList.contains('mstudent')) return;
   if($('#modal').classList.contains('on')) return;
   const x = e.clientX / window.innerWidth;
   if(x < 0.32) stepStudent(-1); else if(x > 0.68) stepStudent(1);
