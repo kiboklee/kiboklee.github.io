@@ -549,6 +549,36 @@ a{color:inherit}
 .priceRow small{font-size:10.5px;color:var(--dim-2)}
 .priceRow .amt{font-family:var(--serif);font-size:14px;color:var(--gold-2);white-space:nowrap;font-weight:600}
 
+/* 강의 계획표 (라운지) */
+.track{
+  margin:0 0 9px;padding:11px 12px 9px;border-radius:14px;
+  background:linear-gradient(160deg,#ffffff,#fdf7ec);
+  border:1px solid var(--line);
+  box-shadow:0 6px 14px -14px rgba(90,64,30,.8);
+}
+.track:last-child{margin-bottom:0}
+.trkHead{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.trkNo{
+  flex:0 0 24px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:11px;font-weight:700;color:#241a09;letter-spacing:.02em;
+  background:linear-gradient(160deg,#f0d6a2,#c9a45c);border:1px solid rgba(184,145,63,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.trkTitle{flex:1 1 auto;min-width:0}
+.trkTitle b{display:block;font-size:12.6px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.01em}
+.trkRow{
+  display:flex;gap:8px;margin-top:6px;padding-top:6px;
+  border-top:1px dashed rgba(126,100,62,.2);
+  font-size:11.4px;line-height:1.55;color:rgba(43,36,25,.85);
+}
+.trkK{flex:0 0 48px;font-size:9.5px;letter-spacing:.02em;color:rgba(141,108,34,.92);font-weight:700;padding-top:2px}
+.trkV{flex:1 1 auto;min-width:0;word-break:keep-all}
+.trkV b{color:#1d1810;font-weight:600}
+.trkFee .trkV{color:var(--gold-2);font-weight:600}
+.trkFee .trkV b{color:var(--gold-2)}
+.trkAsk{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--gold-2);text-decoration:none}
+.trkAsk:hover{text-decoration:underline}
+
 /* 채팅 */
 .panelBody.chatMode{display:flex;flex-direction:column;overflow:hidden}
 .chatWrap{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-height:0}
@@ -2067,8 +2097,8 @@ var Room = (function(){
       ico:"📚", bubble:"<b>책 3종</b> 바로 구매", sx:.74},
     studio:{area:"studio", name:"영상 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
       ico:"🎬", bubble:"영상 <b>3채널</b>", sx:.7},
-    lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"출강 · 제작 의뢰 · 자문",
-      ico:"🛋", bubble:"<b>출강·제작</b> 상담", sx:.76},
+    lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"대표 강의 4트랙 · 비용표",
+      ico:"🛋", bubble:"<b>강의 계획표</b> 4트랙", sx:.76},
     boss:{area:"boss", name:"사장님실 · 이기복", kick:"CEO Office", sub:"경력과 일하는 방식",
       ico:"🪑", bubble:"<b>이기복</b> 소개", sx:.8},
     hall:{area:null, name:"AI 활용 7원칙", kick:"7 Principles", sub:"이기복이 지키는 AI 활용 7원칙",
@@ -2084,7 +2114,7 @@ var Room = (function(){
       chips:["앱 제작 의뢰는 얼마인가요?","어떤 AI 강의를 하시나요?","무료로 체험해 볼 앱이 있나요?","AI로 수익 만드는 법"]},
     student:{emo:"🎓", label:"수강생",
       hello:"안녕하세요, {name}님! 벨라입니다. 수업에서 배우는 내용, 강의 자료, 실습 앱 체험을 안내해 드릴게요.",
-      chips:["어떤 AI 강의를 하시나요?","수업 자료는 어떻게 받나요?","무료로 체험해 볼 앱이 있나요?","책은 어디서 사나요?"]},
+      chips:["어떤 AI 강의를 하시나요?","강의 계획표와 수강료","수업 자료는 어떻게 받나요?","무료로 체험해 볼 앱이 있나요?","책은 어디서 사나요?"]},
     owner:{emo:"🏪", label:"소상공인",
       hello:"어서 오세요, {name} 사장님. 벨라입니다. 가게 홍보 영상·AI 활용·책 만들기까지, 돈이 되는 것부터 짚어 드릴게요.",
       chips:["가게 홍보 영상을 만들 수 있나요?","책 만들기 의뢰 비용","AI로 단골 늘리는 법","상담은 어떻게 하나요?"]},
@@ -2113,27 +2143,28 @@ var Room = (function(){
       ],
       ctas:[{t:"앱 체험관 열기",zone:"apps"},{t:"채팅으로 상담",href:LINKS.kakao}] },
 
-    { id:"cost", keys:["얼마","비용","가격","견적","금액","단가","출강료","강의료"],
+    { id:"cost", keys:["얼마","비용","가격","견적","금액","단가","출강료","강의료","수강료","강사료"],
       say:[
-        "세 가지로 나눠 안내드립니다.",
-        "• <b>기관·기업 특강</b> — 1회(2시간 기준) <b>70~150만 원</b>선. 준비 범위·이동 거리·인원에 따라 달라집니다.",
+        "강의와 제작 비용을 나눠 안내드립니다.",
+        "• <b>기업·기관 특강</b> — 2시간 기준 <b>70~150만 원</b>선(기업 임직원 특강은 100~150만 원). 준비 범위·이동 거리·인원에 따라 달라집니다.",
+        "• <b>1:1 개인 과외</b> — 시간당 <b>9~15만 원</b>, 5회 과정 <b>70~100만 원</b>선.",
         "• <b>책 제작</b> — 표지·등록 45~60만 원, 조판까지 60~90만 원선.",
         "• <b>앱·웹앱 제작</b> — 기능 수에 따라 달라 30분 상담 후 견적.",
-        "소상공인 디지털 대행(블로그·SNS·홍보영상)은 월 29만 원부터 시작합니다. 정확한 금액은 일정과 내용을 확인한 뒤 서면으로 드립니다."
+        "소상공인 매장 홍보 대행(블로그·SNS·홍보영상)은 월 29만 원부터 시작합니다. 정확한 금액은 일정과 내용을 확인한 뒤 서면으로 드립니다."
       ],
       ctas:[{t:"채팅으로 견적 문의",href:LINKS.kakao},{t:"라운지에서 보기",zone:"lounge"}] },
 
-    { id:"lecture", keys:["강의","수업","교육","특강","출강","커리큘럼","가르","배울","배우","교안"],
+    { id:"lecture", keys:["강의","수업","교육","특강","출강","커리큘럼","계획표","강의 계획","트랙","가르","배울","배우","교안"],
       say:[
-        "이기복은 <b>시니어·중장년과 소상공인</b>에게 '그날 바로 써먹는 AI'를 가르칩니다.",
-        "• <b>AI 초급</b> — 스마트폰 기본기부터 생성형 AI 첫 사용까지",
-        "• <b>AI 활용</b> — AI 대화형 도구로 문서·이미지·번역",
-        "• <b>스마트폰 앱 활용</b> — 메신저·지도·병원·금융 앱 익히기",
-        "• <b>쇼츠·영상 크리에이터</b> — 대본부터 업로드까지",
-        "• <b>업무 자동화·AI 에이전트</b> — 반복 업무를 말로 시키기",
-        "보통 2~3시간 단위로 하고, 3과목 묶음(6~9시간) 과정도 가능합니다."
+        "강의는 <b>대표 4트랙</b>으로 운영합니다. 라운지에 계획표와 비용표를 한 장으로 붙여 두었습니다.",
+        "• <b>트랙 1 · AI 왕초보 실생활 정복</b> — 시니어·일반인 · 2시간×4주 또는 1일 3시간 특강",
+        "• <b>트랙 2 · 나만의 AI 비서·웹앱 만들기</b> — 코딩 없이 하루 만에 내 명함·웹앱 완성",
+        "• <b>트랙 3 · 소상공인 AI 마케팅·매출 패키지</b> — 3시간 특강 또는 1:1 4회",
+        "• <b>트랙 4 · 기업·기관 임직원 AI 실무 특강</b> — 2~4시간 맞춤형",
+        "과목은 AI 초급 · AI 활용 · 스마트폰 앱 활용 3과목을 중심으로, 쇼츠 영상과 업무 자동화까지 이어집니다.",
+        "비용은 1:1 시간당 <b>9~15만 원</b>, 기업 특강 2시간 <b>100~150만 원</b>, 공공기관·복지관은 기관 예산에 맞춰 협의합니다."
       ],
-      ctas:[{t:"출강 문의하기",href:LINKS.kakao},{t:"라운지에서 보기",zone:"lounge"}] },
+      ctas:[{t:"라운지에서 계획표 보기",zone:"lounge"},{t:"출강 문의하기",href:LINKS.kakao}] },
 
     { id:"freeapps", keys:["무료","체험","데모","앱 체험","구경","써볼","써 보"],
       say:[
@@ -2742,7 +2773,7 @@ var Room = (function(){
     if(id === "apps"){ panelBody.innerHTML = tplApps(); return; }
     if(id === "library"){ panelBody.innerHTML = tplLibrary(); return; }
     if(id === "studio"){ panelBody.innerHTML = tplStudio(); return; }
-    if(id === "lounge"){ panelBody.innerHTML = tplLounge(); return; }
+    if(id === "lounge"){ panelBody.innerHTML = tplLounge(); bindHall(); return; }
     if(id === "boss"){ panelBody.innerHTML = tplBoss(); return; }
     if(id === "hall"){ panelBody.innerHTML = tplHall(); bindHall(); return; }
   }
@@ -2919,28 +2950,6 @@ var Room = (function(){
       '<div class="btnRow"><a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">홍보 영상 문의하기</a></div></div>';
   }
 
-  function tplLounge(){
-    return '<div class="blk"><h3>강의 분야</h3><ul>' +
-      "<li><b>AI 초급</b> — 스마트폰 기본기부터 생성형 AI 첫 사용</li>" +
-      "<li><b>AI 활용</b> — AI 대화형 도구로 문서·이미지·번역</li>" +
-      "<li><b>스마트폰 앱 활용</b> — 메신저·지도·병원·금융 앱</li>" +
-      "<li><b>쇼츠·영상 크리에이터</b> — 대본부터 업로드까지</li>" +
-      "<li><b>업무 자동화·AI 에이전트</b> — 반복 업무를 말로 시키기</li>" +
-      "</ul></div>" +
-      '<div class="blk"><h3>진행 방식</h3><p>2~3시간 단위, 3과목 묶음(6~9시간)도 가능합니다. 대면은 인천·서울·경기, 원거리는 온라인 화상으로 진행합니다. 개인 노트북만 있으면 바로 실습합니다.</p></div>' +
-      '<div class="blk"><h3>비용</h3>' +
-        '<div class="priceRow"><span class="pr"><b>기관·기업 특강</b><small>1회 · 2시간 기준</small></span><span class="amt">70~150만 원</span></div>' +
-        '<div class="priceRow"><span class="pr"><b>소상공인 디지털 대행</b><small>블로그·SNS·홍보영상</small></span><span class="amt">월 29만 원~</span></div>' +
-        '<div class="priceRow"><span class="pr"><b>앱·웹앱 제작</b><small>기능 수에 따라</small></span><span class="amt">상담 후 견적</span></div>' +
-        '<p class="tiny" style="margin-top:9px">준비 범위·이동 거리·인원에 따라 달라지며, 확정 금액은 일정 확인 후 서면으로 드립니다.</p>' +
-      "</div>" +
-      '<div class="blk"><div class="btnRow">' +
-        '<a class="btn gold" href="'+LINKS.kakao+'" target="_blank" rel="noopener">채팅 상담</a>' +
-        '<a class="btn" href="'+LINKS.tel+'">010-3338-9730</a>' +
-        '<a class="btn" href="'+LINKS.mail+'">메일</a>' +
-      "</div></div>" +
-      '<div class="blk"><button class="btn wide" type="button" data-hall="1" style="border-color:rgba(184,145,63,.5)">🏛 AI 활용 7원칙 보기</button></div>';
-  }
 
   function tplBoss(){
     return '<div class="blk">' +
@@ -2975,6 +2984,9 @@ var Room = (function(){
   function bindHall(){
     Array.prototype.forEach.call(panelBody.querySelectorAll("[data-go]"), function(b){
       b.addEventListener("click", function(){ walkTo(b.getAttribute("data-go"), true); });
+    });
+    Array.prototype.forEach.call(panelBody.querySelectorAll("[data-hall]"), function(b){
+      b.addEventListener("click", function(ev){ ev.preventDefault(); openHall(); });
     });
   }
 
@@ -3080,6 +3092,80 @@ var Room = (function(){
         '<a class="btn" href="'+LINKS.kakao+'" target="_blank" rel="noopener">채팅 상담</a>' +
       '</div></div>' +
       '<div class="blk"><p class="tiny" style="color:rgba(58,48,32,.8);font-weight:600">© 2026 이기복 · All Rights Reserved. 무단 복제·변형·재배포 및 상업적 이용을 금합니다.</p></div>';
+  }
+
+  /* ── 강의·컨설팅 라운지: 대표 강의 계획표 & 비용표 ─────────────
+     수강생·기관 담당자가 보고 그 자리에서 신청할 수 있게 4트랙을 한 장에 정리한다.
+     (외부 회사·서비스 이름은 쓰지 않는다 — 저작권·상표 원칙) */
+  var TRACKS = [
+    { no:"01", name:"AI 왕초보 실생활 정복",
+      who:"시니어 · 중장년 · 일반인 (AI를 처음 켜는 분)",
+      time:"2시간 × 4주(총 8시간) · 또는 1일 3시간 특강",
+      out:"말로 질문하기, 사진·문서 정리, 사기 예방 점검까지 — 내 폰에 남는 실습 결과",
+      fee:"2시간 <b>70만 원부터</b> · 복지관·평생학습관은 기관 예산 협의" },
+    { no:"02", name:"나만의 AI 비서 · 웹앱 만들기",
+      who:"실전 입문 · 개인·소그룹 (첫 웹앱을 원하는 분)",
+      time:"1일 3시간 특강 · 또는 4회 과정",
+      out:"코딩 없이 하루 만에 내 명함 페이지 · 웹앱 · 가상 오피스 완성(링크로 공개)",
+      fee:"1:1 3시간 <b>30만 원부터</b> · 4회 과정 <b>70만 원부터</b>" },
+    { no:"03", name:"소상공인 AI 마케팅 · 매출 패키지",
+      who:"자영업 · 예비 창업자",
+      time:"3시간 특강 · 또는 1:1 4회",
+      out:"매장 홍보 글 · 쇼츠 영상 · 상담 채널을 한 번에 세팅",
+      fee:"1:1 4회 <b>70만 원부터</b> · 매장 홍보 대행 월 <b>29만 원부터</b>" },
+    { no:"04", name:"기업 · 기관 임직원 AI 실무 특강",
+      who:"기업·공공기관 임직원 (출강 · 워크숍)",
+      time:"2시간 ~ 4시간 맞춤형",
+      out:"AI 업무 자동화 · 가상 오피스 구축 실무를 우리 부서 업무로 직접 실습",
+      fee:"2시간 <b>100~150만 원</b> · 인원·준비 범위에 따라 조정" }
+  ];
+
+  function trackCard(t){
+    return '<div class="track">' +
+      '<div class="trkHead">' +
+        '<span class="trkNo" aria-hidden="true">'+t.no+'</span>' +
+        '<span class="trkTitle"><b>'+t.name+'</b></span>' +
+      '</div>' +
+      '<div class="trkRow"><span class="trkK">대상</span><span class="trkV">'+t.who+'</span></div>' +
+      '<div class="trkRow"><span class="trkK">시간·회차</span><span class="trkV">'+t.time+'</span></div>' +
+      '<div class="trkRow"><span class="trkK">결과물</span><span class="trkV">'+t.out+'</span></div>' +
+      '<div class="trkRow trkFee"><span class="trkK">수강료</span><span class="trkV">'+t.fee+'</span></div>' +
+      '<a class="trkAsk" href="'+LINKS.kakao+'" target="_blank" rel="noopener">이 트랙으로 상담·신청 ↗</a>' +
+    '</div>';
+  }
+
+  function tplLounge(){
+    return '<div class="libSum">' +
+        '<span>🎓 대표 4트랙</span><span>🕒 2시간~8시간</span>' +
+        '<span>💻 손으로 하는 실습</span><span>📞 바로 상담·신청</span>' +
+      '</div>' +
+      '<div class="blk"><h3>대표 강의 계획표 · 4트랙</h3>' +
+        '<p>수강생과 기관 담당자가 보고 바로 고를 수 있게 정리했습니다. 어느 트랙인지 말씀해 주시면 일정과 견적을 바로 잡습니다.</p>' +
+        TRACKS.map(trackCard).join("") +
+      '</div>' +
+      '<div class="blk"><h3>1:1 · 소그룹 · 출강 비용</h3>' +
+        '<div class="priceRow"><span class="pr"><b>1:1 개인 과외</b><small>시간당 · 온라인 화상 가능</small></span><span class="amt">9~15만 원</span></div>' +
+        '<div class="priceRow"><span class="pr"><b>1:1 5회 과정</b><small>회당 90분 · 내 앱 하나 완성</small></span><span class="amt">70~100만 원</span></div>' +
+        '<div class="priceRow"><span class="pr"><b>기업 · 기관 특강</b><small>2시간 기준 · 인원·준비 범위</small></span><span class="amt">100~150만 원</span></div>' +
+        '<div class="priceRow"><span class="pr"><b>공공기관 · 복지관 출강</b><small>기관 예산에 맞춰 조정</small></span><span class="amt">협의</span></div>' +
+        '<div class="priceRow"><span class="pr"><b>매장 홍보 대행</b><small>홍보 글·쇼츠·상담 채널 · 월 단위</small></span><span class="amt">29만 원~</span></div>' +
+        '<p class="tiny" style="margin-top:9px">준비 범위·이동 거리·인원에 따라 달라지며, 확정 금액은 일정 확인 후 서면으로 드립니다.</p>' +
+      '</div>' +
+      '<div class="blk"><h3>다루는 과목</h3><ul>' +
+        "<li><b>AI 초급</b> — 스마트폰 기본기부터 AI 첫 사용</li>" +
+        "<li><b>AI 활용</b> — 문서·이미지·번역·자료 정리</li>" +
+        "<li><b>스마트폰 앱 활용</b> — 메신저·지도·병원·금융 앱</li>" +
+        "<li><b>쇼츠·영상 크리에이터</b> — 대본부터 업로드까지</li>" +
+        "<li><b>업무 자동화·AI 비서</b> — 반복 업무를 말로 시키기</li>" +
+      "</ul></div>" +
+      '<div class="blk"><h3>진행 방식</h3><p>2~3시간 단위로 하고, 3과목 묶음(6~9시간) 과정도 가능합니다. 대면은 인천·서울·경기, 원거리는 온라인 화상으로 진행합니다. 개인 노트북이나 스마트폰만 있으면 그 자리에서 바로 실습합니다.</p></div>' +
+      '<div class="blk"><div class="btnRow">' +
+        '<a class="btn gold wide" href="'+LINKS.kakao+'" target="_blank" rel="noopener">채팅으로 상담·신청</a>' +
+        '<a class="btn" href="'+LINKS.tel+'">010-3338-9730</a>' +
+        '<a class="btn" href="'+LINKS.mail+'">메일</a>' +
+      "</div></div>" +
+      '<div class="blk"><button class="btn wide" type="button" data-hall="1" style="border-color:rgba(184,145,63,.5)">🏛 AI 활용 7원칙 보기</button></div>' +
+      '<div class="blk"><p class="tiny" style="color:rgba(58,48,32,.8);font-weight:600;line-height:1.6">© 2026 이기복 · All Rights Reserved<br>무단 복제·변형·재배포 및 상업적 이용을 금합니다.</p></div>';
   }
 
   /* ── 방문자 ───────────────────────────────── */
