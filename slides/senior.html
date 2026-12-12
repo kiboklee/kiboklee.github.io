@@ -364,7 +364,7 @@
 <div class="modal" id="modal" onclick="if(event.target===this)closeQR()">
   <div class="mbox">
     <h3>수강생 화면 주소</h3>
-    <p>휴대폰 카메라로 찍으면 각자 폰에서 열립니다.<br>같은 컴퓨터의 새 창은 강사 화면을 그대로 따라갑니다.</p>
+    <p>휴대폰 카메라로 찍으면 이 회차가 열립니다.<br>화면 왼쪽·오른쪽을 누르면 장이 넘어갑니다.<br>같은 컴퓨터의 새 창은 강사 화면을 그대로 따라갑니다.</p>
     <div class="qbox" id="qrBox"></div>
     <div class="link" id="qrLink"></div>
     <div class="row">
@@ -717,9 +717,9 @@ function startStudent(){
 }
 
 /* ── QR 모달 ── */
-function studentURL(n,s){
+function studentURL(n){
   const base = 'https://kiboklee.github.io/slides/senior.html';
-  return `${base}?mode=student&n=${n||state.n}&s=${s||state.s}`;
+  return `${base}?mode=student&n=${n||state.n}`;
 }
 function showQR(){
   const url = studentURL();
