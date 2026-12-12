@@ -240,7 +240,9 @@ a{color:inherit}
   padding:clamp(9px,1.1vw,14px);
   text-align:left;
   border-radius:clamp(12px,1.2vw,16px);
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.032) 40%,rgba(255,255,255,.008) 100%);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,0) 54%,rgba(255,255,255,.028) 55%,rgba(255,255,255,.055) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.032) 40%,rgba(255,255,255,.008) 100%);
   border:1px solid rgba(255,255,255,.11);
   backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px);
@@ -267,7 +269,7 @@ a{color:inherit}
 .zone[data-active="true"]::before{opacity:1}
 .zone .zTop{display:flex;align-items:center;gap:7px;min-width:0}
 .zIco{
-  flex:0 0 auto;width:26px;height:26px;border-radius:9px;
+  flex:0 0 auto;width:28px;height:28px;border-radius:9px;
   display:grid;place-items:center;
   background:linear-gradient(160deg,rgba(216,180,120,.22),rgba(216,180,120,.05));
   border:1px solid rgba(216,180,120,.26);
@@ -281,7 +283,7 @@ a{color:inherit}
 .zStatus i{width:5px;height:5px;border-radius:50%;background:var(--emerald);display:block}
 .zName{
   font-family:var(--serif);
-  font-size:clamp(11.5px,1.05vw,15px);
+  font-size:clamp(11.5px,1.1vw,16px);
   font-weight:700;letter-spacing:-.02em;line-height:1.25;
   margin-top:2px;
 }
@@ -510,8 +512,8 @@ a{color:inherit}
 .priceRow .amt{font-family:var(--serif);font-size:14px;color:var(--gold-2);white-space:nowrap;font-weight:600}
 
 /* 채팅 */
-.chatWrap{display:flex;flex-direction:column;gap:11px}
-.chatLog{display:flex;flex-direction:column;gap:11px}
+.chatWrap{display:flex;flex-direction:column;gap:11px;min-height:100%}
+.chatLog{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;justify-content:flex-end}
 .msg{display:flex;gap:8px;max-width:100%}
 .msg .face{
   flex:0 0 26px;width:26px;height:26px;border-radius:50%;
