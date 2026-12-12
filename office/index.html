@@ -1831,8 +1831,16 @@ a{color:inherit}
   var npcLastSay = 0;
   function npcSay(n, text, force){
     var now = Date.now();
-    if(!force && now - npcLastSay < 2300) return;   /* 한 번에 한 말풍선만 */
+    if(!force && now - npcLastSay < 2300) return;   /* 잡담은 한 번에 하나만 */
     npcLastSay = now;
+    /* 오래된 말풍선은 닫아 화면이 복잡해지지 않게 (서류 전달 한 쌍은 남김) */
+    for(var i=0;i<npcs.length;i++){
+      var o = npcs[i];
+      if(o !== n && o.bub.classList.contains("show") && (!o.bubTime || now - o.bubTime > 1100)){
+        o.bub.classList.remove("show");
+      }
+    }
+    n.bubTime = now;
     n.bub.textContent = text;
     n.bub.classList.add("show");
     clearTimeout(n.bubTimer);
