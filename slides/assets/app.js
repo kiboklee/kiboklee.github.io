@@ -149,10 +149,12 @@
             '<h1>' + esc(L.t) + '</h1>' +
             '<div class="sub">' + esc(s.s || '') + '</div>' +
             '<div class="cv-meta">' +
-              '<span>연계 <b>' + esc(L.link) + '</b></span>' +
-              '<span>1:1 <b>' + L.p[0] + '만</b></span>' +
-              '<span>단체 <b>' + L.p[1] + '만</b></span>' +
-              '<span>기관 <b>' + L.p[2] + '만</b></span>' +
+              '<span class="ml">연계 <b>' + esc(L.link) + '</b></span>' +
+              '<div class="mp">' +
+                '<span>1:1 1시간 <b>' + L.p[0] + '만</b></span>' +
+                '<span>단체 1인 <b>' + L.p[1] + '만</b></span>' +
+                '<span>기관 2시간 <b>' + L.p[2] + '만</b></span>' +
+              '</div>' +
             '</div>' +
             '<div class="cv-foot">© 2026 이기복 · AI 37강 슬라이드 ' + page2 + '/' + total2 + '</div>' +
           '</div>' +
