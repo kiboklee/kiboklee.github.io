@@ -101,10 +101,22 @@
     var body = $('.sbody', root), slideEl = $('.slide', root);
     if (!body || !slideEl) return;
     var fs = parseFloat(slideEl.style.getPropertyValue('--fs')) || 1;
+    var pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+    var limit = body.clientHeight - pad;      // 글자가 들어가야 하는 마지막 선
+    var nodes = body.querySelectorAll('*');
+    function over() {
+      var top = body.getBoundingClientRect().top;
+      var line = top + limit;
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getBoundingClientRect().bottom > line + 1) return true;
+      }
+      return false;
+    }
     var guard = 0;
-    while (body.scrollHeight > body.clientHeight + 2 && fs > 0.86 && guard < 10) {
-      fs = Math.round((fs - 0.04) * 100) / 100;
+    while (over() && fs > 0.8 && guard < 16) {
+      fs = Math.round((fs - 0.03) * 100) / 100;
       slideEl.style.setProperty('--fs', fs);
+      nodes = body.querySelectorAll('*');
       guard++;
     }
   }

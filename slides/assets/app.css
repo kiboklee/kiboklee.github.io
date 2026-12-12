@@ -231,7 +231,7 @@ body[data-mode="student"]{background:#000;overflow:hidden}
 .cv-foot{margin-top:.85em;padding-top:.7em;border-top:1px solid var(--line);font-size:.58em;color:var(--ink3);font-weight:700;letter-spacing:.02em}
 
 /* ── 공통 머리 ── */
-.sbody{padding:74px 96px 80px;height:100%;display:flex;flex-direction:column;position:relative;z-index:1}
+.sbody{padding:70px 96px 76px;height:100%;display:flex;flex-direction:column;position:relative;z-index:1}
 .shead{display:flex;align-items:flex-start;gap:18px;justify-content:space-between;margin-bottom:.55em}
 .eyebrow{display:inline-flex;align-items:center;gap:.4em;font-size:.56em;font-weight:900;letter-spacing:.16em;
   color:var(--acc);background:color-mix(in srgb, var(--acc) 10%, transparent);border:1px solid var(--acc2);
@@ -337,7 +337,7 @@ body[data-mode="student"]{background:#000;overflow:hidden}
 .appmore a b{color:var(--acc)}
 
 /* ── 슬라이드 꼬리 ── */
-.sfoot{position:absolute;left:96px;right:96px;bottom:30px;display:flex;justify-content:space-between;align-items:center;
+.sfoot{position:absolute;left:96px;right:96px;bottom:24px;display:flex;justify-content:space-between;align-items:center;
   font-size:.58em;color:#94A0AB;font-weight:700;border-top:1px solid var(--line);padding-top:.6em;z-index:1}
 .sfoot .pg{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 
