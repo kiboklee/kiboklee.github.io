@@ -360,6 +360,56 @@ a{color:inherit}
 .avBubble.show{opacity:1;transform:translate(-50%,0)}
 .avBubble b{color:var(--gold-2);font-weight:700}
 
+/* ── 자율 이동 AI 직원 ─────────────────────── */
+.npcLayer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.npc{
+  position:absolute;left:50%;top:60%;
+  transform:translate(-50%,-100%);
+  transition:left 1.6s ease-in-out,top 1.6s ease-in-out;
+  will-change:left,top;
+}
+.npcFlip{display:block;transform-origin:50% 100%}
+.npc .npcSprite{
+  display:block;width:34px;height:46px;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 7px 9px rgba(0,0,0,.5));
+}
+.npc.walking .npcSprite{animation:bob .4s infinite ease-in-out}
+.npc .nl1,.npc .nl2{transform-origin:50% 0;transform-box:fill-box}
+.npc.walking .nl1{animation:stepA .4s infinite ease-in-out}
+.npc.walking .nl2{animation:stepB .4s infinite ease-in-out}
+.npcTag{
+  position:absolute;left:50%;top:100%;transform:translate(-50%,3px);
+  padding:1px 5px;border-radius:5px;white-space:nowrap;
+  background:rgba(6,12,20,.74);border:1px solid rgba(255,255,255,.12);
+  font-size:8px;letter-spacing:.02em;color:rgba(238,242,247,.66);
+}
+.npcBub{
+  position:absolute;left:50%;bottom:calc(100% - 2px);
+  transform:translate(-50%,5px);
+  padding:4px 8px;border-radius:9px;white-space:nowrap;
+  background:rgba(10,18,29,.95);border:1px solid rgba(255,255,255,.18);
+  font-size:10px;line-height:1.3;color:#f1f5fa;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.9);
+  opacity:0;transition:opacity .25s,transform .25s;
+}
+.npcBub.show{opacity:1;transform:translate(-50%,0)}
+.npcDoc{
+  position:absolute;right:-7px;top:23px;font-size:9px;line-height:1;
+  opacity:0;transition:opacity .2s;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+}
+.npc.carry .npcDoc{opacity:1}
+.sceneLive{
+  position:absolute;left:clamp(10px,1.4vw,16px);top:clamp(10px,1.4vw,16px);z-index:8;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(6,12,20,.62);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:10px;color:rgba(238,242,247,.72);white-space:nowrap;
+}
+.sceneLive i{width:5px;height:5px;border-radius:50%;background:var(--emerald);display:block;animation:pulse 2.6s infinite}
+
 /* 하단 복도: 안내 + 이동 버튼 */
 .corridor{
   position:absolute;left:0;right:0;bottom:0;height:48px;z-index:8;
@@ -766,6 +816,8 @@ a{color:inherit}
   .zArt{width:72px;height:72px;opacity:.08}
   .avInner{width:44px;height:56px}
   .avSprite{width:38px;height:52px}
+  .npc .npcSprite{width:29px;height:40px}
+  .npcBub{font-size:9.5px}
   .avBubble{font-size:11px;padding:6px 9px;max-width:180px}
   .introCard{padding:18px 20px}
   .introCard h2{font-size:clamp(18px,2.6vw,22px)}
@@ -966,6 +1018,10 @@ a{color:inherit}
           <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
         </button>
       </div>
+
+          <span class="sceneLive"><i></i>AI 직원 4명 근무 중</span>
+
+      <div class="npcLayer" id="npcLayer" aria-hidden="true"></div>
 
       <div class="avatar" id="avatar" data-here="true">
         <div class="avBubble" id="avBubble" role="status"></div>
@@ -1717,6 +1773,153 @@ a{color:inherit}
       "</div></div>";
   }
 
+  /* ── 자율 이동 AI 직원 ─────────────────── */
+  var NPCS = [
+    {id:"bella", name:"벨라", color:"#d9b173", slot:0, home:"desk", carry:true},
+    {id:"research", name:"조사", color:"#4fd1c5", slot:1, home:"lounge", carry:false},
+    {id:"plan", name:"기획", color:"#8ab4f8", slot:2, home:"library", carry:false},
+    {id:"build", name:"제작", color:"#f2a9c4", slot:3, home:"studio", carry:false}
+  ];
+  var NPCLINES = {
+    bella:["결재 올릴게요","사장님 확인 부탁해요","보고서 가져왔어요","잠시 다녀올게요"],
+    research:["시세 조사 끝!","공고 3건 떴어요","자료 정리 중…","트렌드 확인할게요"],
+    plan:["원고 3장 넘깁니다","목차 잡았어요","강의안 다듬는 중","초안 나왔습니다"],
+    build:["표지 시안 나왔어요","쇼츠 편집 끝!","음성 다시 뽑을게요","썸네일 확인 부탁"]
+  };
+  var NPCPREF = {
+    bella:["desk","boss","library","studio","lounge","apps"],
+    research:["lounge","library","apps","desk"],
+    plan:["library","boss","lounge"],
+    build:["studio","apps","library"]
+  };
+  var NPCSX = [0.28,0.44,0.6,0.76];
+  var npcs = [];
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function npcSvg(color){
+    return '<svg class="npcSprite" viewBox="0 0 34 48" aria-hidden="true">' +
+      '<ellipse cx="17" cy="46" rx="6.4" ry="1.3" fill="rgba(0,0,0,.45)"/>' +
+      '<g class="nl1"><rect x="12.6" y="31.4" width="3.4" height="13.6" rx="1.7" fill="#16202f"/></g>' +
+      '<g class="nl2"><rect x="18" y="31.4" width="3.4" height="13.6" rx="1.7" fill="#101a29"/></g>' +
+      '<path d="M10.2 18.4c0-2 1.6-3.6 3.6-3.6h6.4c2 0 3.6 1.6 3.6 3.6v10.4c0 1.7-1.3 3-3 3h-7.6c-1.7 0-3-1.3-3-3z" fill="'+color+'"/>' +
+      '<path d="M14 17.6 17 24l3-6.4 1.6.7-3.5 7.7h-2.2l-3.5-7.7z" fill="#f3f6fa" opacity=".9"/>' +
+      '<circle cx="17" cy="10.6" r="5.3" fill="#eecba6"/>' +
+      '<path d="M11.8 10.4c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2c0-1.1-.8-1.8-1.8-1.8-.8 0-1.4.4-2 .9-.6.5-1.2.8-2 .8s-1.5-.3-2.1-.8c-.6-.5-1.2-.9-1.9-.9-.8 0-1.2.4-1.2 1z" fill="#161d29"/>' +
+      '</svg>';
+  }
+
+  function zonePoint(id, sx, yOff){
+    var r = zoneEls[id].getBoundingClientRect();
+    var s = scene.getBoundingClientRect();
+    return {x:r.left - s.left + r.width * sx, y:r.top - s.top + r.height - (yOff || 5)};
+  }
+
+  function npcPlace(n, animate){
+    var p = zonePoint(n.zone, NPCSX[n.slot], 5);
+    if(!animate) n.el.style.transitionDuration = "0s";
+    n.el.style.left = p.x + "px";
+    n.el.style.top = p.y + "px";
+    if(!animate){ void n.el.offsetWidth; n.el.style.transitionDuration = ""; }
+  }
+
+  function npcSay(n, text){
+    n.bub.textContent = text;
+    n.bub.classList.add("show");
+    clearTimeout(n.bubTimer);
+    n.bubTimer = setTimeout(function(){ n.bub.classList.remove("show"); }, 2400);
+  }
+
+  function npcCountIn(zone, except){
+    var c = 0;
+    for(var i=0;i<npcs.length;i++){ if(npcs[i] !== except && npcs[i].zone === zone) c++; }
+    return c;
+  }
+
+  function npcPick(n){
+    var pool = NPCPREF[n.id] || ORDER;
+    var zone = n.zone, tries = 0;
+    do{
+      zone = (Math.random() < .7) ? pool[Math.floor(Math.random()*pool.length)]
+                                  : ORDER[Math.floor(Math.random()*ORDER.length)];
+      tries++;
+    } while((zone === n.zone || npcCountIn(zone, n) >= 2) && tries < 9);
+    return zone;
+  }
+
+  function npcStep(n){
+    var target = npcPick(n);
+    n.zone = target;
+    var p = zonePoint(target, NPCSX[n.slot], 5);
+    var r = n.el.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    var cur = {x:r.left - s.left + r.width/2, y:r.bottom - s.top};
+    var dx = p.x - cur.x, dy = p.y - cur.y;
+    var dist = Math.sqrt(dx*dx + dy*dy);
+    var dur = Math.max(900, Math.min(2400, dist * 2.6));
+    if(Math.abs(dx) > 8) n.flip.style.transform = dx < 0 ? "scaleX(-1)" : "none";
+    n.el.style.transitionDuration = (dur/1000) + "s";
+    n.el.classList.add("walking");
+    n.el.style.left = p.x + "px";
+    n.el.style.top = p.y + "px";
+    n.timer = setTimeout(function(){ npcArrive(n); }, dur + 60);
+  }
+
+  function npcArrive(n){
+    n.el.classList.remove("walking");
+    npcHandoff(n);
+    if(Math.random() < .55){
+      var lines = NPCLINES[n.id] || [];
+      if(lines.length) npcSay(n, lines[Math.floor(Math.random()*lines.length)]);
+    }
+    n.timer = setTimeout(function(){ npcStep(n); }, 1700 + Math.random() * 3600);
+  }
+
+  function npcHandoff(n){
+    for(var i=0;i<npcs.length;i++){
+      var o = npcs[i];
+      if(o === n || o.zone !== n.zone) continue;
+      if(n.carry){
+        n.carry = false; n.el.classList.remove("carry");
+        o.carry = true; o.el.classList.add("carry");
+        npcSay(n, "서류 넘깁니다");
+        (function(other){ setTimeout(function(){ npcSay(other, "받았습니다!"); }, 850); })(o);
+        return;
+      }
+      if(Math.random() < .45){
+        o.carry = true; o.el.classList.add("carry");
+        npcSay(n, "이거 전달해 주세요");
+        return;
+      }
+    }
+  }
+
+  function initNpcs(){
+    var layer = $("npcLayer");
+    if(!layer) return;
+    NPCS.forEach(function(def, i){
+      var el = document.createElement("div");
+      el.className = "npc" + (def.carry ? " carry" : "");
+      el.innerHTML =
+        '<div class="npcFlip">' + npcSvg(def.color) + '</div>' +
+        '<span class="npcTag">' + def.name + '</span>' +
+        '<span class="npcDoc">📄</span>' +
+        '<span class="npcBub"></span>';
+      layer.appendChild(el);
+      var n = {
+        id:def.id, slot:def.slot, zone:def.home, carry:def.carry,
+        el:el, flip:el.querySelector(".npcFlip"), bub:el.querySelector(".npcBub")
+      };
+      npcs.push(n);
+      npcPlace(n, false);
+      if(!reduceMotion){
+        n.timer = setTimeout(function(){ npcStep(n); }, 1400 + i * 1100 + Math.random() * 1600);
+      }
+    });
+  }
+
+  function npcsReposition(){
+    for(var i=0;i<npcs.length;i++) npcPlace(npcs[i], false);
+  }
+
   /* ── 존 레일 ──────────────────────────────── */
   function buildRail(){
     var rail = $("zoneRail");
@@ -1756,6 +1959,7 @@ a{color:inherit}
   window.addEventListener("resize", function(){
     avatar.style.transition = "none";
     placeAvatar(false);
+    npcsReposition();
   });
 
   /* ── 입장 ─────────────────────────────────── */
@@ -1815,7 +2019,12 @@ a{color:inherit}
     }
     highlight("desk");
     renderPanel("desk");
-    requestAnimationFrame(function(){ placeAvatar(false); });
+    initNpcs();
+    requestAnimationFrame(function(){ placeAvatar(false); npcsReposition(); });
+    window.addEventListener("load", function(){ npcsReposition(); placeAvatar(false); });
+    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+      document.fonts.ready.then(function(){ npcsReposition(); placeAvatar(false); });
+    }
   }
   boot();
 })();
