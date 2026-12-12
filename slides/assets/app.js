@@ -96,6 +96,18 @@
       drawQR(cv, cv.getAttribute('data-qr'), 640);
     });
   }
+  /* 강사가 글자를 키워도 슬라이드 밖으로 넘치지 않게, 그 슬라이드만큼만 줄여 맞춥니다 */
+  function fitText(root) {
+    var body = $('.sbody', root), slideEl = $('.slide', root);
+    if (!body || !slideEl) return;
+    var fs = parseFloat(slideEl.style.getPropertyValue('--fs')) || 1;
+    var guard = 0;
+    while (body.scrollHeight > body.clientHeight + 2 && fs > 0.86 && guard < 10) {
+      fs = Math.round((fs - 0.04) * 100) / 100;
+      slideEl.style.setProperty('--fs', fs);
+      guard++;
+    }
+  }
 
   /* ───────── 슬라이드 데이터 ───────── */
   function appsOf(l) {
@@ -322,6 +334,7 @@
     var s = SLIDES[state.i];
     $('#t-current').innerHTML = renderSlide(s, state.i + 1, SLIDES.length);
     paintQRs($('#t-current'));
+    fitText($('#t-current'));
     var slideEl = $('#t-current .slide');
     if (slideEl) slideEl.style.transform = 'scale(' + ($('#stagebox').clientWidth / 1600) + ')';
 
@@ -332,6 +345,7 @@
       var ns = SLIDES[nIdx];
       box.innerHTML = renderSlide(ns, nIdx + 1, SLIDES.length);
       paintQRs(box);
+      fitText(box);
       $('#next-label').textContent = (nIdx + 1) + ' · ' + KIND[ns.k].ey;
       box.style.opacity = '1';
     } else {
@@ -515,6 +529,7 @@
     var s = SLIDES[state.i];
     $('#s-current').innerHTML = renderSlide(s, state.i + 1, SLIDES.length);
     paintQRs($('#sstage'));
+    fitText($('#s-current'));
     fitStudent();
     $('#sblack').classList.toggle('on', state.black);
     document.title = L.t + ' · ' + (state.i + 1) + '/' + SLIDES.length + ' — 이기복 AI 37강';
