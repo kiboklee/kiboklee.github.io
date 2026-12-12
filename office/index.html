@@ -176,6 +176,24 @@ a{color:inherit}
 }
 .visitor b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
 
+/* ── 성우 환영 인사 버튼 ───────────────────── */
+.welcomeBtn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:999px;
+  background:linear-gradient(160deg,#fff9ec,#f4e4c2);
+  border:1px solid var(--gold-line);
+  font-size:12px;font-weight:600;color:var(--gold-2);
+  cursor:pointer;white-space:nowrap;
+  box-shadow:0 6px 14px -12px rgba(140,105,45,.55);
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.welcomeBtn:hover{background:#fffdf6;border-color:var(--gold);box-shadow:0 10px 20px -14px rgba(140,105,45,.7);transform:translateY(-1px)}
+.welcomeBtn:active{transform:translateY(0)}
+.welcomeBtn[aria-pressed="true"]{background:rgba(184,145,63,.16);border-color:var(--gold);color:var(--gold-2)}
+.welcomeBtn .wbIco{font-size:13px;line-height:1}
+@media (max-width:640px){.welcomeBtn{padding:7px 11px}.welcomeBtn .wbLbl{display:none}}
+@media (prefers-reduced-motion:reduce){.welcomeBtn{transition:none}.welcomeBtn:hover{transform:none}}
+
 /* ── 본문 배치 ─────────────────────────────── */
 .main{
   flex:1 1 auto;
@@ -975,6 +993,10 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
     <button class="visitor" id="visitorBtn" type="button" aria-label="방문자 정보 바꾸기">
       <span class="av" id="visitorEmo">☕</span>
       <b id="visitorName">방문객</b>
+    </button>
+    <button class="welcomeBtn" id="welcomeBtn" type="button" aria-pressed="false"
+            aria-label="환영 인사말 듣기 · 성우 지선">
+      <span class="wbIco" aria-hidden="true">🔊</span><span class="wbLbl">인사말 듣기</span>
     </button>
   </header>
 
@@ -3782,6 +3804,36 @@ var Room = (function(){
   boot();
 })();
 
+</script>
+
+<script>
+/* ── 성우 환영 인사 (work/office-audio/welcome.mp3 → office/assets/welcome.mp3) ── */
+(function(){
+  var btn = document.getElementById('welcomeBtn');
+  if(!btn) return;
+  var audio = new Audio('assets/welcome.mp3');
+  audio.preload = 'metadata';
+  var ico = btn.querySelector('.wbIco');
+  var lbl = btn.querySelector('.wbLbl');
+  function paint(on){
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(ico) ico.textContent = on ? '⏸' : '🔊';
+    if(lbl) lbl.textContent = on ? '재생 중' : '인사말 듣기';
+  }
+  audio.addEventListener('play', function(){ paint(true); });
+  audio.addEventListener('pause', function(){ paint(false); });
+  audio.addEventListener('ended', function(){ paint(false); });
+  audio.addEventListener('error', function(){ paint(false); });
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      try{ audio.currentTime = 0; }catch(e){}
+      var p = audio.play();
+      if(p && p.catch){ p.catch(function(){ paint(false); }); }
+    } else {
+      audio.pause();
+    }
+  });
+})();
 </script>
 </body>
 </html>
