@@ -559,7 +559,12 @@ a{color:inherit}
   color:rgba(238,242,247,.82);cursor:pointer;transition:.18s;
 }
 .chip:hover{background:rgba(216,180,120,.16);border-color:rgba(216,180,120,.42);color:var(--gold-2)}
-.chatForm{display:flex;gap:7px;align-items:center}
+.chatForm{
+  display:flex;gap:7px;align-items:center;
+  position:sticky;bottom:-1px;z-index:2;
+  padding:9px 0 2px;margin-top:-2px;
+  background:linear-gradient(180deg,rgba(11,19,30,0),rgba(11,19,30,.92) 42%,rgba(11,19,30,.98));
+}
 .chatForm input{
   flex:1 1 auto;min-width:0;
   padding:11px 13px;border-radius:12px;
@@ -762,7 +767,8 @@ a{color:inherit}
   .introSkip{margin-top:9px}
 }
 @media (max-height:600px){
-  .introCard .lead{display:none}
+  .introCard .lead{font-size:11.2px;line-height:1.55;margin-top:7px}
+  .facts{display:none}
   .zRole{display:none}
   .foot{padding:6px clamp(14px,2vw,24px) 8px;font-size:9.5px}
 }
@@ -1532,8 +1538,14 @@ a{color:inherit}
     Array.prototype.forEach.call(goBtns, function(b){
       b.addEventListener("click", function(){ walkTo(b.getAttribute("data-go"), true); });
     });
+    /* 새 답변은 마지막 말풍선의 "시작"이 보이도록 스크롤 */
     var wrap = panelBody;
-    if(wrap) wrap.scrollTop = wrap.scrollHeight;
+    var last = log.querySelector(".msg:last-child");
+    if(wrap && last){
+      var pr = wrap.getBoundingClientRect(), lr = last.getBoundingClientRect();
+      var delta = lr.top - pr.top - 10;
+      if(delta > 2) wrap.scrollTop += delta;
+    }
   }
 
   function pushBot(lines, ctas, note, opts){
