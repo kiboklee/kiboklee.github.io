@@ -1105,17 +1105,17 @@ a{color:inherit}
 
   var ZONES = {
     desk:{area:"desk", name:"인포 데스크 · 벨라", kick:"Info Desk", sub:"무엇이든 물어보세요 · 24시간 접수",
-      ico:"🛎", bubble:"무엇이든 <b>물어보세요</b>"},
+      ico:"🛎", bubble:"무엇이든 <b>물어보세요</b>", sx:.5},
     apps:{area:"apps", name:"AI 앱 체험관", kick:"App Lab", sub:"설치 없이 바로 쓰는 앱 6종",
-      ico:"🧪", bubble:"<b>앱 6종</b> 바로 체험"},
+      ico:"🧪", bubble:"<b>앱 6종</b> 바로 체험", sx:.72},
     library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3종 · 집필 3종",
-      ico:"📚", bubble:"<b>책 3종</b> 바로 구매"},
+      ico:"📚", bubble:"<b>책 3종</b> 바로 구매", sx:.74},
     studio:{area:"studio", name:"유튜브 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
-      ico:"🎬", bubble:"유튜브 <b>3채널</b>"},
+      ico:"🎬", bubble:"유튜브 <b>3채널</b>", sx:.7},
     lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"출강 · 제작 의뢰 · 자문",
-      ico:"🛋", bubble:"<b>출강·제작</b> 상담"},
+      ico:"🛋", bubble:"<b>출강·제작</b> 상담", sx:.76},
     boss:{area:"boss", name:"사장님실 · 이기복", kick:"CEO Office", sub:"경력과 일하는 방식",
-      ico:"🪑", bubble:"<b>이기복</b> 소개"}
+      ico:"🪑", bubble:"<b>이기복</b> 소개", sx:.8}
   };
 
   var ORDER = ["desk","apps","library","studio","lounge","boss"];
@@ -1346,7 +1346,7 @@ a{color:inherit}
   function pointFor(id){
     var r = zoneEls[id].getBoundingClientRect();
     var s = scene.getBoundingClientRect();
-    var x = r.left - s.left + r.width * 0.5;
+    var x = r.left - s.left + r.width * (ZONES[id].sx || 0.5);
     var y = r.top - s.top + r.height - (isMobile() ? 3 : 7);
     y = Math.max(40, Math.min(s.height - 4, y));
     return {x:x, y:y};
