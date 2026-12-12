@@ -222,7 +222,7 @@ a{color:inherit}
 
 /* 존 그리드 */
 .floorGrid{
-  position:absolute;left:0;right:0;bottom:0;height:68%;
+  position:absolute;left:0;right:0;top:32%;bottom:48px;
   display:grid;
   gap:clamp(7px,.9vw,12px);
   padding:clamp(8px,1.1vw,14px);
@@ -290,11 +290,13 @@ a{color:inherit}
   color:var(--dim-2);line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.zone .zGo{
-  position:absolute;right:9px;bottom:8px;font-size:10px;color:rgba(216,180,120,.6);
-  opacity:0;transform:translateX(-4px);transition:.3s;
+.zone .zArt{
+  position:absolute;right:-6px;bottom:-8px;width:62px;height:62px;
+  opacity:.085;pointer-events:none;
+  transition:opacity .3s;
 }
-.zone:hover .zGo,.zone[data-active="true"] .zGo{opacity:1;transform:none}
+.zone .zArt svg{width:100%;height:100%;stroke:var(--gold-2);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.zone[data-active="true"] .zArt{opacity:.16}
 
 /* 아바타 */
 .avatar{
@@ -351,41 +353,33 @@ a{color:inherit}
 .avBubble.show{opacity:1;transform:translate(-50%,0)}
 .avBubble b{color:var(--gold-2);font-weight:700}
 
-/* 이동 버튼 */
-.dpad{
-  position:absolute;right:clamp(10px,1.4vw,16px);bottom:clamp(10px,1.4vw,16px);
-  z-index:8;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);
-  gap:4px;opacity:.92;transition:opacity .25s;
+/* 하단 복도: 안내 + 이동 버튼 */
+.corridor{
+  position:absolute;left:0;right:0;bottom:0;height:48px;z-index:8;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 clamp(10px,1.4vw,16px);
+  background:linear-gradient(180deg,rgba(6,12,20,0),rgba(5,10,17,.62));
 }
+.sceneHint{
+  min-width:0;margin:0;
+  font-size:10.5px;color:var(--dim-2);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sceneHint b{color:rgba(238,242,247,.82);font-weight:600}
+.dpad{display:flex;gap:5px;flex:0 0 auto;opacity:.95;transition:opacity .25s}
 .dpad button{
-  width:34px;height:34px;border-radius:10px;
+  width:32px;height:32px;border-radius:9px;
   display:grid;place-items:center;
-  background:rgba(12,22,35,.82);
+  background:rgba(12,22,35,.84);
   border:1px solid rgba(255,255,255,.14);
   color:rgba(246,241,231,.86);
   cursor:pointer;backdrop-filter:blur(8px);
   transition:background .18s,border-color .18s,transform .12s;
   padding:0;
 }
-.dpad button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dpad button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dpad button:hover{background:rgba(216,180,120,.18);border-color:rgba(216,180,120,.5)}
 .dpad button:active{transform:scale(.94)}
-.dpad .up{grid-area:1/2}.dpad .left{grid-area:2/1}.dpad .right{grid-area:2/3}.dpad .down{grid-area:3/2}
-.dpad .mid{
-  grid-area:2/2;display:grid;place-items:center;font-size:8.5px;letter-spacing:.04em;
-  color:rgba(238,242,247,.35);border:0;background:none;cursor:default;
-}
-
-/* 씬 하단 힌트 */
-.sceneHint{
-  position:absolute;left:clamp(10px,1.4vw,16px);bottom:clamp(10px,1.4vw,16px);
-  z-index:8;max-width:52%;
-  padding:7px 11px;border-radius:999px;
-  background:rgba(8,15,24,.7);border:1px solid var(--line-soft);
-  backdrop-filter:blur(8px);
-  font-size:10.5px;color:var(--dim-2);line-height:1.4;
-}
-.sceneHint b{color:rgba(238,242,247,.8);font-weight:600}
 
 /* ── 패널 ─────────────────────────────────── */
 .panel{
@@ -726,7 +720,9 @@ a{color:inherit}
   }
   .sky{height:26%}
   .floor{height:74%}
-  .floorGrid{height:74%}
+  .floorGrid{top:26%;bottom:44px}
+  .corridor{height:44px}
+  .dpad button{width:29px;height:29px;border-radius:8px}
   .zone{padding:9px 10px;border-radius:12px}
   .zIco{width:22px;height:22px;border-radius:7px;font-size:11px}
   .zIco svg{width:12px;height:12px}
@@ -736,13 +732,33 @@ a{color:inherit}
   .avInner{width:44px;height:56px}
   .avSprite{width:38px;height:52px}
   .avBubble{max-width:min(66vw,260px);font-size:11.5px;padding:8px 10px}
-  .dpad{grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);gap:3px}
-  .dpad button{width:30px;height:30px;border-radius:9px}
-  .sceneHint{font-size:9.5px;padding:6px 9px;max-width:54%}
+  .sceneHint{font-size:9.5px}
   .personaGrid{gap:7px}
   .persona{padding:10px}
   .persona b{font-size:12px}
   .persona span{font-size:10px}
+}
+@media (max-height:700px){
+  .zRole{display:none}
+  .zone{padding:8px 10px;gap:2px}
+  .zIco{width:22px;height:22px;border-radius:7px}
+  .zIco svg{width:12px;height:12px}
+  .zName{font-size:clamp(11px,1vw,13px)}
+  .zArt{width:48px;height:48px;opacity:.07}
+  .avBubble{font-size:11px;padding:6px 9px;max-width:180px}
+  .introCard{padding:18px 20px}
+  .introCard h2{font-size:clamp(18px,2.6vw,22px)}
+  .introCard .lead{font-size:11.8px;line-height:1.6}
+  .facts{margin-top:10px}
+  .personaGrid{margin-top:12px;gap:6px}
+  .persona{padding:8px 10px}
+  .nickRow{margin-top:12px}
+  .introSkip{margin-top:9px}
+}
+@media (max-height:600px){
+  .introCard .lead{display:none}
+  .zRole{display:none}
+  .foot{padding:6px clamp(14px,2vw,24px) 8px;font-size:9.5px}
 }
 @media (max-height:520px) and (orientation:landscape){
   #app{height:auto;min-height:100dvh;overflow:auto}
@@ -875,7 +891,7 @@ a{color:inherit}
           </span>
           <span class="zName">사장님실</span>
           <span class="zRole">이기복 · 경력과 작업 방식</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V9h12v11"/><path d="M9 9V5h6v4"/><path d="M9 13h6"/></svg></span>
         </button>
 
         <button class="zone" type="button" data-zone="studio" style="--area:studio" aria-label="유튜브 스튜디오. 채널 3개와 쇼츠">
@@ -885,7 +901,7 @@ a{color:inherit}
           </span>
           <span class="zName">유튜브 스튜디오</span>
           <span class="zRole">채널 3개 · 쇼츠 제작</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M10.5 10v4l3.6-2z"/></svg></span>
         </button>
 
         <button class="zone" type="button" data-zone="library" style="--area:library" aria-label="출판 서재. 책 3종과 집필 중인 책">
@@ -895,7 +911,7 @@ a{color:inherit}
           </span>
           <span class="zName">출판 서재</span>
           <span class="zRole">책 3종 판매 · 3종 집필</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/><path d="M12 8h4"/></svg></span>
         </button>
 
         <button class="zone" type="button" data-zone="lounge" style="--area:lounge" aria-label="강의·컨설팅 라운지. 출강과 제작 의뢰">
@@ -905,7 +921,7 @@ a{color:inherit}
           </span>
           <span class="zName">강의·컨설팅 라운지</span>
           <span class="zRole">출강 · 제작 의뢰 · 자문</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20v-6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
         </button>
 
         <button class="zone" type="button" data-zone="desk" style="--area:desk" aria-label="인포 데스크. 벨라에게 질문하기">
@@ -915,7 +931,7 @@ a{color:inherit}
           </span>
           <span class="zName">인포 데스크 · 벨라</span>
           <span class="zRole">무엇이든 물어보세요 · 바로 상담</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 20v-5h16v5"/><path d="M12 15V9"/><path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
         </button>
 
         <button class="zone" type="button" data-zone="apps" style="--area:apps" aria-label="AI 앱 체험관. 무료 앱 6종">
@@ -925,7 +941,7 @@ a{color:inherit}
           </span>
           <span class="zName">AI 앱 체험관</span>
           <span class="zRole">설치 없이 앱 6종 바로 체험</span>
-          <span class="zGo" aria-hidden="true">→</span>
+          <span class="zArt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
         </button>
       </div>
 
@@ -957,14 +973,14 @@ a{color:inherit}
         </div>
       </div>
 
-      <p class="sceneHint"><b>방향키</b> · 방을 눌러 이동 · 벨라에게 질문</p>
-
-      <div class="dpad" role="group" aria-label="아바타 이동">
-        <button class="up" type="button" data-dir="up" aria-label="위로 이동"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-        <button class="left" type="button" data-dir="left" aria-label="왼쪽으로 이동"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="mid" aria-hidden="true">MOVE</span>
-        <button class="right" type="button" data-dir="right" aria-label="오른쪽으로 이동"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-        <button class="down" type="button" data-dir="down" aria-label="아래로 이동"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="corridor">
+        <p class="sceneHint"><b>방향키</b> 또는 방을 눌러 이동</p>
+        <div class="dpad" role="group" aria-label="아바타 이동">
+          <button type="button" data-dir="left" aria-label="왼쪽으로 이동"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-dir="up" aria-label="위로 이동"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button type="button" data-dir="down" aria-label="아래로 이동"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" data-dir="right" aria-label="오른쪽으로 이동"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -1067,17 +1083,17 @@ a{color:inherit}
 
   var ZONES = {
     desk:{area:"desk", name:"인포 데스크 · 벨라", kick:"Info Desk", sub:"무엇이든 물어보세요 · 24시간 접수",
-      ico:"🛎", bubble:"무엇이든 물어보세요. <b>벨라</b>가 안내합니다."},
+      ico:"🛎", bubble:"무엇이든 <b>물어보세요</b>"},
     apps:{area:"apps", name:"AI 앱 체험관", kick:"App Lab", sub:"설치 없이 바로 쓰는 앱 6종",
-      ico:"🧪", bubble:"클릭 한 번으로 <b>앱 6종</b>이 새 창에서 열립니다."},
+      ico:"🧪", bubble:"<b>앱 6종</b> 바로 체험"},
     library:{area:"library", name:"출판 서재", kick:"Library", sub:"판매 3종 · 집필 3종",
-      ico:"📚", bubble:"종이책·전자책 <b>3종</b>을 바로 살 수 있어요."},
+      ico:"📚", bubble:"<b>책 3종</b> 바로 구매"},
     studio:{area:"studio", name:"유튜브 스튜디오", kick:"Studio", sub:"채널 3개 · 쇼츠 제작",
-      ico:"🎬", bubble:"유튜브 <b>채널 3개</b>와 대표 쇼츠가 있어요."},
+      ico:"🎬", bubble:"유튜브 <b>3채널</b>"},
     lounge:{area:"lounge", name:"강의·컨설팅 라운지", kick:"Lounge", sub:"출강 · 제작 의뢰 · 자문",
-      ico:"🛋", bubble:"강의와 제작 의뢰는 <b>여기서</b> 상담합니다."},
+      ico:"🛋", bubble:"<b>출강·제작</b> 상담"},
     boss:{area:"boss", name:"사장님실 · 이기복", kick:"CEO Office", sub:"경력과 일하는 방식",
-      ico:"🪑", bubble:"<b>이기복</b>입니다. 어떤 일을 하는지 보세요."}
+      ico:"🪑", bubble:"<b>이기복</b> 소개"}
   };
 
   var ORDER = ["desk","apps","library","studio","lounge","boss"];
@@ -1670,7 +1686,7 @@ a{color:inherit}
     var rail = $("zoneRail");
     rail.innerHTML = ORDER.map(function(id){
       var z = ZONES[id];
-      var short = {desk:"벨라",apps:"앱 체험",library:"서재",studio:"스튜디오",lounge:"라운지",boss:"사장님실"}[id];
+      var short = {desk:"벨라",apps:"앱",library:"서재",studio:"스튜디오",lounge:"라운지",boss:"사장실"}[id];
       return '<button type="button" class="railBtn" data-zone="'+id+'" role="tab">'+z.ico+" "+short+"</button>";
     }).join("");
     Array.prototype.forEach.call(rail.querySelectorAll(".railBtn"), function(b){
