@@ -5984,11 +5984,12 @@ var Room = (function(){
     hall:"assets/voice/hall.mp3"
   };
   /* metadata가 오기 전에 보여 줄 길이(초) — 실제 길이는 파일에서 읽어 덮어쓴다 */
-  var LEN = {welcome:"0:13", desk:"0:17", apps:"0:21", library:"0:22", studio:"0:18", lounge:"0:20", boss:"0:21", hall:"0:25"};
+  var LEN = {welcome:"0:13", desk:"0:17", apps:"0:31", library:"0:22", studio:"0:18", lounge:"0:20", boss:"0:21", hall:"0:25"};
   var STORE = "office.voiceAuto";
-  /* 2026-12-19 임시 잠금 — apps.mp3 에는 공개에서 숨긴 두 앱 이름이 녹음되어 있어
-     'AI 앱 체험관'에서는 자동 재생도 버튼 재생도 하지 않는다(재녹음·교체 후 이 표에서 apps 를 지우면 된다). */
-  var MUTED = {apps:true};
+  /* 2026-12-19 앱 체험관 안내를 공개 중인 앱 5종(보따리 아뜨리에 스튜디오 · QR·단축링크 스튜디오 ·
+     시니어 컬러링북 · 공공조달관리사 모의고사 · 라이브핏 AI) 기준으로 다시 녹음해 잠금 해제.
+     필요하면 이 표에 키를 넣어 그 방 안내만 잠글 수 있다(예: {apps:true}). */
+  var MUTED = {};
 
   var bar = document.getElementById("voiceBar"),
       btn = document.getElementById("vbPlay"),
