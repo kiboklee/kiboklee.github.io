@@ -280,6 +280,26 @@
   .card.plain{cursor:default}
   .hb{font-size:12px;font-weight:700;color:var(--gold-soft);letter-spacing:0}
 
+  /* ── 책 전시관 버튼 ──────────────────── */
+  .hall{
+    display:flex;align-items:center;gap:11px;margin:0 0 16px;padding:12px 13px;
+    border-radius:14px;text-decoration:none;color:#231a08;
+    background:linear-gradient(180deg,#ecd8a8,#c9a45c);
+    border:1px solid rgba(255,255,255,.36);
+    box-shadow:0 12px 26px -18px rgba(201,164,92,.95),0 1px 0 rgba(255,255,255,.38) inset;
+    transition:transform .12s ease,filter .18s ease;
+  }
+  .hall:active{transform:scale(.987)}
+  .hall:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  @media (hover:hover){.hall:hover{filter:brightness(1.05)}}
+  .hall-ico{
+    flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;line-height:1;
+    background:rgba(35,26,8,.10);border:1px solid rgba(35,26,8,.18);
+  }
+  .hall-tx{flex:1 1 auto;min-width:0;display:block}
+  .hall-tx b{display:block;font-size:14.8px;font-weight:800;line-height:1.3;letter-spacing:-.015em}
+  .hall-tx span{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;color:#4e3b1b}
+
   /* ── video ────────────────────────────── */
   .stack{display:flex;flex-direction:column;gap:10px}
   .card{
@@ -574,7 +594,7 @@
   }
   @media print{
     body{background:#fff;color:#111}
-    .nav,.share-top,.filters{display:none}
+    .nav,.share-top,.filters,.hall{display:none}
     .tl-card,.card,.contact{box-shadow:none;break-inside:avoid;background:#fff;border:1px solid #c9a45c}
     .tl-name,.tt,.tl-when b,.tl-no b{color:#111}
     .tl-desc,.tl-meta,.ss,.sec-sub{color:#444}
@@ -864,6 +884,14 @@
       <span class="sec-cnt">확인 완료</span>
     </div>
     <p class="sec-sub">지금 살 수 있는 책 4권, 출간 심사 중 2권, 준비 중 4권입니다. 살 수 있는 책은 누르면 바로 구매 페이지로 갑니다.</p>
+
+    <a class="hall" href="https://kiboklee.github.io/books/" target="_blank" rel="noopener">
+      <span class="hall-ico" aria-hidden="true">🎁</span>
+      <span class="hall-tx">
+        <b>이기복 작가의 책 전시관</b>
+        <span>입체 표지 13종 · 미리보기 6쪽 맛보기 →</span>
+      </span>
+    </a>
 
     <div class="grp"><span>지금 살 수 있는 책 · 4권</span><i></i></div>
     <div class="stack">
