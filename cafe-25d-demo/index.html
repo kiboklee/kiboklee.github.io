@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아틀리에 청담 로스터스 | 청담 스페셜티 카페 &amp; 베이커리</title>
+<meta name="description" content="도산공원 골목, 매일 아침 직접 볶은 원두로 내리는 스페셜티 커피와 수제 베이커리. 아틀리에 청담 로스터스 — AI 랜딩페이지 제작 샘플(데모)입니다.">
+<meta name="theme-color" content="#17110d">
+<link rel="canonical" href="https://kiboklee.github.io/cafe-25d-demo/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아틀리에 청담 로스터스">
+<meta property="og:title" content="아틀리에 청담 로스터스 | 청담 스페셜티 카페 &amp; 베이커리">
+<meta property="og:description" content="도산공원 골목, 매일 아침 직접 볶은 원두로 내리는 스페셜티 커피와 수제 베이커리.">
+<meta property="og:image" content="https://kiboklee.github.io/cafe-25d-demo/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kiboklee.github.io/cafe-25d-demo/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="images/hero-cafe-1600.webp" type="image/webp" media="(min-width: 780px)">
+<link rel="preload" as="image" href="images/hero-cafe-portrait-900.webp" type="image/webp" media="(max-width: 779px)">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#menu">본문 바로가기</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="head" id="head">
+  <div class="head__inner">
+    <a class="brand" href="#top" aria-label="아틀리에 청담 로스터스 홈으로">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3c6.2 0 11 4.6 11 10.6S22.2 28 16 28 5 21.4 5 13.6 9.8 3 16 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M16 4.5c-3.6 3.4-3.6 8.2 0 11.5s3.9 8 0 11.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <span class="brand__txt">
+        <strong>아틀리에 청담</strong>
+        <em>ROASTERS</em>
+      </span>
+      <span class="tag-demo">DEMO</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#menu">시그니처 메뉴</a>
+      <a href="#space">매장 공간</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+
+    <button class="btn btn--pill js-kakao" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.8 0 2.4 1.6 4.5 4 5.8-.2.8-.8 2.9-.9 3.4 0 .4.4.6.7.4.5-.2 4-2.7 4.6-3.1.3 0 .6.1.9.1 4.7 0 8.5-3 8.5-6.8S16.7 3.5 12 3.5Z" fill="currentColor"/></svg>
+      <span>카카오톡 문의</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__media" aria-hidden="true">
+      <picture>
+        <source srcset="images/hero-cafe-portrait-900.webp" type="image/webp" media="(max-width: 779px)">
+        <source srcset="images/hero-cafe-portrait-900.jpg" media="(max-width: 779px)">
+        <source srcset="images/hero-cafe-1600.webp" type="image/webp">
+        <img src="images/hero-cafe-1600.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__motes" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow reveal" style="--i:0">CHEONGDAM · DOSAN PARK · SINCE 2019</p>
+        <h1 class="hero__title reveal" style="--i:1">
+          <span class="line">아틀리에</span>
+          <span class="line line--accent">청담 로스터스</span>
+        </h1>
+        <p class="hero__sub reveal" style="--i:2">
+          도산공원 골목, 매일 아침 직접 볶은 원두로 내리는 한 잔과<br class="pc"> 갓 구운 수제 베이커리.
+        </p>
+
+        <ul class="hero__meta reveal" style="--i:3">
+          <li class="status" id="openStatus" data-open="9" data-close="22">
+            <span class="dot" aria-hidden="true"></span><span class="status__txt">영업시간 확인 중</span>
+          </li>
+          <li>매일 09:00 – 22:00 <span class="dim">· 라스트 오더 21:30</span></li>
+          <li>서울 강남구 도산대로51길 24 <span class="dim">(예시 주소)</span></li>
+        </ul>
+
+        <div class="hero__cta reveal" style="--i:4">
+          <a class="btn btn--solid" href="https://map.naver.com/p/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            네이버 지도로 길찾기
+          </a>
+          <button class="btn btn--ghost js-kakao" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.8 0 2.4 1.6 4.5 4 5.8-.2.8-.8 2.9-.9 3.4 0 .4.4.6.7.4.5-.2 4-2.7 4.6-3.1.3 0 .6.1.9.1 4.7 0 8.5-3 8.5-6.8S16.7 3.5 12 3.5Z" fill="currentColor"/></svg>
+            카카오톡 문의
+          </button>
+        </div>
+      </div>
+
+      <aside class="bean-card reveal" style="--i:5" aria-label="오늘의 원두">
+        <p class="bean-card__label">TODAY'S BEAN</p>
+        <p class="bean-card__name">에티오피아<br>예가체프 G1</p>
+        <p class="bean-card__notes">플로럴 · 시트러스 · 자스민</p>
+        <div class="bean-card__foot">
+          <span>오늘의 핸드드립</span><strong>6,500원</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>SCROLL</span><i></i>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>SPECIALTY COFFEE</span><b>·</b><span>SMALL BATCH BAKERY</span><b>·</b><span>HAND DRIP</span><b>·</b><span>CHEONGDAM SINCE 2019</span><b>·</b>
+      <span>SPECIALTY COFFEE</span><b>·</b><span>SMALL BATCH BAKERY</span><b>·</b><span>HAND DRIP</span><b>·</b><span>CHEONGDAM SINCE 2019</span><b>·</b>
+      <span>SPECIALTY COFFEE</span><b>·</b><span>SMALL BATCH BAKERY</span><b>·</b><span>HAND DRIP</span><b>·</b><span>CHEONGDAM SINCE 2019</span><b>·</b>
+    </div>
+  </div>
+
+  <!-- ================= MENU ================= -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal">SIGNATURE MENU</p>
+        <h2 class="reveal" style="--i:1">가장 많이 찾는 <em>세 잔</em></h2>
+        <p class="sec-desc reveal" style="--i:2">
+          원두는 매주 화요일 매장에서 직접 로스팅하고, 디저트는 매일 아침 오븐에서 굽습니다.
+          처음 오셨다면 이 세 가지부터.
+        </p>
+      </header>
+
+      <div class="cards">
+        <div class="card-slot reveal" style="--i:0">
+        <article class="card" data-tilt>
+          <div class="card__glare" aria-hidden="true"></div>
+          <figure class="card__media">
+            <picture>
+              <source srcset="images/einspanner-900.webp" type="image/webp">
+              <img src="images/einspanner-900.jpg" alt="크림을 두껍게 올린 시그니처 아인슈페너" width="900" height="1350" loading="lazy" decoding="async">
+            </picture>
+            <span class="card__badge">SIGNATURE</span>
+          </figure>
+          <div class="card__body">
+            <div class="card__row">
+              <h3>시그니처 아인슈페너</h3>
+              <p class="price"><strong>6,500</strong>원</p>
+            </div>
+            <p class="card__desc">저온에서 24시간 숙성한 크림을 진한 에스프레소 위에 두껍게 올렸습니다. 반쯤 섞으면 부드러운 라떼처럼, 끝까지 그대로 마시면 진한 여운이 남습니다.</p>
+            <ul class="tags"><li>ICED</li><li>350ml</li><li>크림 24h 숙성</li></ul>
+          </div>
+        </article>
+        </div>
+
+        <div class="card-slot reveal" style="--i:1">
+        <article class="card" data-tilt>
+          <div class="card__glare" aria-hidden="true"></div>
+          <figure class="card__media">
+            <picture>
+              <source srcset="images/basque-cake-900.webp" type="image/webp">
+              <img src="images/basque-cake-900.jpg" alt="겉을 진하게 구운 바스크 치즈케이크 한 조각" width="900" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="card__badge">BEST</span>
+          </figure>
+          <div class="card__body">
+            <div class="card__row">
+              <h3>바스크 치즈케이크</h3>
+              <p class="price"><strong>7,500</strong>원</p>
+            </div>
+            <p class="card__desc">겉은 진하게 태우고 속은 촉촉하게 구운 바스크 스타일. 크림치즈 세 가지를 비율대로 섞어 산미와 고소함의 균형을 맞췄습니다.</p>
+            <ul class="tags"><li>매일 아침 굽기</li><li>1조각</li><li>아메리카노 찰떡</li></ul>
+          </div>
+        </article>
+        </div>
+
+        <div class="card-slot reveal" style="--i:2">
+        <article class="card" data-tilt>
+          <div class="card__glare" aria-hidden="true"></div>
+          <figure class="card__media">
+            <picture>
+              <source srcset="images/drip-coffee-900.webp" type="image/webp">
+              <img src="images/drip-coffee-900.jpg" alt="핸드드립으로 한 잔씩 내리는 싱글 오리진 커피" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+            <span class="card__badge">SINGLE ORIGIN</span>
+          </figure>
+          <div class="card__body">
+            <div class="card__row">
+              <h3>싱글 오리진 핸드드립</h3>
+              <p class="price"><strong>8,000</strong>원</p>
+            </div>
+            <p class="card__desc">그날 가장 좋은 상태의 원두 한 종을 골라 한 잔씩 내립니다. 주문 전에 향을 맡아 보고 원두를 고를 수 있습니다.</p>
+            <ul class="tags"><li>HOT</li><li>200ml</li><li>원두 선택</li></ul>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <p class="menu__note reveal">가격은 VAT 포함 · 원두는 매주 화요일 로스팅 · 텀블러 지참 시 500원 할인</p>
+    </div>
+  </section>
+
+  <!-- ================= SPACE ================= -->
+  <section class="section space" id="space">
+    <div class="wrap space__grid">
+      <div class="space__visual">
+        <figure class="ph ph--main" data-par="0.07">
+          <picture>
+            <source srcset="images/interior-1200.webp" type="image/webp">
+            <img src="images/interior-1200.jpg" alt="월넛 수납장과 린넨 커튼이 있는 매장 내부" width="1200" height="800" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="ph ph--sub" data-par="-0.05">
+          <picture>
+            <source srcset="images/drip-coffee-900.webp" type="image/webp">
+            <img src="images/drip-coffee-900.jpg" alt="카운터에서 한 잔씩 내리는 핸드드립" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#stampPath">SMALL BATCH ROASTERY · CHEONGDAM · SINCE 2019 · </textPath></text>
+            <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="space__text">
+        <p class="eyebrow reveal">THE SPACE</p>
+        <h2 class="reveal" style="--i:1">천천히 머무는,<br><em>청담의 작은 아틀리에</em></h2>
+        <p class="space__lead reveal" style="--i:2">
+          열두 석 남짓의 작은 홀, 매장 안 로스팅룸, 그리고 창으로 길게 들어오는 오후 햇살.
+          도산공원을 한 바퀴 산책한 뒤 잠시 앉아 있기 좋은 자리를 만들었습니다.
+        </p>
+
+        <ul class="features">
+          <li class="reveal" style="--i:3">
+            <span class="num">01</span>
+            <div>
+              <h3>매장 안 로스팅룸</h3>
+              <p>주 2회 소량으로만 굽습니다. 원두 상태를 매일 기록하고, 가장 좋은 날에만 손님 잔에 올립니다.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--i:4">
+            <span class="num">02</span>
+            <div>
+              <h3>매일 아침 수제 베이커리</h3>
+              <p>오전 8시, 매장 오븐에서 구운 것만 그날 판매합니다. 다 팔리면 일찍 닫는 날도 있습니다.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--i:5">
+            <span class="num">03</span>
+            <div>
+              <h3>도산공원 쪽 테라스</h3>
+              <p>창가 네 자리는 반려동물과 함께 앉을 수 있습니다. 오후 4시 무렵 햇살이 가장 좋습니다.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="section visit" id="visit">
+    <div class="wrap">
+      <header class="sec-head sec-head--left">
+        <p class="eyebrow reveal">VISIT US</p>
+        <h2 class="reveal" style="--i:1">오시는 길</h2>
+        <p class="sec-desc reveal" style="--i:2">도산공원 사거리에서 도보 3분, 골목 안쪽 첫 번째 건물입니다.</p>
+      </header>
+
+      <div class="visit__grid">
+        <div class="map reveal">
+          <svg class="map__svg" viewBox="0 0 820 620" role="img" aria-label="도산공원 인근 약도">
+            <rect width="820" height="620" fill="#f1e7d8"/>
+            <!-- blocks -->
+            <g fill="#e3d5c0">
+              <rect x="60" y="380" width="210" height="170" rx="10"/>
+              <rect x="300" y="420" width="180" height="140" rx="10"/>
+              <rect x="600" y="60" width="170" height="150" rx="10"/>
+              <rect x="640" y="300" width="150" height="120" rx="10"/>
+              <rect x="330" y="80" width="150" height="120" rx="10"/>
+              <rect x="560" y="470" width="210" height="120" rx="10"/>
+            </g>
+            <!-- park -->
+            <g>
+              <rect x="70" y="70" width="235" height="215" rx="26" fill="#c7d1b7"/>
+              <circle cx="125" cy="130" r="26" fill="#b2bfa1"/>
+              <circle cx="185" cy="185" r="34" fill="#b2bfa1"/>
+              <circle cx="245" cy="120" r="22" fill="#bcc7ac"/>
+              <circle cx="150" cy="235" r="20" fill="#bcc7ac"/>
+              <text x="110" y="172" class="map__park">도산공원</text>
+            </g>
+            <!-- roads -->
+            <path d="M0 340 H820" stroke="#fbf7f0" stroke-width="46"/>
+            <path d="M0 340 H820" stroke="#e3d5c1" stroke-width="2" stroke-dasharray="14 16"/>
+            <path d="M520 0 V620" stroke="#fbf7f0" stroke-width="38"/>
+            <path d="M520 0 V620" stroke="#e3d5c1" stroke-width="2" stroke-dasharray="14 16"/>
+            <path d="M520 340 C 560 380, 600 380, 820 372" fill="none" stroke="#fbf7f0" stroke-width="22"/>
+            <!-- route dashes -->
+            <path d="M820 296 C 740 318, 660 338, 566 350" fill="none" stroke="#c1924f" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <!-- labels -->
+            <text x="60" y="316" class="map__road">도산대로</text>
+            <text x="536" y="120" class="map__road map__road--v">도산대로51길</text>
+            <text x="806" y="252" text-anchor="end" class="map__poi">압구정로데오역 5번 출구</text>
+            <text x="806" y="278" text-anchor="end" class="map__poi">도보 8분</text>
+
+            <!-- pin -->
+            <g class="pin" transform="translate(520 340)">
+              <circle class="pin__pulse" r="16" fill="#c1924f" opacity=".22"/>
+              <circle class="pin__pulse pin__pulse--2" r="16" fill="#c1924f" opacity=".18"/>
+              <path d="M0 -34c-11 0-19 8.2-19 18.4C-19 -5 0 12 0 12s19-17 19-29.6C19 -25.8 11 -34 0 -34Z" fill="#9a6238"/>
+              <circle cy="-16" r="6.4" fill="#fbf7f0"/>
+            </g>
+            <g class="map__badge" transform="translate(520 392)">
+              <rect x="-74" y="-16" width="148" height="32" rx="16" fill="#17110d"/>
+              <text x="0" y="6" class="map__badge-t">ATELIER 청담</text>
+            </g>
+
+            <!-- compass -->
+            <g transform="translate(760 560)" class="map__compass">
+              <circle r="26" fill="#fbf7f0" stroke="#d8c9b4"/>
+              <path d="M0 -13 L6 6 L0 2 L-6 6 Z" fill="#9a6238"/>
+              <text y="20" text-anchor="middle" class="map__n">N</text>
+            </g>
+          </svg>
+          <span class="map__demo">약도 예시</span>
+        </div>
+
+        <div class="visit__side">
+          <dl class="info">
+            <div class="reveal" style="--i:0">
+              <dt>주소</dt>
+              <dd>서울 강남구 도산대로51길 24 <span class="dim">(신사동)</span></dd>
+            </div>
+            <div class="reveal" style="--i:1">
+              <dt>영업시간</dt>
+              <dd>매일 09:00 – 22:00<br><span class="dim">라스트 오더 21:30 · 연중무휴</span></dd>
+            </div>
+            <div class="reveal" style="--i:2">
+              <dt>전화</dt>
+              <dd><a href="tel:0200000000">02-0000-0000</a> <span class="dim">(예시 번호)</span></dd>
+            </div>
+            <div class="reveal" style="--i:3">
+              <dt>지하철</dt>
+              <dd>수인분당선 압구정로데오역 5번 출구 도보 8분<br><span class="dim">3호선 압구정역 도보 12분</span></dd>
+            </div>
+            <div class="reveal" style="--i:4">
+              <dt>주차</dt>
+              <dd>도산공원 공영주차장 <span class="dim">· 2시간 지원</span></dd>
+            </div>
+          </dl>
+
+          <div class="visit__btns reveal" style="--i:5">
+            <a class="btn btn--solid" href="https://map.naver.com/p/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버 지도</a>
+            <a class="btn btn--line" href="https://map.kakao.com/link/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">카카오맵</a>
+            <a class="btn btn--line" href="tel:0200000000">전화 걸기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <div class="cta__copy">
+        <p class="eyebrow reveal">RESERVATION &amp; CATERING</p>
+        <h2 class="reveal" style="--i:1">단체 예약·케이터링도<br><em>카카오톡으로 편하게</em></h2>
+        <p class="reveal" style="--i:2">8인 이상 단체석, 브런치 케이터링, 원두 정기 구독 문의를 받습니다.<br class="pc"> 영업시간 중에는 전화가 가장 빠릅니다.</p>
+      </div>
+      <div class="cta__actions reveal" style="--i:3">
+        <button class="btn btn--cream js-kakao" type="button">카카오톡으로 문의하기</button>
+        <a class="btn btn--outline" href="tel:0200000000">02-0000-0000</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <p class="foot__logo">아틀리에 청담 <span>ROASTERS</span></p>
+      <p class="foot__tag">도산공원 골목, 매일 아침 볶는 커피와 수제 베이커리.<br>천천히 머무는 청담의 작은 아틀리에.</p>
+      <p class="foot__sns"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> <span class="dim">@atelier.cheongdam (예시)</span></p>
+    </div>
+    <nav class="foot__nav" aria-label="바로가기">
+      <div>
+        <p class="foot__h">메뉴</p>
+        <a href="#menu">시그니처 메뉴</a>
+        <a href="#space">매장 공간</a>
+        <a href="#visit">오시는 길</a>
+      </div>
+      <div>
+        <p class="foot__h">문의</p>
+        <button class="linklike js-kakao" type="button">카카오톡 채널</button>
+        <a href="tel:0200000000">02-0000-0000</a>
+        <a href="https://map.naver.com/p/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버 지도</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap foot__bottom">
+    <p class="foot__biz">
+      상호 아틀리에 청담 로스터스 <span class="dim">·</span> 대표 김서연 <span class="dim">(예시)</span>
+      <span class="dim">·</span> 사업자등록번호 000-00-00000 <span class="dim">·</span> 서울 강남구 도산대로51길 24
+    </p>
+    <p class="foot__notice">
+      이 페이지는 실제 매장이 아닌 <strong>「AI 랜딩페이지 제작」 샘플(데모)</strong>입니다. 상호·주소·연락처·메뉴와 사진은 모두 예시로 만든 내용입니다.
+    </p>
+    <p class="foot__copy">
+      © 2026 이기복 · 무단 복제 및 배포 금지 <span class="dim">|</span>
+      AI 랜딩페이지 제작 문의: <a href="https://kiboklee.github.io/" target="_blank" rel="noopener">https://kiboklee.github.io/</a>
+    </p>
+  </div>
+</footer>
+
+<!-- mobile sticky action bar -->
+<nav class="dock" id="dock" aria-label="빠른 문의">
+  <a href="tel:0200000000" class="dock__item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span>전화</span>
+  </a>
+  <a href="https://map.naver.com/p/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener" class="dock__item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span>길찾기</span>
+  </a>
+  <button class="dock__item dock__item--main js-kakao" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.8 0 2.4 1.6 4.5 4 5.8-.2.8-.8 2.9-.9 3.4 0 .4.4.6.7.4.5-.2 4-2.7 4.6-3.1.3 0 .6.1.9.1 4.7 0 8.5-3 8.5-6.8S16.7 3.5 12 3.5Z" fill="currentColor"/></svg>
+    <span>카카오톡 문의</span>
+  </button>
+</nav>
+
+<!-- demo modal -->
+<div class="modal" id="demoModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <button class="modal__close" type="button" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow">DEMO PAGE</p>
+    <h3 id="demoTitle">샘플 페이지입니다</h3>
+    <p class="modal__txt">
+      실제 매장의 카카오톡 채널 대신, 이 버튼은 예시 화면을 보여 드립니다.
+      실제 제작에서는 <strong>매장 카카오톡 채널 · 네이버 예약 · 전화</strong>로 바로 연결해 드립니다.
+    </p>
+    <div class="modal__actions">
+      <a class="btn btn--solid" href="https://kiboklee.github.io/" target="_blank" rel="noopener">이런 페이지 제작 문의</a>
+      <button class="btn btn--line" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

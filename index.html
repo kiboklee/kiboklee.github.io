@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이기복의 AI 실전교실 | 공개 쇼룸 · 책 · 무료 AI 앱 · 강의</title>
+<meta name="description" content="이기복의 AI 실전교실(지우티엔씨 대표 이기복) 공개 쇼룸. 번호 순으로 보는 시니어 컬러링북·라이브핏 AI·공공조달관리사 무료 웹앱 3종, 보따리 아뜨리에 스튜디오, 지은 책 10권(판매 4권), 3D AI 가상 오피스, AI 실전 강의, 유튜브 9채널, 방명록·강의 문의.">
+<meta name="author" content="이기복">
+<meta name="theme-color" content="#0A1729">
+<link rel="canonical" href="https://kiboklee.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="이기복의 AI 실전교실">
+<meta property="og:title" content="이기복의 AI 실전교실 — 책 · 무료 AI 앱 · 강의">
+<meta property="og:description" content="번호 순으로 보는 쇼룸. 무료 AI 앱 3종 · 보따리 아뜨리에 스튜디오 · 책 10권(판매 4권) · 3D 가상 오피스 · AI 실전 강의 · 유튜브 9채널 · 방명록.">
+<meta property="og:url" content="https://kiboklee.github.io/">
+<meta property="og:image" content="https://kiboklee.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이기복 · AI 실전 교육 공개 쇼룸">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이기복의 AI 실전교실">
+<meta name="twitter:description" content="무료 AI 웹앱 3종 · 보따리 아뜨리에 스튜디오 · 책 10권(판매 4권) · 3D 가상 오피스 · 강의 · 유튜브 9채널 · 방명록">
+<meta name="twitter:image" content="https://kiboklee.github.io/og-image.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+
+<style>
+  :root{
+    --navy-900:#08152a;
+    --navy-700:#12294d;
+    --gold:#c9a45c;
+    --gold-soft:#e0c48d;
+    --gold-bright:#f0d9a9;
+    --gold-dim:rgba(201,164,92,.30);
+    --cream:#f6f1e7;
+    --text:rgba(246,241,231,.94);
+    --text-dim:rgba(246,241,231,.66);
+    --text-faint:rgba(246,241,231,.44);
+    --live:#54d68b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(120% 62% at 50% -8%, #1d4173 0%, rgba(29,65,115,0) 60%),
+      radial-gradient(85% 50% at 100% 92%, rgba(201,164,92,.13) 0%, rgba(201,164,92,0) 72%),
+      linear-gradient(180deg,#0c1f3c 0%,#0a1729 46%,#08121f 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.6;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:470px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom))}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  [hidden]{display:none!important}
+
+  /* ── header: 한 줄로 얇게 (첫 화면 맨 위에 3D 오피스가 바로 보이도록) ───── */
+  .head{
+    display:flex;align-items:center;gap:7px;
+    position:relative;padding:0;text-align:left;min-height:30px;
+  }
+  .head::before{
+    content:"";position:absolute;left:50%;top:-30px;transform:translateX(-50%);
+    width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,164,92,.13) 0%,rgba(201,164,92,0) 70%);
+    pointer-events:none;
+  }
+  .badge-live{
+    order:2;flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:5px;margin:0;
+    padding:4px 9px 4px 8px;border-radius:999px;
+    border:1px solid rgba(201,164,92,.48);
+    background:linear-gradient(180deg,rgba(201,164,92,.17),rgba(201,164,92,.05));
+    box-shadow:0 0 26px -12px rgba(201,164,92,.85),0 1px 0 rgba(255,255,255,.06) inset;
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#f3e4c4;white-space:nowrap;
+  }
+  .live-dot{
+    flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--live);
+    box-shadow:0 0 0 0 rgba(84,214,139,.6);animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(84,214,139,.55)}
+    65%{box-shadow:0 0 0 9px rgba(84,214,139,0)}
+    100%{box-shadow:0 0 0 0 rgba(84,214,139,0)}
+  }
+  h1{
+    font-family:"Noto Serif KR","Nanum Myeongjo",Batang,"바탕",serif;
+    font-size:38px;line-height:1.18;margin:0;font-weight:700;letter-spacing:.02em;
+    color:#fcf8ef;text-shadow:0 2px 20px rgba(0,0,0,.4);
+  }
+  .role{margin:0;font-size:12.5px;letter-spacing:.02em;color:var(--gold-soft);font-weight:600}
+  /* 소개 묶음 — 3D 오피스 아래에 놓는다 */
+  .about{margin:14px 0 0;text-align:center}
+  .about .rule{margin:11px 0 9px}
+  .about .intro{margin:10px auto 0}
+  @media (max-width:360px){
+    .about .intro{font-size:13.5px}
+  }
+  .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 13px}
+  .rule i{display:block;height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rule i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+  .rule b{display:block;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
+  .tagline{margin:0;font-size:13px;color:var(--text-dim);letter-spacing:.01em}
+  .intro{margin:12px auto 0;max-width:318px;font-size:14.5px;line-height:1.72;color:var(--text)}
+  .share-top{
+    order:3;position:static;flex:0 0 auto;margin-left:auto;
+    width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--gold-soft);
+  }
+  .share-top svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .share-top:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+
+  /* ── live bar ─────────────────────────── */
+  .livebar{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0;
+    margin:20px 0 0;padding:11px 4px;border-radius:13px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+    font-size:11.5px;color:var(--text-dim);font-variant-numeric:tabular-nums;
+  }
+  .livebar>div{padding:0 11px;text-align:center}
+  .livebar>div+div{border-left:1px solid rgba(255,255,255,.09)}
+  .livebar b{display:block;font-size:13px;font-weight:700;color:var(--cream);letter-spacing:.01em;white-space:nowrap}
+  .livebar>div{min-width:0}
+  .livebar>div>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .livebar .lb-live{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--live);letter-spacing:.12em;font-size:10.5px}
+  .livebar .lb-live i{width:6px;height:6px;border-radius:50%;background:var(--live);animation:pulse 2.6s ease-out infinite}
+
+  /* ── stats ────────────────────────────── */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    margin:12px 0 0;padding:12px 6px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.03));
+    border:1px solid rgba(201,164,92,.22);
+  }
+  .stat{text-align:center;padding:0 2px}
+  .stat b{
+    display:block;font-family:"Noto Serif KR",Batang,serif;font-size:21px;line-height:1.1;
+    color:var(--gold-bright);font-weight:700;
+  }
+  .stat span{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.02em;color:var(--text-dim);line-height:1.3}
+
+  /* ── quick nav ────────────────────────── */
+  .nav{
+    position:sticky;top:0;z-index:20;margin:16px -18px 0;
+    padding:9px 18px;display:flex;gap:6px;overflow-x:auto;
+    background:rgba(9,23,42,.82);
+    -webkit-backdrop-filter:blur(14px) saturate(130%);
+    backdrop-filter:blur(14px) saturate(130%);
+    border-top:1px solid rgba(255,255,255,.05);
+    border-bottom:1px solid rgba(255,255,255,.07);
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:rgba(246,241,231,.82);
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+  }
+  .nav a:active{background:rgba(201,164,92,.18);border-color:var(--gold-dim)}
+  .nav a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .nav em{font-style:normal;font-size:12px}
+
+  /* ── section ──────────────────────────── */
+  .sec{margin-top:30px;scroll-margin-top:62px}
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 4px}
+  .sec-no{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:rgba(224,196,141,.62)}
+  .sec-head h2{margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:17.5px;font-weight:700;color:#fbf7ee;letter-spacing:-.01em}
+  .sec-cnt{margin-left:auto;font-size:11px;color:var(--text-faint);font-weight:600;letter-spacing:.02em}
+  .sec-sub{margin:5px 2px 13px;font-size:12.5px;line-height:1.55;color:var(--text-dim)}
+  .note{margin:11px 2px 0;font-size:11.5px;line-height:1.5;color:var(--text-faint)}
+
+  /* ── filters ──────────────────────────── */
+  .filters{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 15px;padding:0;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{
+    flex:0 0 auto;padding:6px 8px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:11px;font-weight:600;letter-spacing:-.01em;
+    color:rgba(246,241,231,.80);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);
+    transition:background .16s ease,color .16s ease;
+  }
+  .filter .n{font-size:10px;opacity:.72;margin-left:2px;font-variant-numeric:tabular-nums}
+  .filter[aria-pressed="true"]{
+    background:linear-gradient(180deg,#e8d2a2,#c9a45c);color:#241a08;border-color:rgba(255,255,255,.32);font-weight:700;
+  }
+  .filter[aria-pressed="true"] .n{opacity:.85}
+  .filter:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+  /* ── timeline ─────────────────────────── */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{
+    content:"";position:absolute;left:51px;top:14px;bottom:16px;width:1px;
+    background:linear-gradient(180deg,rgba(224,196,141,.55) 0%,rgba(224,196,141,.22) 55%,rgba(224,196,141,.05) 100%);
+  }
+  .tl{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:11px}
+  .tl::before{
+    content:"";position:absolute;left:48px;top:21px;width:7px;height:7px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 3px #0a1729,0 0 10px 0 rgba(201,164,92,.45);
+  }
+  .tl-when{padding-top:14px;text-align:right;line-height:1.15}
+  .tl-when b{display:block;font-size:12.5px;font-weight:700;color:var(--gold-bright);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .tl-when span{display:block;margin-top:2px;font-size:9.5px;color:var(--text-faint);letter-spacing:.05em}
+  /* 번호 배지 (날짜 대신 1·2·3…) */
+  .tl-no{padding-top:10px;display:flex;justify-content:flex-end}
+  .tl-no b{
+    display:flex;align-items:center;justify-content:center;
+    width:27px;height:27px;border-radius:50%;
+    font-size:11.5px;font-weight:700;line-height:1;color:var(--gold-bright);
+    font-variant-numeric:tabular-nums;
+    background:rgba(201,164,92,.12);border:1px solid rgba(224,196,141,.5);
+  }
+  .tl.new .tl-no b{background:var(--gold);border-color:var(--gold);color:#0a1729;box-shadow:0 0 0 3px rgba(201,164,92,.16)}
+
+  .tl-card{
+    display:flex;align-items:center;gap:11px;
+    padding:12px;border-radius:14px;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 22px -20px rgba(0,0,0,.9);
+    transition:background .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .tl-card:active{transform:scale(.987)}
+  .tl-card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  @media (hover:hover){.tl-card:hover{background:rgba(255,255,255,.09);border-color:rgba(201,164,92,.34)}}
+  .tl.new .tl-card{
+    border-color:rgba(201,164,92,.5);
+    background:linear-gradient(180deg,rgba(201,164,92,.14),rgba(255,255,255,.045));
+    box-shadow:0 0 26px -16px rgba(201,164,92,.9),0 1px 0 rgba(255,255,255,.06) inset;
+  }
+  .tl-ico{
+    flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;
+    background:linear-gradient(180deg,rgba(201,164,92,.19),rgba(201,164,92,.07));
+    border:1px solid rgba(201,164,92,.30);
+  }
+  .tl-cov{
+    flex:0 0 40px;width:40px;height:56px;object-fit:cover;border-radius:4px;
+    box-shadow:0 4px 10px -6px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.22);
+    background:#e6ddca;
+  }
+  .tl-tx{flex:1 1 auto;min-width:0}
+  .tl-name{display:block;font-size:14.8px;font-weight:700;line-height:1.32;letter-spacing:-.018em;color:#fbf8f1}
+  .tl-desc{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--text-dim)}
+  .tl-meta{display:block;margin-top:4px;font-size:10.5px;line-height:1.4;color:var(--text-faint);letter-spacing:.01em}
+  .sale{color:#9ee9bc;font-weight:700}
+  .chev{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;opacity:.6}
+  .chev svg{width:13px;height:13px;fill:none;stroke:var(--gold-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .k{
+    display:inline-block;margin-left:5px;padding:1.5px 6px;border-radius:5px;vertical-align:2px;
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;border:1px solid;
+  }
+  .k-book{color:var(--gold-bright);border-color:rgba(201,164,92,.36);background:rgba(201,164,92,.14)}
+  .k-app{color:#a9e6c4;border-color:rgba(84,214,139,.34);background:rgba(84,214,139,.12)}
+  .k-lecture{color:#c2d8f7;border-color:rgba(120,170,240,.34);background:rgba(120,170,240,.12)}
+  .k-space{color:#e8c8ef;border-color:rgba(200,140,220,.32);background:rgba(200,140,220,.11)}
+  .k-tool{color:#f4d7a6;border-color:rgba(240,190,120,.30);background:rgba(240,190,120,.10)}
+
+  /* ── 책 목록 ─────────────────────────── */
+  .grp{display:flex;align-items:center;gap:8px;margin:17px 2px 9px;font-size:11.5px;font-weight:700;color:rgba(224,196,141,.86);letter-spacing:.02em}
+  .grp:first-of-type{margin-top:2px}
+  .grp i{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(224,196,141,.26),transparent)}
+  .bb{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;vertical-align:2px;font-size:9.5px;font-weight:700;letter-spacing:.02em;border:1px solid}
+  .b-sale{color:#9ee9bc;border-color:rgba(84,214,139,.34);background:rgba(84,214,139,.12)}
+  .b-rev{color:#f6d79a;border-color:rgba(240,190,120,.34);background:rgba(240,190,120,.12)}
+  .b-wip{color:#c2d8f7;border-color:rgba(120,170,240,.30);background:rgba(120,170,240,.10)}
+  .card.plain{cursor:default}
+  .hb{font-size:12px;font-weight:700;color:var(--gold-soft);letter-spacing:0}
+
+  /* ── video ────────────────────────────── */
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .card{
+    display:flex;align-items:center;gap:13px;
+    padding:14px 13px;border-radius:var(--radius);text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 22px -18px rgba(0,0,0,.9);
+    transition:background .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .card:active{transform:scale(.987)}
+  .card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  @media (hover:hover){.card:hover{background:rgba(255,255,255,.092);border-color:rgba(201,164,92,.34)}}
+  .ic{
+    flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;line-height:1;
+    background:linear-gradient(180deg,rgba(201,164,92,.19),rgba(201,164,92,.07));
+    border:1px solid rgba(201,164,92,.30);
+  }
+  .tx{flex:1 1 auto;min-width:0}
+  .tt{display:block;font-size:15px;font-weight:700;line-height:1.34;letter-spacing:-.018em;color:#fbf8f1}
+  .ss{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--text-dim)}
+  .card.vid .ic{background:linear-gradient(180deg,rgba(255,110,110,.15),rgba(255,110,110,.04));border-color:rgba(255,130,130,.26)}
+  .sub-link{
+    display:inline-flex;align-items:center;gap:5px;margin:11px 0 0 55px;
+    font-size:12.5px;color:var(--gold-soft);text-decoration:none;
+    border-bottom:1px solid rgba(224,196,141,.35);padding-bottom:1px;
+  }
+  .sub-link svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .sns .card{padding:13px 11px;gap:10px}
+  .sns .ic{flex-basis:36px;width:36px;height:36px;font-size:17px;border-radius:10px}
+  .sns .tt{font-size:13.5px}
+  .sns .ss{font-size:11.5px}
+
+  /* ── contact ──────────────────────────── */
+  .contact{
+    margin-top:32px;padding:18px 15px 15px;border-radius:18px;scroll-margin-top:64px;
+    border:1px solid rgba(201,164,92,.34);
+    background:linear-gradient(180deg,rgba(201,164,92,.13),rgba(201,164,92,.035));
+    box-shadow:0 1px 0 rgba(255,255,255,.06) inset;
+  }
+  .contact h2{
+    margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:16.5px;font-weight:700;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:8px;color:#fdf8ee;
+  }
+  .contact h2 svg{width:17px;height:17px;stroke:var(--gold-soft);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .contact p{margin:7px 0 14px;font-size:12.8px;color:var(--text-dim);line-height:1.6}
+  .contact .gb-to{margin:11px 0 0;font-size:12px;text-align:center}
+  .contact .gb-to a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(224,196,141,.35);padding-bottom:1px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .act{
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 8px;
+    border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+    text-decoration:none;cursor:pointer;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--cream);
+  }
+  .act.primary{background:linear-gradient(180deg,#d9b978,#bf9a4f);color:#231a08;border-color:rgba(255,255,255,.3);font-weight:700}
+  .act:active{transform:scale(.98)}
+  .act:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  .act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .act.kakao{background:#fee500;color:#3c1e1e;border-color:#e2c800;font-weight:800;box-shadow:0 3px 14px -6px rgba(254,229,0,.55)}
+  .act.kakao:active{transform:scale(.98)}
+  .act.room{background:linear-gradient(180deg,#4a2a1f,#33201a);color:#ffe45c;border-color:#c9a45c;font-weight:800;box-shadow:0 3px 14px -6px rgba(201,164,92,.55)}
+  .act.room:active{transform:scale(.98)}
+  .act.wide{grid-column:1 / -1;min-height:54px;font-size:15px}
+  .act.wide.slim{min-height:44px;font-size:13px;font-weight:600}
+  .legal a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(224,196,141,.35)}
+  .foot .who a{color:var(--gold-soft);text-decoration:none}
+
+  /* ── career ───────────────────────────── */
+  .career{margin-top:34px}
+  .sec-title{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .sec-title h2{
+    margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:14.5px;font-weight:600;
+    letter-spacing:.14em;color:var(--gold-soft);white-space:nowrap;
+  }
+  .sec-title span{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--gold-dim),rgba(201,164,92,0))}
+  .block{margin-bottom:15px}
+  .block h3{
+    margin:0 0 8px;font-size:12px;font-weight:700;color:var(--gold-soft);
+    letter-spacing:.05em;display:flex;align-items:center;gap:7px;
+  }
+  .block h3::after{content:"";flex:1 1 auto;height:1px;background:rgba(255,255,255,.08)}
+  ul{list-style:none;margin:0;padding:0}
+  ul li{position:relative;padding:4px 0 4px 14px;font-size:13.8px;line-height:1.55;color:rgba(246,241,231,.88);letter-spacing:-.012em}
+  ul li::before{content:"";position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.75}
+
+  /* ── footer ───────────────────────────── */
+  .foot{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);text-align:center}
+  .foot .who{font-size:12.5px;color:var(--text-dim);line-height:1.9}
+  .foot .who strong{color:rgba(246,241,231,.86);font-weight:600}
+  .foot .cc{margin:9px 0 0;font-size:11px;color:rgba(246,241,231,.32);letter-spacing:.02em}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:rgba(20,38,64,.96);border:1px solid var(--gold-dim);color:var(--cream);
+    padding:11px 18px;border-radius:18px;text-align:center;line-height:1.45;
+    max-width:calc(100vw - 36px);font-size:13px;font-weight:600;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.8);
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:40;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 브랜드 간판(이기복의 AI 실전교실) — 머리글 한 줄용 ───── */
+  h1.brand{
+    order:1;flex:0 1 auto;min-width:0;margin:0;
+    display:flex;align-items:baseline;gap:4px;white-space:nowrap;overflow:hidden;
+    font-family:"Noto Serif KR",Batang,serif;line-height:1.2;letter-spacing:.01em;
+    color:#fcf8ef;text-shadow:0 2px 20px rgba(0,0,0,.4);
+  }
+  h1.brand .b1{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--gold-soft)}
+  h1.brand .b2{font-size:17px;font-weight:700;letter-spacing:.01em}
+
+  /* ── 흐르는 홍보 배너 (뉴스 전광판) ───── */
+  .ticker{
+    display:flex;align-items:stretch;margin:18px -18px 0;overflow:hidden;
+    border-top:1px solid rgba(201,164,92,.30);border-bottom:1px solid rgba(201,164,92,.30);
+    background:linear-gradient(180deg,rgba(201,164,92,.15),rgba(201,164,92,.05));
+  }
+  .tk-lb{
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:0 10px;
+    font-size:9.5px;font-weight:800;letter-spacing:.11em;color:#1a1306;
+    background:linear-gradient(180deg,#e8d2a2,#c9a45c);white-space:nowrap;
+  }
+  .tk-lb i{width:5px;height:5px;border-radius:50%;background:#8f2b22;animation:pulse 2.6s ease-out infinite}
+  .tk-vp{position:relative;flex:1 1 auto;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+  .tk-track{display:flex;align-items:center;width:max-content;animation:tk 46s linear infinite;will-change:transform}
+  .ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+  @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tk-i{
+    position:relative;display:inline-flex;align-items:center;
+    padding:8px 22px 8px 0;white-space:nowrap;text-decoration:none;
+    font-size:12px;font-weight:600;letter-spacing:-.01em;color:rgba(246,241,231,.94);
+  }
+  .tk-i::after{
+    content:"·";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    color:rgba(224,196,141,.62);font-weight:700;
+  }
+  a.tk-i{color:#fdf3df}
+  a.tk-i:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px;border-radius:4px}
+
+  /* ── 방명록 · 문의 ────────────────────── */
+  .gb-visit{
+    display:inline-flex;align-items:center;gap:6px;margin:0 2px 11px;padding:5px 11px;border-radius:999px;
+    font-size:11px;font-weight:600;letter-spacing:-.01em;color:#f3e4c4;
+    background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.34);
+  }
+  .gb-visit b{color:var(--gold-bright);font-variant-numeric:tabular-nums}
+  .gb-box{margin:0 0 2px;padding:14px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+  .gb-row{display:flex;flex-direction:column;gap:10px}
+  .gb-f{display:flex;flex-direction:column;gap:5px}
+  .gb-f label{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:rgba(246,241,231,.80)}
+  .gb-f .req{color:#f0a6a6;font-weight:700}
+  .gb-f .opt{font-weight:500;color:var(--text-faint);font-size:10.5px}
+  .gb-f input,.gb-f textarea{
+    width:100%;padding:11px 12px;border-radius:11px;font-family:inherit;font-size:16px;line-height:1.5;
+    color:#fbf8f1;background:rgba(8,18,34,.58);border:1px solid rgba(255,255,255,.14);outline:none;
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  .gb-f input::placeholder,.gb-f textarea::placeholder{color:rgba(246,241,231,.32)}
+  .gb-f input:focus,.gb-f textarea:focus{border-color:rgba(201,164,92,.72);box-shadow:0 0 0 3px rgba(201,164,92,.14)}
+  .gb-f textarea{min-height:96px;resize:vertical}
+  .gb-f.invalid input,.gb-f.invalid textarea{border-color:rgba(240,120,120,.75);background:rgba(60,16,18,.35)}
+  .gb-agree{
+    display:flex;align-items:flex-start;gap:8px;margin:13px 0 0;padding:10px 11px;border-radius:11px;cursor:pointer;
+    background:rgba(84,214,139,.07);border:1px solid rgba(84,214,139,.28);
+  }
+  .gb-agree input{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;position:relative;cursor:pointer;
+    width:18px;height:18px;margin:1px 0 0;border-radius:5px;
+    border:1.6px solid rgba(84,214,139,.55);background:rgba(8,18,34,.62);
+  }
+  .gb-agree input:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .gb-agree input:checked{background:#3fbf7a;border-color:#54d68b}
+  .gb-agree input:checked::after{
+    content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;
+    border:solid #08121f;border-width:0 2.2px 2.2px 0;transform:rotate(42deg);
+  }
+  .gb-agree span{font-size:11.5px;line-height:1.55;color:rgba(246,241,231,.88)}
+  .gb-agree.invalid{border-color:rgba(240,120,120,.7);background:rgba(60,16,18,.3)}
+  .gb-err{margin:9px 0 0;font-size:11.5px;color:#f3b3b3}
+  .gb-send{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;margin-top:11px;
+    border:0;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#e8d2a2,#c9a45c);color:#241a08;box-shadow:0 3px 14px -6px rgba(201,164,92,.9);
+  }
+  .gb-send:active{transform:scale(.99)}
+  .gb-send[disabled]{opacity:.6;cursor:default}
+  .gb-send svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .gb-done{padding:15px 13px;border-radius:14px;text-align:center;background:rgba(84,214,139,.10);border:1px solid rgba(84,214,139,.34)}
+  .gb-done b{display:block;font-size:14.5px;font-weight:700;color:#c9f3d8}
+  .gb-done p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-dim)}
+  .gb-direct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+  .gb-direct .act{min-height:44px;font-size:12.5px}
+  .gb-direct .act.wide{min-height:50px;font-size:14px}
+  .gb-direct .act.wide.slim{min-height:44px;font-size:12.5px}
+  .gb-hint{margin:10px 2px 0;font-size:11px;line-height:1.55;color:var(--text-faint)}
+
+  /* ── 하단 저작권·개인정보·면책 ─────────── */
+  .legal{margin-top:16px;padding:13px 12px;border-radius:14px;text-align:left;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+  .legal p{margin:0 0 8px;font-size:10.8px;line-height:1.7;color:rgba(246,241,231,.55)}
+  .legal p:last-child{margin-bottom:0}
+  .legal b{color:rgba(224,196,141,.92);font-weight:700;margin-right:5px}
+
+  /* reveal */
+  .js .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .js .rv.on{opacity:1;transform:none}
+
+  /* ── 3D AI 가상 오피스 (메인 최상단 라이브 창) ─────── */
+  .o3d{
+    margin:9px 0 2px;border-radius:18px;overflow:hidden;
+    border:1.5px solid rgba(201,164,92,.62);
+    background:linear-gradient(180deg,#12294d,#0c1c33);
+    box-shadow:0 20px 46px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .o3d-top{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:7px 10px}
+  .o3d-live{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    font-size:9.5px;font-weight:800;letter-spacing:.09em;color:#9cf3c4;
+    background:rgba(84,214,139,.12);border:1px solid rgba(84,214,139,.34);
+    border-radius:999px;padding:3px 7px;
+  }
+  .o3d-live i{width:5px;height:5px;border-radius:50%;background:var(--live);animation:o3dpulse 2.2s infinite}
+  @keyframes o3dpulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .o3d-top h2{
+    margin:0;flex:1 1 auto;min-width:0;font-family:"Noto Serif KR",Batang,serif;font-size:14px;font-weight:700;
+    color:#f8f3e8;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .o3d-full{
+    flex:0 0 auto;margin-left:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    font-size:10.5px;font-weight:800;color:#1a1306;text-decoration:none;
+    background:linear-gradient(180deg,#e5c583,#c29d52);border-radius:8px;padding:5px 8px;
+    box-shadow:0 2px 10px rgba(201,164,92,.32);
+  }
+  .o3d-btn-mode{
+    flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    font-size:10px;font-weight:700;color:#f3e4c4;background:rgba(201,164,92,.18);
+    border:1px solid rgba(201,164,92,.5);border-radius:8px;padding:4px 7px;cursor:pointer;
+  }
+  .o3d-btn-mode.active{background:#c9a45c;color:#1a1306;border-color:#e5c583}
+  .o3d-frame{position:relative;background:#efe3cd;line-height:0;overflow:hidden}
+  .o3d-frame iframe{
+    display:block;width:100%;border:0;pointer-events:none;
+    /* 방(가로:세로 ≈ 1.29)이 잘리지 않고 꽉 차는 높이 — 폭에 따라 자동 */
+    aspect-ratio:1.29/1;height:auto;
+  }
+  .o3d-frame.interactive iframe{pointer-events:auto}
+  .o3d-touch-barrier{
+    position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:12px;background:rgba(0,0,0,.01);cursor:pointer;z-index:3;touch-action:pan-y;
+  }
+  .o3d-frame.interactive .o3d-touch-barrier{display:none}
+  .o3d-hint-chip{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
+    background:rgba(18,41,77,.92);border:1.2px solid rgba(201,164,92,.75);
+    color:#fdfaf3;font-size:11.5px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .o3d-note{
+    margin:0;padding:8px 12px 10px;text-align:center;
+    font-size:11.2px;color:rgba(246,241,231,.62);letter-spacing:-.01em;
+  }
+  @media (max-width:400px){
+    .o3d-top{gap:5px;padding:7px 9px}
+    .o3d-em{display:none}
+    .o3d-top h2{font-size:13px}
+    .o3d-live{font-size:8px;letter-spacing:.03em;padding:2px 6px}
+    .o3d-full{font-size:10px;padding:4px 8px}
+    .o3d-btn-mode{font-size:9.5px;padding:4px 6px}
+  }
+  @media (max-width:360px){
+    .o3d-full span{display:none}
+  }
+
+  @media (max-width:360px){
+    h1{font-size:34px}
+    h1.brand .b1{font-size:10px}
+    h1.brand .b2{font-size:15.5px}
+    .tk-lb{font-size:9px;padding:0 8px}
+    .page{padding-left:15px;padding-right:15px}
+    .nav{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}
+    .ticker{margin-left:-15px;margin-right:-15px}
+    .tl{grid-template-columns:40px minmax(0,1fr);gap:12px}
+    .timeline::before{left:46px}
+    .tl::before{left:43px}
+    .tl-name{font-size:14.2px}
+    .tl-cov{flex-basis:36px;width:36px;height:50px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+    .js .rv{opacity:1;transform:none}
+    .tk-vp{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .nav,.share-top,.filters{display:none}
+    .tl-card,.card,.contact{box-shadow:none;break-inside:avoid;background:#fff;border:1px solid #c9a45c}
+    .tl-name,.tt,.tl-when b,.tl-no b{color:#111}
+    .tl-desc,.tl-meta,.ss,.sec-sub{color:#444}
+    .timeline::before{background:#ddd}
+    .js .rv{opacity:1;transform:none}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"이기복",
+  "alternateName":"Lee Gibok",
+  "jobTitle":"지우티엔씨 대표 · AI 실전 교육 강사",
+  "worksFor":{"@type":"Organization","name":"지우티엔씨"},
+  "url":"https://kiboklee.github.io/",
+  "image":"https://kiboklee.github.io/og-image.png",
+  "email":"leki975988@gmail.com",
+  "knowsAbout":["AI 활용 교육","시니어 디지털 교육","스마트폰 활용","유튜브 영상 제작","업무 자동화"],
+  "sameAs":[
+    "https://www.youtube.com/channel/UCzt7WiSDOsm-5T-QagqeLRg",
+    "https://www.youtube.com/channel/UCjpc-3MFC9i4tuzFyyU9lGQ",
+    "https://www.youtube.com/channel/UCe_dMgw4saEZtsvkAhGR1WQ",
+    "https://www.youtube.com/@AI_Senior_School",
+    "https://www.youtube.com/channel/UCRU26V9WYiPE6ckN1kTOYxA",
+    "https://www.youtube.com/channel/UCc_BqhT3X9EypqSZWiCt6Ew",
+    "https://www.youtube.com/channel/UCOH--U0s4k9hGgj5v53ywzw",
+    "https://www.youtube.com/channel/UC7Dd2dYMhLKwga-X3dvIL0A",
+    "https://www.youtube.com/channel/UCNxpX3bAWAvA4KCSFF0Ip-g",
+    "https://www.instagram.com/leki975997/",
+    "https://www.facebook.com/profile.php?id=100023731490515",
+    "https://kiboklee.github.io/coloring-book/",
+    "https://kiboklee.github.io/livefit-ai/",
+    "https://kiboklee.github.io/procurement-quiz/",
+    "https://kiboklee.github.io/cafe-studio/",
+    "https://kiboklee.github.io/office/",
+    "https://bookk.co.kr/bookStore/6b18011762b504ee68e08439",
+    "https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821",
+    "https://www.yes24.com/product/goods/201371303"
+  ]
+}
+</script>
+</head>
+<body>
+<main class="page">
+
+  <!-- ══════════ 머리글: 한 줄로 얇게 (첫 화면 맨 위에 3D 오피스가 바로 보이도록) ══════════ -->
+  <header class="head">
+    <h1 class="brand"><span class="b1">이기복의</span><span class="b2">AI 실전교실</span></h1>
+    <p class="badge-live"><span class="live-dot" aria-hidden="true"></span>공개 쇼룸 · 실시간</p>
+    <button class="share-top" type="button" id="shareTop" aria-label="이 페이지 카톡으로 공유">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.8"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.2"/></svg>
+    </button>
+  </header>
+
+  <!-- ══════════ 3D AI 가상 오피스 · 입장 없이 바로 (메인 최상단) ══════════ -->
+  <section class="o3d" aria-labelledby="o3d-t">
+    <div class="o3d-top">
+      <span class="o3d-live"><i aria-hidden="true"></i>LIVE 3D</span>
+      <h2 id="o3d-t"><span class="o3d-em">🏢</span> 3D 가상 오피스</h2>
+      <button type="button" class="o3d-btn-mode" id="o3dModeBtn" onclick="toggleO3dMode()">🎮 3D 조작 켜기</button>
+      <a class="o3d-full" href="/office/" target="_blank" rel="noopener">전체화면 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="o3d-frame" id="o3dFrame">
+      <iframe id="o3dIframe" src="/office/?embed=1" title="이기복 3D 가상 오피스" allow="fullscreen"></iframe>
+      <div class="o3d-touch-barrier" id="o3dBarrier" onclick="toggleO3dMode()">
+        <span class="o3d-hint-chip">👆 탭하여 3D 조작 · 쓱 밀면 페이지 스크롤</span>
+      </div>
+    </div>
+    <p class="o3d-note" id="o3dNote">스크롤하여 다른 내용 보기 · 3D 조작은 탭 또는 '전체화면 ↗'</p>
+  </section>
+
+  <!-- ══════════ 소개 (3D 오피스 아래로 내림) ══════════ -->
+  <section class="about" aria-label="이기복 소개">
+    <p class="role">지우티엔씨 대표 · AI 교육·저자</p>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="tagline">책 · 무료 AI 앱 · 3D 오피스 · 강의 · 영상</p>
+    <p class="intro">AI를 처음 접하는 분도 그날 바로 써먹게.<br>제가 만든 책·무료 AI 앱·강의를 번호 순으로 모았습니다.</p>
+  </section>
+
+  <!-- ══════════ 흐르는 홍보 배너 · 뉴스 전광판 (3D 오피스 아래로) ══════════ -->
+  <div class="ticker" role="region" aria-label="책과 무료 앱 홍보">
+    <span class="tk-lb" aria-hidden="true"><i></i>NOW</span>
+    <div class="tk-vp">
+      <div class="tk-track">
+        <a class="tk-i" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">📕 《나만의 AI 자동비서 만들기》</a>
+        <span class="tk-i">📗 《AI 에이전트 만들기》</span>
+        <a class="tk-i" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">🎨 《시니어 컬러링북》</a>
+        <a class="tk-i" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">🚀 《라이브핏 AI》</a>
+        <a class="tk-i" href="https://kiboklee.github.io/coloring-book/" target="_blank" rel="noopener">🖍 무료앱 시니어 컬러링북</a>
+        <a class="tk-i" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">📈 무료앱 라이브핏 AI 판매준비</a>
+        <a class="tk-i" href="https://kiboklee.github.io/procurement-quiz/" target="_blank" rel="noopener">📑 무료앱 공공조달관리사 모의고사</a>
+        <span class="tk-i" aria-hidden="true">📕 《나만의 AI 자동비서 만들기》</span>
+        <span class="tk-i" aria-hidden="true">📗 《AI 에이전트 만들기》</span>
+        <span class="tk-i" aria-hidden="true">🎨 《시니어 컬러링북》</span>
+        <span class="tk-i" aria-hidden="true">🚀 《라이브핏 AI》</span>
+        <span class="tk-i" aria-hidden="true">🖍 무료앱 시니어 컬러링북</span>
+        <span class="tk-i" aria-hidden="true">📈 무료앱 라이브핏 AI 판매준비</span>
+        <span class="tk-i" aria-hidden="true">📑 무료앱 공공조달관리사 모의고사</span>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="livebar" aria-label="지금 시각과 업데이트 상태">
+    <div><span class="lb-live"><i aria-hidden="true"></i>LIVE</span><b>서울</b></div>
+    <div><b id="clock">--:--:--</b><span id="date">2026년 12월 13일 일요일</span></div>
+    <div><b id="upd">12.13</b><span>마지막 업데이트</span></div>
+  </section>
+
+  <section class="stats" aria-label="쇼룸 규모">
+    <div class="stat"><b>9</b><span>만든 것</span></div>
+    <div class="stat"><b>3</b><span>무료 AI 앱</span></div>
+    <div class="stat"><b>10</b><span>지은 책</span></div>
+    <div class="stat"><b>9</b><span>유튜브 채널</span></div>
+  </section>
+
+  
+  <!-- ══════════ 강의 요청서 상단 배너 ══════════ -->
+  <section style="margin:18px 0 6px;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(201,164,92,.25),rgba(201,164,92,.08));border:1.5px solid rgba(201,164,92,.6);text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25);">
+    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#f3e4c4;letter-spacing:.05em;">🏛️ 기관 · 복지관 · 문화센터 · 기업 출강</p>
+    <h3 style="margin:0 0 10px;font-family:'Noto Serif KR',Batang,serif;font-size:17px;font-weight:700;color:#ffffff;">이기복 교수의 AI 실전 강의 신청·요청서</h3>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://kiboklee.github.io/class/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#e5c583,#c29d52);color:#1a1306;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(201,164,92,.4);">
+        📝 온라인 강의 요청서 작성하기 →
+      </a>
+      <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fee500;color:#3c1e1e;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);">
+        💬 카카오톡 1:1 문의하기
+      </a>
+      <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#4a2a1f,#33201a);color:#ffe45c;border:1.5px solid #c9a45c;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);">
+        👥 AI 실전·수익화 단골방
+      </a>
+    </div>
+  </section>
+<nav class="nav" aria-label="바로 가기">
+    <a href="#work"><em aria-hidden="true">🆕</em> 만든 것</a>
+    <a href="#books"><em aria-hidden="true">📚</em> 책</a>
+    <a href="#video"><em aria-hidden="true">🎬</em> 영상</a>
+    <a href="#guestbook"><em aria-hidden="true">✍️</em> 방명록</a>
+    <a href="#contact"><em aria-hidden="true">✉️</em> 문의</a>
+  </nav>
+
+  <!-- ══════════ 만든 것 (번호 순) ══════════ -->
+  <section class="sec" id="work" aria-labelledby="h-work">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 id="h-work">🆕 만든 것</h2>
+      <span class="sec-cnt" id="workCount">9개</span>
+    </div>
+    <p class="sec-sub">1번이 가장 최근에 만든 것입니다. 누르면 바로 열립니다.</p>
+
+    <div class="filters" role="group" aria-label="종류별로 보기">
+      <button class="filter" type="button" data-f="all" aria-pressed="true">전체<span class="n">9</span></button>
+      <button class="filter" type="button" data-f="app" aria-pressed="false">📱 앱<span class="n">3</span></button>
+      <button class="filter" type="button" data-f="book" aria-pressed="false">📚 책<span class="n">3</span></button>
+      <button class="filter" type="button" data-f="tool" aria-pressed="false">🧰 공간·도구<span class="n">3</span></button>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl new rv" data-type="tool">
+        <div class="tl-no"><b>1</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/cafe-studio/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🎨</span>
+          <span class="tl-tx">
+            <span class="tl-name">보따리 아뜨리에 스튜디오<span class="k k-tool">도구</span></span>
+            <span class="tl-desc">내 사진·스티커로 1분 카톡 엽서·이모티콘 만들기</span>
+            <span class="tl-meta">무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="tool">
+        <div class="tl-no"><b>2</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/office/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🏢</span>
+          <span class="tl-tx">
+            <span class="tl-name">3D AI 가상 오피스<span class="k k-space">공간</span></span>
+            <span class="tl-desc">아바타로 걸어 다니며 앱 5종 체험 · 책·강의 상담</span>
+            <span class="tl-meta">설치 없이 24시간 OPEN</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="tool">
+        <div class="tl-no"><b>3</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/qr-link/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🔗</span>
+          <span class="tl-tx">
+            <span class="tl-name">단축 URL · QR 스튜디오<span class="k k-tool">도구</span></span>
+            <span class="tl-desc">긴 주소를 짧게, QR 코드를 바로 만들기</span>
+            <span class="tl-meta">무료 · 가입 없음 · 기록은 내 폰에만</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>4</b></div>
+        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
+          <img class="tl-cov" src="assets/books/coloring-2.jpg" width="40" height="56" alt="《할머니의 비밀 정원》 표지" loading="lazy">
+          <span class="tl-tx">
+            <span class="tl-name">《할머니의 비밀 정원》<span class="k k-book">책</span></span>
+            <span class="tl-desc">사계절 기억 여행 · 컬러링북 2권</span>
+            <span class="tl-meta"><span class="sale">판매중</span> · 종이책 114쪽 · 도안 50장 · 13,900원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>5</b></div>
+        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
+          <img class="tl-cov" src="assets/books/coloring-1.jpg" width="40" height="56" alt="《마음을 채우는 컬러링북》 표지" loading="lazy">
+          <span class="tl-tx">
+            <span class="tl-name">《마음을 채우는 컬러링북》<span class="k k-book">책</span></span>
+            <span class="tl-desc">시니어 컬러링북 1권 · 하루 한 장</span>
+            <span class="tl-meta"><span class="sale">판매중</span> · 종이책 A4 114쪽 · 도안 50장 · 13,900원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>6</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/procurement-quiz/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">📑</span>
+          <span class="tl-tx">
+            <span class="tl-name">공공조달관리사 모의고사<span class="k k-app">앱</span></span>
+            <span class="tl-desc">필기·실기 모의고사와 암기카드</span>
+            <span class="tl-meta">무료 · 법령 조문과 출제기준으로 새로 씀</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>7</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/coloring-book/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🎨</span>
+          <span class="tl-tx">
+            <span class="tl-name">시니어 컬러링북<span class="k k-app">앱</span></span>
+            <span class="tl-desc">도안 100가지를 손끝으로 콕 찍어 칠하기</span>
+            <span class="tl-meta">무료 · 저장 가능 · 설치 없음</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>8</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🚀</span>
+          <span class="tl-tx">
+            <span class="tl-name">라이브핏 AI<span class="k k-app">앱</span></span>
+            <span class="tl-desc">내 상품 한 편 정하고, 대본과 판매 기록까지</span>
+            <span class="tl-meta">무료 · 소상공인 첫 판매 준비</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>9</b></div>
+        <a class="tl-card" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">📖</span>
+          <span class="tl-tx">
+            <span class="tl-name">《나만의 AI 자동비서 만들기》<span class="k k-book">책</span></span>
+            <span class="tl-desc">코딩 없이 업무 자동화 · 이기복·정종운 공저</span>
+            <span class="tl-meta"><span class="sale">판매중</span> · 예스24 전자책 · 10,000원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+    </ol>
+
+    <p class="note">1번이 가장 최근에 만든 것입니다. 새로 만든 것이 생기면 1번으로 올라옵니다. 책 열 권 전체와 출간 준비 중인 책은 아래 📚 책에서 보실 수 있습니다.</p>
+  </section>
+
+  <!-- ══════════ 책 ══════════ -->
+  <section class="sec" id="books" aria-labelledby="h-books">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 id="h-books">📚 책 <span class="hb">10권</span></h2>
+      <span class="sec-cnt">확인 완료</span>
+    </div>
+    <p class="sec-sub">지금 살 수 있는 책 4권, 출간 심사 중 2권, 준비 중 4권입니다. 살 수 있는 책은 누르면 바로 구매 페이지로 갑니다.</p>
+
+    <div class="grp"><span>지금 살 수 있는 책 · 4권</span><i></i></div>
+    <div class="stack">
+      <a class="card bk" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎨</span>
+        <span class="tx">
+          <span class="tt">《마음을 채우는 컬러링북》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">시니어 컬러링북 1권 · 종이책 A4 114쪽 · 도안 50 · 13,900원</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🌷</span>
+        <span class="tx">
+          <span class="tt">《할머니의 비밀 정원 · 사계절 기억 여행》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">컬러링북 2권 · 종이책 114쪽 · 도안 50 · 13,900원</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">🌸</span>
+        <span class="tx">
+          <span class="tt">《은솔이의 수채화 동네》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">어른을 위한 그림 동화 2권 · 전자책 7,000원 · 종이책은 심사 중</span>
+        </span>
+      </div>
+      <a class="card bk" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🤖</span>
+        <span class="tx">
+          <span class="tt">《나만의 AI 자동비서 만들기》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">전자책 108쪽 · 이기복·정종운 공저 · 10,000원</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+    </div>
+
+    <div class="grp"><span>출간 심사 중 · 2권</span><i></i></div>
+    <div class="stack">
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">❄️</span>
+        <span class="tx">
+          <span class="tt">《눈 오는 날, 할머니의 따뜻한 보따리》<span class="bb b-rev">심사 중</span></span>
+          <span class="ss">그림 동화 1권 · B5 56쪽 · 종이책으로 출간 심사 중</span>
+        </span>
+      </div>
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">🛠</span>
+        <span class="tx">
+          <span class="tt">《AI 에이전트 만들어 팝니다》<span class="bb b-rev">심사 중</span></span>
+          <span class="ss">AI 실전서 1편 · B5 146쪽 · 이기복·정종운 공저</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="grp"><span>출간 준비 중 · 4권</span><i></i></div>
+    <div class="stack">
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">💰</span>
+        <span class="tx">
+          <span class="tt">《내 대신 돈 버는 AI 에이전트》<span class="bb b-wip">출간 준비</span></span>
+          <span class="ss">AI 실전서 2편 · A5 222쪽 · 이기복·정종운 공저 · 표지·내지 완성</span>
+        </span>
+      </div>
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">🎄</span>
+        <span class="tx">
+          <span class="tt">《크리스마스 행복나라》<span class="bb b-wip">출간 준비</span></span>
+          <span class="ss">컬러링북 3권 · 도안 50 · B5 114쪽 · 영문판 Christmas Happy Land 함께 준비</span>
+        </span>
+      </div>
+      <div class="card bk plain">
+        <span class="ic" aria-hidden="true">📘</span>
+        <span class="tx">
+          <span class="tt">《AI 왕초보 탈출기》<span class="bb b-wip">교정 중</span></span>
+          <span class="ss">출판사 기획 · 176쪽 · 이기복·정종운 공저 · 교정본 전달 완료</span>
+        </span>
+      </div>
+      <a class="card bk" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🚀</span>
+        <span class="tx">
+          <span class="tt">《라이브핏 AI로 준비하는 나의 첫 판매》<span class="bb b-wip">원고 완성</span></span>
+          <span class="ss">내 상품 첫 판매 5단계 실습 · 웹앱으로 먼저 공개</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+    </div>
+
+    <p class="note">심사를 통과하면 구매 링크를 달아 이 목록에 바로 올립니다. 책을 통째로 만들고 싶으시면 <a href="#contact" style="color:var(--gold-soft)">문의</a>로 원고만 보내 주세요.</p>
+  </section>
+
+  <!-- ══════════ 영상 ══════════ -->
+  <section class="sec" id="video" aria-labelledby="h-video">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 id="h-video">🎬 유튜브 채널 <span class="hb">9개</span></h2>
+      <span class="sec-cnt">확인 완료</span>
+    </div>
+    <p class="sec-sub">9개 채널을 직접 열어 이름과 주소를 확인했습니다. <b>권투 깨알일기 · 인생멜로디 · 달빛극장 · 이기복 AI TV</b>는 하루 세 번(06·11·18시) 새 영상이 올라갑니다.</p>
+
+    <div class="stack">
+      <a class="card vid" href="https://www.youtube.com/channel/UCzt7WiSDOsm-5T-QagqeLRg" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🥊</span>
+        <span class="tx">
+          <span class="tt">권투 깨알일기</span>
+          <span class="ss">복싱 초보와 코치의 하루 · 마지막 한 줄 교훈 · 매일 3편</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCjpc-3MFC9i4tuzFyyU9lGQ" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎵</span>
+        <span class="tx">
+          <span class="tt">인생멜로디</span>
+          <span class="ss">4060 세대를 위한 창작 발라드 · 위로의 가사 · 매일 3편</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCe_dMgw4saEZtsvkAhGR1WQ" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🌙</span>
+        <span class="tx">
+          <span class="tt">달빛극장</span>
+          <span class="ss">조선 민담을 2~3인 대화극으로 들려주는 채널 · 매일 3편</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">📺</span>
+        <span class="tx">
+          <span class="tt">이기복 AI TV</span>
+          <span class="ss">시니어를 위한 가장 쉬운 AI 활용법 · 매일 3편</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCRU26V9WYiPE6ckN1kTOYxA" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">▶</span>
+        <span class="tx">
+          <span class="tt">이기복 TV</span>
+          <span class="ss">AI · 스마트폰 · 일상 이야기를 짧은 영상으로</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCc_BqhT3X9EypqSZWiCt6Ew" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🤖</span>
+        <span class="tx">
+          <span class="tt">시니어 제미나이 왕초보 탈출기</span>
+          <span class="ss">제미나이 첫걸음 · 화면 하나씩 따라 하기</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCOH--U0s4k9hGgj5v53ywzw" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎓</span>
+        <span class="tx">
+          <span class="tt">한 장면의 인생수업</span>
+          <span class="ss">영화·드라마 한 장면으로 생각하는 인생</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UC7Dd2dYMhLKwga-X3dvIL0A" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">😂</span>
+        <span class="tx">
+          <span class="tt">웃음공장</span>
+          <span class="ss">상황극·생활 코미디로 웃음 한 스푼</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+
+      <a class="card vid" href="https://www.youtube.com/channel/UCNxpX3bAWAvA4KCSFF0Ip-g" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">📍</span>
+        <span class="tx">
+          <span class="tt">동네발견</span>
+          <span class="ss">동네 숨은 명소 · 시장 · 축제 찾아가기</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+    </div>
+
+    <a class="sub-link" href="https://youtube.com/shorts/_dxtJvRswYk" target="_blank" rel="noopener">
+      대표 쇼츠 영상 바로 보기
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+    </a>
+    <p class="note">채널 이름과 주소는 유튜브에서 직접 확인한 값입니다.</p>
+
+    <div class="sns">
+      <a class="card" href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">📸</span>
+        <span class="tx">
+          <span class="tt">인스타그램</span>
+          <span class="ss">@leki975997</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.facebook.com/profile.php?id=100023731490515" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">👍</span>
+        <span class="tx">
+          <span class="tt">페이스북</span>
+          <span class="ss">강의 소식과 일상</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════ 방명록 · 강의/상담 문의 ══════════ -->
+  <section class="sec" id="guestbook" aria-labelledby="h-gb">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 id="h-gb">✍️ 방명록 · 문의</h2>
+      <span class="sec-cnt">로그인 없이 바로</span>
+    </div>
+    <p class="sec-sub">구경만 하셔도 좋습니다. 인사 한 줄, 강의·제작 문의, 앱에서 막힌 점 무엇이든 남겨 주세요. 답장은 적어 주신 이메일로 드립니다.</p>
+    <p class="gb-visit" id="gbVisit" hidden>👥 지금까지 <b id="gbVisitNum">0</b>번 다녀가셨습니다</p>
+
+    <div class="gb-box">
+      <form id="gbForm" novalidate>
+        <div class="gb-row">
+          <div class="gb-f" id="gb-f-name">
+            <label for="gbName">이름 <span class="req">*</span></label>
+            <input type="text" id="gbName" name="name" autocomplete="name" maxlength="30" placeholder="예) 김기복">
+          </div>
+          <div class="gb-f" id="gb-f-email">
+            <label for="gbEmail">이메일 <span class="req">*</span> <span class="opt">답장 받으실 곳</span></label>
+            <input type="email" id="gbEmail" name="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="예) abc@naver.com">
+          </div>
+          <div class="gb-f" id="gb-f-msg">
+            <label for="gbMsg">문의사항 <span class="req">*</span> <span class="opt">짧게 적어 주세요</span></label>
+            <textarea id="gbMsg" name="msg" maxlength="1000" placeholder="예) 12월 20일 오후에 시니어 스마트폰 강의를 부탁드리고 싶습니다."></textarea>
+          </div>
+        </div>
+
+        <label class="gb-agree" id="gbAgreeBox" for="gbAgree">
+          <input type="checkbox" id="gbAgree" name="agree">
+          <span>[개인정보 수집·이용 동의] 이름·이메일은 문의 답변용으로만 사용하며 1년 후 파기합니다</span>
+        </label>
+
+        <p class="gb-err" id="gbErr" hidden role="alert"></p>
+
+        <button class="gb-send" type="submit" id="gbSend">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5h13"/><polyline points="12 6.5 18.5 12.5 12 18.5"/></svg>
+          방명록 남기기
+        </button>
+      </form>
+
+      <div class="gb-done" id="gbDone" hidden>
+        <b>남겨 주셔서 고맙습니다.</b>
+        <p id="gbDoneMsg">적어 주신 이메일로 답장 드리겠습니다.</p>
+      </div>
+    </div>
+
+    <div class="gb-direct">
+      <a class="act kakao wide" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카카오톡 1:1 문의하기</a>
+      <a class="act room wide" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">👥 AI 실전·수익화 단골방</a>
+      <a class="act" id="gbMailBtn" href="mailto:leki975988@gmail.com?subject=%5B%EC%87%BC%EB%A3%B8%20%EB%B0%A9%EB%AA%85%EB%A1%9D%5D%20%EB%AC%B8%EC%9D%98">✉️ 메일로 보내기</a>
+      <button class="act" type="button" id="gbShareBtn">📋 문의 내용 복사</button>
+      <a class="act wide slim" href="/class/">📝 강의 요청서 작성</a>
+    </div>
+    <p class="gb-hint">‘문의 내용 복사’는 적으신 내용을 복사합니다. 위 <b>💬 카카오톡 1:1 문의하기</b>를 눌러 열린 대화방에 붙여 넣어 주세요.</p>
+    <p class="note">방명록은 구글 설문지로 접수되어 이기복의 구글 계정에만 저장됩니다. 광고·홍보 글은 알리지 않고 지웁니다.</p>
+  </section>
+
+  <!-- ══════════ 문의 ══════════ -->
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      강의·제작 문의
+    </h2>
+    <p>일반인·소상공인·시니어·AI 초보자 등 모든 분들을 위한 AI 실전 강의, 책·앱 제작. 인천·서울·경기 어디든 찾아갑니다. 카카오톡 1:1 문의·AI 실전 단골방이나 메일로 편하게 주세요.</p>
+    <div class="acts">
+      <a class="act kakao wide" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">
+        💬 카카오톡 1:1 문의하기
+      </a>
+      <a class="act room wide" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">
+        👥 AI 실전·수익화 단골방
+      </a>
+      <a class="act" href="mailto:leki975988@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><polyline points="3 6.5 12 13 21 6.5"/></svg>
+        메일 보내기
+      </a>
+      <button class="act" type="button" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.8"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.2"/></svg>
+        카톡으로 공유
+      </button>
+      <a class="act wide slim" href="/contact.vcf" download="이기복_연락처.vcf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 20h16"/></svg>
+        연락처 저장
+      </a>
+    </div>
+    <p class="gb-to"><a href="#guestbook">✍️ 방명록·문의 폼에 바로 남기기 →</a></p>
+  </section>
+
+  <section class="career" aria-labelledby="car-title">
+    <div class="sec-title"><h2 id="car-title">경력사항</h2><span></span></div>
+
+    <div class="block">
+      <h3>현)</h3>
+      <ul>
+        <li>인천시민대학 AI 시민교수</li>
+        <li>지우티엔씨 대표</li>
+        <li>고려직업전문학교 교수</li>
+        <li>필리핀 GTCC대학교 객원교수</li>
+        <li>재단법인 국제평생교육개발원 교수</li>
+        <li>사단법인 국제유니버시티평생교육원 교수</li>
+        <li>사단법인 국제레크리에이션협회 교수</li>
+        <li>한국전문직업능력개발원 교수</li>
+        <li>대학교 외 AI 다수 출강</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>전)</h3>
+      <ul>
+        <li>국제라이온스협회 354-F지구 1지역부총재 역임</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="legal">
+    <p><b>저작권</b>이 쇼룸의 글·사진·앱·책 표지는 이기복의 것입니다. 출처를 밝히고 내용을 바꾸지 않는 인용은 환영하며, 상업적 사용은 미리 문의해 주세요.</p>
+    <p><b>개인정보</b>방명록에서 받은 이름·이메일은 문의 답변에만 쓰고 1년 뒤 파기합니다. 접수 내용은 구글 설문지(Forms)를 거쳐 이기복의 구글 계정에만 저장되며, 그 밖의 개인정보는 모으지 않습니다. 방문 수는 개인정보 없이 숫자만 세는 무료 카운터로 셉니다.</p>
+    <p><b>면책</b>앱·책·강의의 내용은 일반적인 정보입니다. 이를 활용한 결과에 대해 제작자는 법적 책임을 지지 않으며, 링크된 외부 사이트의 내용은 그 사이트의 책임입니다.</p>
+    <p><b>문의</b>이기복 · 지우티엔씨 · leki975988@gmail.com · <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카카오톡 1:1 문의하기</a> · <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">👥 AI 실전·수익화 단골방</a></p>
+  </div>
+
+  <footer class="foot">
+    <p class="who">
+      <strong>이기복의 AI 실전교실</strong><br>
+      지우티엔씨 대표 이기복 · <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카카오톡 1:1 문의하기</a> · <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">👥 AI 실전·수익화 단골방</a> · leki975988@gmail.com
+    </p>
+    <p class="cc">© 2026 이기복 · kiboklee.github.io · 무단 전재·재배포 금지</p>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  /* ── 공유 ─────────────────────────────── */
+  var shareText = '이기복 · 공개 AI 쇼룸 (무료 AI 앱 3종 · 책 · 강의)';
+  async function share(){
+    var data = { title:'이기복 · 공개 AI 쇼룸', text: shareText, url: location.href };
+    if (navigator.share){
+      try { await navigator.share(data); return; } catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      say('주소를 복사했습니다');
+    } catch(e){
+      var i = document.createElement('input');
+      i.value = location.href; document.body.appendChild(i); i.select();
+      document.execCommand('copy'); document.body.removeChild(i);
+      say('주소를 복사했습니다');
+    }
+  }
+  document.getElementById('shareBtn').addEventListener('click', share);
+  document.getElementById('shareTop').addEventListener('click', share);
+
+  var toast = document.getElementById('toast'), t;
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('on'); }, 1900);
+  }
+
+  /* ── 서울 기준 실시간 시계 ─────────────── */
+  var clock = document.getElementById('clock');
+  var dateEl = document.getElementById('date');
+  var tFmt = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  var dFmt = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', year:'numeric', month:'long', day:'numeric', weekday:'long' });
+  function tick(){
+    var now = new Date();
+    clock.textContent = tFmt.format(now);
+    dateEl.textContent = dFmt.format(now);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* 마지막 업데이트: 배포된 파일의 수정 시각 */
+  try{
+    var lm = new Date(document.lastModified);
+    if (!isNaN(lm) && lm.getFullYear() > 2025){
+      var mm = String(lm.getMonth()+1).padStart(2,'0');
+      var dd = String(lm.getDate()).padStart(2,'0');
+      var hh = String(lm.getHours()).padStart(2,'0');
+      var mi = String(lm.getMinutes()).padStart(2,'0');
+      document.getElementById('upd').textContent = mm + '.' + dd + ' ' + hh + ':' + mi;
+    }
+  }catch(e){}
+
+  /* ── 종류별 보기 ───────────────────────── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.tl'));
+  var countEl = document.getElementById('workCount');
+  var names = { all:'전체', app:'앱', book:'책', lecture:'강의', tool:'공간·도구' };
+  function applyFilter(f){
+    var shown = 0;
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-f') === f ? 'true' : 'false'); });
+    var num = 0;
+    rows.forEach(function(li){
+      var show = (f === 'all') || (li.getAttribute('data-type') === f);
+      li.hidden = !show;
+      if (show){
+        li.classList.add('on'); shown++; num++;
+        var badge = li.querySelector('.tl-no b');
+        if (badge) badge.textContent = num;
+      }
+    });
+    if (countEl) countEl.textContent = (f === 'all' ? rows.length + '개' : names[f] + ' ' + shown + '개');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-f')); });
+  });
+
+function toggleO3dMode(){
+  var frame = document.getElementById('o3dFrame');
+  var btn = document.getElementById('o3dModeBtn');
+  var note = document.getElementById('o3dNote');
+  if(!frame) return;
+  var isInteractive = frame.classList.toggle('interactive');
+  if(isInteractive){
+    if(btn) { btn.textContent = '🔒 스크롤 모드'; btn.classList.add('active'); }
+    if(note) { note.textContent = '현재 3D 조작 모드입니다. 페이지를 스크롤하려면 [🔒 스크롤 모드]를 누르세요.'; note.style.color = '#f0d9a9'; }
+  } else {
+    if(btn) { btn.textContent = '🎮 3D 조작 켜기'; btn.classList.remove('active'); }
+    if(note) { note.textContent = '스크롤하여 다른 내용 보기 · 3D 조작은 탭 또는 \'전체화면 ↗\''; note.style.color = ''; }
+  }
+}
+/* 버튼이 onclick="toggleO3dMode()"로 부르므로 밖에서도 쓸 수 있게 name-space에 올린다 */
+window.toggleO3dMode = toggleO3dMode;
+
+  /* ── 스크롤 등장 ───────────────────────── */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.06 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('on'); });
+  }
+  /* ── 방명록 · 문의 ─────────────────────── */
+  var GF = 'https://docs.google.com/forms/d/e/1FAIpQLSdk_pHiLgXIVj6L3ymJb5PhiumEGUqLjA6uMCt-BbgI2Agl8A/formResponse';
+  var ENTRY = { name:'entry.1472742670', email:'entry.372738224', msg:'entry.1659319196', agree:'entry.1003267510' };
+  var AGREE_TEXT = '동의합니다 — 이름·이메일은 문의 답변용으로만 사용하며 1년 후 파기합니다';
+  var MAIL = 'leki975988@gmail.com';
+
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ say('복사가 막혔습니다. 직접 적어 보내 주세요.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  var gbForm = document.getElementById('gbForm');
+  if (gbForm){
+    var gName = document.getElementById('gbName'),
+        gMail = document.getElementById('gbEmail'),
+        gMsg  = document.getElementById('gbMsg'),
+        gAgree= document.getElementById('gbAgree'),
+        gAgreeBox = document.getElementById('gbAgreeBox'),
+        gErr  = document.getElementById('gbErr'),
+        gSend = document.getElementById('gbSend'),
+        gDone = document.getElementById('gbDone'),
+        gDoneMsg = document.getElementById('gbDoneMsg'),
+        gMailBtn = document.getElementById('gbMailBtn');
+
+    var SEND_HTML = gSend.innerHTML;
+
+    function fieldErr(key, on){
+      var box = document.getElementById('gb-f-' + key);
+      if (box) box.classList.toggle('invalid', !!on);
+    }
+    function mailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+    function gbErr(msg){
+      if (!msg){ gErr.hidden = true; gErr.textContent = ''; return; }
+      gErr.textContent = msg; gErr.hidden = false;
+    }
+    function gbBody(){
+      return ['[쇼룸 방명록]', '',
+        '이름: ' + gName.value.trim(),
+        '이메일: ' + gMail.value.trim(),
+        '문의사항: ' + gMsg.value.trim(), '',
+        '보낸 곳: https://kiboklee.github.io/#guestbook'].join('\n');
+    }
+    function gbMailto(){
+      return 'mailto:' + MAIL +
+        '?subject=' + encodeURIComponent('[쇼룸 방명록] ' + gName.value.trim()) +
+        '&body=' + encodeURIComponent(gbBody());
+    }
+    function gbCheck(){
+      var bad = [];
+      if (gName.value.trim().length < 1){ fieldErr('name', true); bad.push('이름'); } else fieldErr('name', false);
+      if (!mailOk(gMail.value.trim())){ fieldErr('email', true); bad.push('이메일'); } else fieldErr('email', false);
+      if (gMsg.value.trim().length < 2){ fieldErr('msg', true); bad.push('문의사항'); } else fieldErr('msg', false);
+      if (!gAgree.checked){ gAgreeBox.classList.add('invalid'); bad.push('개인정보 동의'); }
+      if (bad.length){ gbErr(bad.join(', ') + ' 칸을 다시 봐 주세요.'); return false; }
+      gbErr('');
+      return true;
+    }
+
+    gName.addEventListener('input', function(){ fieldErr('name', false); gbErr(''); });
+    gMail.addEventListener('input', function(){ fieldErr('email', false); gbErr(''); });
+    gMsg.addEventListener('input', function(){ fieldErr('msg', false); gbErr(''); });
+    gAgree.addEventListener('change', function(){ gAgreeBox.classList.remove('invalid'); gbErr(''); });
+
+    gbForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!gbCheck()) return;
+      gSend.disabled = true;
+      gSend.textContent = '보내는 중…';
+
+      var data = new URLSearchParams();
+      data.append(ENTRY.name, gName.value.trim());
+      data.append(ENTRY.email, gMail.value.trim());
+      data.append(ENTRY.msg, gMsg.value.trim());
+      data.append(ENTRY.agree, AGREE_TEXT);
+
+      fetch(GF, { method:'POST', mode:'no-cors', body: data, cache:'no-store' })
+        .then(function(){
+          gbForm.hidden = true;
+          gDone.hidden = false;
+          gDoneMsg.innerHTML = '적어 주신 이메일로 답장 드리겠습니다.<br>급하시면 <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="color:var(--gold-soft)">💬 카카오톡 1:1 문의하기</a>나 <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="color:var(--gold-soft)">👥 AI 실전·수익화 단골방</a>으로 연락 주세요.';
+          say('방명록을 남겼습니다.');
+        })
+        .catch(function(){
+          gSend.disabled = false;
+          gSend.innerHTML = SEND_HTML;
+          if (gMailBtn) gMailBtn.setAttribute('href', gbMailto());
+          gbErr('지금은 접수가 안 됩니다. 잠시 뒤 다시 누르시거나, 아래 ‘메일로 보내기’를 눌러 주세요.');
+        });
+    });
+
+    if (gMailBtn){
+      gMailBtn.addEventListener('click', function(){ gMailBtn.setAttribute('href', gbMailto()); });
+    }
+
+    var gShare = document.getElementById('gbShareBtn');
+    if (gShare){
+      gShare.addEventListener('click', function(){
+        var text = gbBody();
+        if (navigator.share){
+          navigator.share({ title:'쇼룸 방명록', text:text }).catch(function(err){
+            if (err && err.name === 'AbortError') return;
+            copyText(text, function(){ say('복사했습니다. 카카오톡 1:1 문의하기 대화방에 붙여 넣어 주세요.'); });
+          });
+          return;
+        }
+        copyText(text, function(){ say('복사했습니다. 카카오톡 1:1 문의하기 대화방에 붙여 넣어 주세요.'); });
+      });
+    }
+  }
+
+  /* ── 방문 수 (개인정보 없이 숫자만 세는 무료 카운터) ── */
+  var gbVisit = document.getElementById('gbVisit'), gbVisitNum = document.getElementById('gbVisitNum');
+  if (gbVisit && gbVisitNum){
+    var seenVisit = false;
+    try { seenVisit = sessionStorage.getItem('gbVisit') === '1'; } catch(e){}
+    fetch('https://abacus.jasoncameron.dev/' + (seenVisit ? 'get' : 'hit') + '/kiboklee-showroom/visits', { cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && typeof d.value === 'number' && d.value > 0){
+          gbVisitNum.textContent = d.value.toLocaleString('ko-KR');
+          gbVisit.hidden = false;
+          if (!seenVisit){ try { sessionStorage.setItem('gbVisit','1'); } catch(e){} }
+        }
+      })
+      .catch(function(){ gbVisit.hidden = true; });
+  }
+})();
+</script>
+</body>
+</html>

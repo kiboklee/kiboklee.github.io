@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8EDDD">
+<title>내가 주인공인 카페 스튜디오</title>
+<meta name="description" content="책 《세상에서 제일 예쁜 카페》 그림 위에 내 사진과 가족 스티커, 관계 이름표를 얹어 엽서나 색칠 도안으로 저장하는 스튜디오.">
+<link rel="icon" href="https://kiboklee.github.io/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-book">세상에서 제일 예쁜 카페</span>
+      <h1>내가 주인공인 카페 스튜디오</h1>
+    </div>
+    <button class="ghost-btn" id="peekBtn" type="button">크게 보기</button>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="만드는 순서">
+    <button class="step is-on" type="button" data-step="1"><i>1</i><span>배경</span></button>
+    <button class="step" type="button" data-step="2"><i>2</i><span>스티커</span></button>
+    <button class="step" type="button" data-step="3"><i>3</i><span>문구</span></button>
+    <button class="step" type="button" data-step="4"><i>4</i><span>저장</span></button>
+  </nav>
+
+  <main>
+    <section class="stage" id="stageWrap">
+      <div class="mat">
+        <canvas id="stage" width="1080" height="1440" aria-label="내가 만드는 카페 그림"></canvas>
+      </div>
+      <p class="stage-hint" id="stageHint">빈 곳을 밀면 화면이 내려가고, 스티커를 끌면 자리를 옮겨요</p>
+    </section>
+
+    <section class="panel" id="panel">
+
+      <!-- STEP 1 -->
+      <div class="pane" data-pane="1">
+        <h2>카페 배경 고르기</h2>
+        <p class="hint">🎁 <b>무료 체험 배경 4장</b>과 <b>빈 도화지</b>·<b>내 책 사진</b>은 누구나 바로 쓸 수 있어요. 나머지 <b>26종</b>은 《세상에서 제일 예쁜 카페》 구매자 비밀코드로 열려요.</p>
+
+        <div class="mine-card">
+          <label class="btn mine-btn" id="bookPhotoBtn" for="bookPhotoInput">📸 내가 칠한 책 사진 넣기</label>
+          <input type="file" id="bookPhotoInput" accept="image/*" hidden>
+          <p class="hint mine-hint">책에 색칠한 그림을 폰으로 찍은 사진을 고르면 배경으로 바로 들어가요. 사진은 휴대폰 안에서만 처리되고 밖으로 나가지 않아요.</p>
+        </div>
+
+        <div class="free-block" id="freeBlock">
+          <div class="free-head">
+            <h3>🎁 무료 체험 배경</h3>
+            <span>대표 4장 + 빈 도화지 · 바로 사용</span>
+          </div>
+          <div class="free-row" id="freeRow"></div>
+        </div>
+
+        <div class="vip-block" id="vipBlock">
+          <div class="vip-head">
+            <h3 id="vipHead">🔒 VIP 구매자 전용 배경 <span class="vip-count" id="vipCount">26종</span></h3>
+            <button class="vip-open-btn" id="vipOpenBtn" type="button">🔑 VIP 코드로 전체 열기</button>
+          </div>
+          <p class="vip-sub" id="vipSub">《세상에서 제일 예쁜 카페》 구매자 전용 배경 · 비밀코드 하나로 26종이 열려요</p>
+          <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="배경 주제"></div>
+          <div class="bg-row" id="bgRow"></div>
+        </div>
+
+        <div class="preset-block" id="presetBlock">
+          <div class="preset-head">
+            <div class="preset-head-row">
+              <h3>추천 구도</h3>
+              <div class="preset-actions">
+                <button class="undo-btn" id="undoBtn" type="button" hidden>↩ 되돌리기</button>
+                <button class="clear-all-btn" id="clearAllBtn" type="button">🧹 모두 지우기</button>
+              </div>
+            </div>
+            <span id="presetSub">누르면 그림·스티커·문구가 알맞은 자리에 한 번에 놓여요</span>
+          </div>
+          <div class="preset-row" id="presetRow"></div>
+        </div>
+
+        <p class="note">흑백 색칠 도안으로 바꾸면 어떤 그림이든 색칠 그림이 돼요.</p>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="pane" data-pane="2" hidden>
+        <h2>주인공 스티커와 내 사진</h2>
+        <p class="hint">탭에서 스티커를 골라 누르면 그림 위에 올라가요. <b>말풍선·도장</b> 탭에는 ‘감사해요·사랑해’ 같은 인사말 풍선과 낙관·하트 도장·우표가 들어 있어요. 올린 스티커를 누르면 아래 막대에서 크기·회전을 바꿀 수 있고, 그림 빈 곳을 누르면 선택이 풀려요.</p>
+
+        <div class="upload-card">
+          <div class="upload-head">
+            <strong>내 사진 · 사랑하는 사람 사진</strong>
+            <span>얼굴이 잘 보이는 사진이 제일 예뻐요</span>
+          </div>
+          <div class="frame-pick" id="framePick" role="group" aria-label="사진틀 고르기">
+            <button class="chip xs is-on" type="button" data-frame="gold">금테 액자</button>
+            <button class="chip xs" type="button" data-frame="polaroid">빈티지 폴라로이드</button>
+            <button class="chip xs" type="button" data-frame="postcard">엽서 클립</button>
+            <button class="chip xs" type="button" data-frame="heart">하트 록킷</button>
+          </div>
+          <label class="btn upload-btn">📷 사진 올리기
+            <input type="file" id="photoInput" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <div class="cat-row" id="catRow" role="tablist" aria-label="스티커 종류"></div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+
+        <div class="tag-block">
+          <h3>관계 이름표</h3>
+          <p class="hint">사진 옆에 붙이면 누구인지 예쁘게 적을 수 있어요. 이름표 모양도 골라 보세요.</p>
+          <div class="chips tight" id="tagStyleChips" role="group" aria-label="이름표 모양"></div>
+          <div class="tag-chips" id="tagChips"></div>
+          <div class="tag-custom">
+            <input id="customTag" maxlength="16" placeholder="직접 쓰기 · 예: 우리 셋째 딸">
+            <button class="btn small" type="button" id="addTagBtn">붙이기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="pane" data-pane="3" hidden>
+        <h2>문구와 그림 모드</h2>
+
+        <label class="field">
+          <span>카페에 남길 한마디</span>
+          <input id="phrase" maxlength="40" placeholder="사랑하는 당신과 커피 한 잔">
+        </label>
+        <div class="chips" id="phraseChips"></div>
+
+        <div class="field-block">
+          <span class="field-lbl">글씨체</span>
+          <div class="chips" id="fontChips"></div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-lbl">문구 모양</span>
+          <div class="chips" id="bannerChips"></div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-lbl">그림 모드</span>
+          <div class="mode-row" id="modeRow">
+            <button class="mode is-on" type="button" data-mode="color">
+              <b>컬러 엽서</b><span>그대로 예쁜 색</span>
+            </button>
+            <button class="mode" type="button" data-mode="mono">
+              <b>흑백 색칠 도안</b><span>선만 남겨 색칠</span>
+            </button>
+          </div>
+          <p class="hint" id="modeHint">색칠 도안으로 바꾸면 사진도 연필 그림처럼 바뀌어요.</p>
+        </div>
+
+        <p class="note">‘예쁜 엽서’는 4단계에서 금테·우표·날짜·보낸이를 넣어 저장해요. ‘카톡 짤’로 저장하면 위 한마디가 큰 글씨로 강조돼요.</p>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="pane" data-pane="4" hidden>
+        <h2>저장하고 책으로 만들기</h2>
+
+        <div class="field-block">
+          <span class="field-lbl">저장 모양</span>
+          <div class="format-row" id="formatRow" role="group" aria-label="저장 모양 고르기"></div>
+          <p class="hint" id="formatHint"></p>
+        </div>
+
+        <div class="fmt-fields" id="postcardFields" hidden>
+          <label class="field">
+            <span>받는 분</span>
+            <input id="pcTo" maxlength="20" placeholder="예: 우리 엄마">
+          </label>
+          <label class="field">
+            <span>보낸이</span>
+            <input id="pcFrom" maxlength="20" placeholder="예: 이기복">
+          </label>
+          <label class="field">
+            <span>날짜</span>
+            <input id="pcDate" maxlength="24" placeholder="비워 두면 오늘 날짜">
+          </label>
+        </div>
+
+        <p class="fmt-note" id="emojiNote" hidden>😊 <b>카톡 짤</b>은 1:1 정사각형이에요. 3단계의 ‘카페에 남길 한마디’가 큰 글씨로 강조돼요.</p>
+
+        <button class="btn save" type="button" id="saveBtn">📸 이미지로 저장하기</button>
+
+        <div class="saved" id="savedBox" hidden>
+          <img id="savedImg" alt="방금 저장한 그림">
+          <p>저장했어요. 사진첩이나 공유 창에서 확인해 보세요.</p>
+        </div>
+
+        <a class="request-card" href="https://kiboklee.github.io/#contact" target="_blank" rel="noopener">
+          <span class="req-emoji" aria-hidden="true">🎁</span>
+          <span class="req-body">
+            <strong>우리 사진으로 맞춤 카페 컬러링북 PDF 제작 의뢰</strong>
+            <span>이 도안 그대로, 세상에 하나뿐인 책 한 권으로 만들어 드려요</span>
+          </span>
+          <span class="req-arrow" aria-hidden="true">›</span>
+        </a>
+
+        <p class="fineprint">올린 사진과 만든 그림은 이 스튜디오 안에만 저장돼요. 밖으로 나가지 않아요.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="studioFoot">
+    <a class="kakaoCta" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의하기 (새 창)">💬 카카오톡 1:1 문의하기</a>
+    <a class="kakaoCta kakaoRoom" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" aria-label="AI 실전 단골방 오픈채팅방 (새 창)">👥 AI 실전 단골방</a>
+    <p class="studioFootNote">책·맞춤 카페 컬러링북 제작·강의 문의는 카카오톡 1:1 오픈채팅이나 AI 실전 단골방으로 편하게 남겨 주세요.</p>
+  </footer>
+
+  <div class="tools" id="tools" hidden>
+    <div class="tool-row">
+      <span class="tool-label">크기</span>
+      <button class="round" type="button" data-act="smaller" aria-label="작게">−</button>
+      <input type="range" id="sizeRange" min="60" max="560" step="1" aria-label="스티커 크기">
+      <button class="round" type="button" data-act="bigger" aria-label="크게">+</button>
+    </div>
+    <div class="tool-row wrap">
+      <button class="chip sm" type="button" data-act="rotL">⟲ 돌리기</button>
+      <button class="chip sm" type="button" data-act="rotR">⟳ 돌리기</button>
+      <button class="chip sm" type="button" data-act="front">맨 앞으로</button>
+      <button class="chip sm danger" type="button" data-act="del">🗑 빼기</button>
+    </div>
+    <div class="tool-row" id="frameRow" hidden>
+      <span class="tool-label">사진틀</span>
+      <div class="chips tight" id="frameEdit">
+        <button class="chip xs" type="button" data-frame="gold">금테 액자</button>
+        <button class="chip xs" type="button" data-frame="polaroid">폴라로이드</button>
+        <button class="chip xs" type="button" data-frame="postcard">엽서 클립</button>
+        <button class="chip xs" type="button" data-frame="heart">하트 록킷</button>
+      </div>
+    </div>
+    <div class="tool-row" id="tagStyleRow" hidden>
+      <span class="tool-label">모양</span>
+      <div class="chips tight" id="tagStyleEdit">
+        <button class="chip xs" type="button" data-tstyle="ribbon">리본</button>
+        <button class="chip xs" type="button" data-tstyle="script">캘리그라피</button>
+        <button class="chip xs" type="button" data-tstyle="magazine">매거진</button>
+      </div>
+    </div>
+    <div class="tool-row" id="tagEditRow" hidden>
+      <span class="tool-label">이름표</span>
+      <input id="tagText" class="tag-input" maxlength="16" placeholder="예: 사랑하는 우리 엄마">
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <div class="sheet vip-sheet" id="vipSheet" hidden>
+    <div class="sheet-in vip-modal" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
+      <button class="vip-x" type="button" id="vipClose" aria-label="닫기">✕</button>
+      <div class="vip-emblem" aria-hidden="true">🔑</div>
+      <h3 id="vipTitle">VIP 비밀코드로 전체 배경 열기</h3>
+      <p class="vip-lead">《세상에서 제일 예쁜 카페》 종이책 · 전자책 · 리틀리 이용권 구매자 전용 배경입니다. 책/PDF 첫 장의 비밀코드를 입력하면 30종 배경이 모두 열립니다!</p>
+      <label class="vip-field" for="vipCode">
+        <span>비밀코드</span>
+        <input id="vipCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="책 · PDF 첫 장의 비밀코드">
+      </label>
+      <p class="vip-msg" id="vipMsg" role="alert" hidden></p>
+      <button class="vip-submit" id="vipApply" type="button">🔓 코드 넣고 전체 열기</button>
+      <div class="vip-or"><span>아직 비밀코드가 없나요?</span></div>
+      <div class="vip-buy">
+        <a class="vip-buy-btn lil" href="https://litt.ly/_leki97" target="_blank" rel="noopener">🛒 리틀리에서 이용권(2,900원) 받기</a>
+        <a class="vip-buy-btn book" href="https://kiboklee.github.io/" target="_blank" rel="noopener">📕 부크크 종이책 보기</a>
+      </div>
+      <p class="vip-note">코드는 《세상에서 제일 예쁜 카페》 종이책 · 전자책 · PDF 첫 장에 적혀 있어요. 한 번 입력하면 이 기기에서는 계속 열려 있어요.</p>
+    </div>
+  </div>
+
+  <div class="sheet" id="peekSheet" hidden>
+    <div class="sheet-in" role="dialog" aria-label="크게 보기">
+      <div class="sheet-top">
+        <strong id="peekTitle">내 카페 그림</strong>
+        <button class="ghost-btn" type="button" id="peekClose">닫기</button>
+      </div>
+      <img id="peekImg" alt="내가 만든 카페 그림 크게 보기">
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
