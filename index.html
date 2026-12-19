@@ -6,7 +6,7 @@
 <title>이기복의 AI 실전교실 | 공개 쇼룸 · 책 · 무료 AI 앱 · 강의</title>
 <meta name="description" content="이기복의 AI 실전교실(지우티엔씨 대표 이기복) 공개 쇼룸. 번호 순으로 보는 시니어 컬러링북·라이브핏 AI·공공조달관리사 무료 웹앱 3종, 보따리 아뜨리에 스튜디오, 지은 책 13권(종이책 3·전자책 5·영문판 5), 3D AI 가상 오피스, AI 실전 강의, 유튜브 9채널, 방명록·강의 문의.">
 <meta name="author" content="이기복">
-<meta name="theme-color" content="#FFFDF8">
+<meta name="theme-color" content="#FFFEFA">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://kiboklee.github.io/">
 
@@ -34,23 +34,34 @@
 <style>
   :root{
     color-scheme:light;
-    --navy-900:#0f2444;
-    --navy-700:#16335f;
-    --gold:#c9a45c;
-    --gold-deep:#7d5f17;
-    --gold-soft:#7d5f17;
-    --gold-bright:#6f5314;
-    --gold-dim:rgba(201,164,92,.42);
+    --navy-900:#0B1F3A;
+    --navy-800:#14306B;
+    --navy-700:#1E3A8A;
+    --royal:#1D4ED8;
+    --sapphire:#2563EB;
+    --gold:#D4AF37;
+    --gold-deep:#8A6508;
+    --gold-soft:#7D5F17;
+    --gold-bright:#6F5314;
+    --champagne:#F5D77F;
+    --champagne-soft:#E8CF8A;
+    --gold-dim:rgba(212,175,55,.45);
+    --emerald:#047857;
+    --emerald-vivid:#059669;
+    --coral:#C2410C;
     --cream:#ffffff;
-    --ink:#111827;
-    --ink-2:#374151;
-    --ink-3:#4b5563;
-    --line:#e5e7eb;
-    --text:#111827;
-    --text-dim:#4b5563;
-    --text-faint:#5f6b7a;
-    --live:#0f7a44;
+    --ink:#0F1B2D;
+    --ink-2:#334155;
+    --ink-3:#475569;
+    --line:#E7E2D6;
+    --line-gold:#E6D3A0;
+    --text:#0F1B2D;
+    --text-dim:#475569;
+    --text-faint:#59677A;
+    --live:#047857;
     --radius:16px;
+    --sh-card:0 1px 2px rgba(11,31,58,.05),0 12px 26px -18px rgba(11,31,58,.30);
+    --sh-lux:0 1px 2px rgba(11,31,58,.06),0 18px 38px -22px rgba(11,31,58,.36),0 6px 16px -12px rgba(212,175,55,.30);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -59,9 +70,10 @@
     font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
     color:var(--text);
     background:
-      radial-gradient(120% 62% at 50% -8%, #FFEFC4 0%, rgba(255,239,196,0) 62%),
-      radial-gradient(85% 50% at 100% 92%, rgba(201,164,92,.12) 0%, rgba(201,164,92,0) 72%),
-      linear-gradient(180deg,#FFFDF8 0%,#F7F8FA 46%,#FFFFFF 100%);
+      radial-gradient(120% 58% at 50% -8%, rgba(245,215,127,.52) 0%, rgba(245,215,127,0) 62%),
+      radial-gradient(78% 46% at 100% 0%, rgba(96,165,250,.30) 0%, rgba(96,165,250,0) 70%),
+      radial-gradient(86% 50% at 0% 92%, rgba(212,175,55,.12) 0%, rgba(212,175,55,0) 72%),
+      linear-gradient(180deg,#FFFEFA 0%,#FFFDF7 44%,#FFFFFF 100%);
     background-attachment:fixed;
     min-height:100vh;
     line-height:1.6;
@@ -81,33 +93,35 @@
     position:relative;padding:0;text-align:left;min-height:30px;
   }
   .head::before{
-    content:"";position:absolute;left:50%;top:-30px;transform:translateX(-50%);
-    width:180px;height:180px;border-radius:50%;
-    background:radial-gradient(circle,rgba(240,205,130,.34) 0%,rgba(240,205,130,0) 70%);
+    content:"";position:absolute;left:50%;top:-74px;transform:translateX(-50%);
+    width:290px;height:236px;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 40%,rgba(96,165,250,.26) 0%,rgba(96,165,250,0) 62%),
+      radial-gradient(circle at 68% 58%,rgba(245,215,127,.58) 0%,rgba(245,215,127,0) 70%);
     pointer-events:none;
   }
   .badge-live{
     order:2;flex:0 0 auto;
     display:inline-flex;align-items:center;gap:5px;margin:0;
     padding:4px 9px 4px 8px;border-radius:999px;
-    border:1px solid #e2cd97;
-    background:linear-gradient(180deg,#ffffff,#fffaec);
-    box-shadow:0 1px 2px rgba(17,24,39,.05),0 8px 18px -12px rgba(201,164,92,.55);
-    font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#7a5b14;white-space:nowrap;
+    border:1px solid #E2CD97;
+    background:linear-gradient(180deg,#ffffff,#FFFAEC);
+    box-shadow:0 1px 2px rgba(11,31,58,.05),0 8px 18px -12px rgba(212,175,55,.60);
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#7A5B14;white-space:nowrap;
   }
   .live-dot{
-    flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#16a34a;
-    box-shadow:0 0 0 0 rgba(22,163,74,.55);animation:pulse 2.6s ease-out infinite;
+    flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#10B981;
+    box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:pulse 2.6s ease-out infinite;
   }
   @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}
-    65%{box-shadow:0 0 0 9px rgba(22,163,74,0)}
-    100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+    0%{box-shadow:0 0 0 0 rgba(16,185,129,.50)}
+    65%{box-shadow:0 0 0 9px rgba(16,185,129,0)}
+    100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
   }
   h1{
     font-family:"Noto Serif KR","Nanum Myeongjo",Batang,"바탕",serif;
     font-size:38px;line-height:1.18;margin:0;font-weight:700;letter-spacing:.02em;
-    color:#111827;
+    color:#0B1F3A;
   }
   .role{margin:0;font-size:12.5px;letter-spacing:.02em;color:var(--gold-soft);font-weight:700}
   /* 소개 묶음 — 3D 오피스 아래에 놓는다 */
@@ -118,7 +132,7 @@
     .about .intro{font-size:13.5px}
   }
   .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 13px}
-  .rule i{display:block;height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rule i{display:block;height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--gold))}
   .rule i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
   .rule b{display:block;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
   .tagline{margin:0;font-size:13px;color:var(--text-dim);letter-spacing:.01em}
@@ -127,8 +141,8 @@
     order:3;position:static;flex:0 0 auto;margin-left:auto;
     width:30px;height:30px;border-radius:50%;
     display:grid;place-items:center;cursor:pointer;
-    background:#ffffff;border:1px solid var(--line);color:#12294d;
-    box-shadow:0 1px 2px rgba(17,24,39,.06);
+    background:#ffffff;border:1px solid var(--line-gold);color:#0B1F3A;
+    box-shadow:0 1px 2px rgba(11,31,58,.06),0 4px 10px -6px rgba(212,175,55,.45);
   }
   .share-top svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .share-top:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
@@ -138,29 +152,29 @@
     display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0;
     margin:20px 0 0;padding:11px 4px;border-radius:13px;
     background:#ffffff;border:1px solid var(--line);
-    box-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 20px -16px rgba(17,24,39,.18);
+    box-shadow:0 1px 2px rgba(11,31,58,.04),0 8px 20px -16px rgba(11,31,58,.22);
     font-size:11.5px;color:var(--text-dim);font-variant-numeric:tabular-nums;
   }
   .livebar>div{padding:0 11px;text-align:center}
   .livebar>div+div{border-left:1px solid var(--line)}
-  .livebar b{display:block;font-size:13px;font-weight:700;color:#111827;letter-spacing:.01em;white-space:nowrap}
+  .livebar b{display:block;font-size:13px;font-weight:700;color:#0B1F3A;letter-spacing:.01em;white-space:nowrap}
   .livebar>div{min-width:0}
   .livebar>div>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .livebar .lb-live{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--live);letter-spacing:.12em;font-size:10.5px}
-  .livebar .lb-live i{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:pulse 2.6s ease-out infinite}
+  .livebar .lb-live i{width:6px;height:6px;border-radius:50%;background:#10B981;animation:pulse 2.6s ease-out infinite}
 
   /* ── stats ────────────────────────────── */
   .stats{
     display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
     margin:12px 0 0;padding:12px 6px;border-radius:16px;
-    background:linear-gradient(180deg,#ffffff 0%,#fff9ea 100%);
-    border:1px solid #e9d9b1;
-    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    background:linear-gradient(180deg,#ffffff 0%,#FFFBEE 100%);
+    border:1px solid var(--line-gold);
+    box-shadow:0 1px 2px rgba(11,31,58,.04),0 10px 22px -18px rgba(212,175,55,.55);
   }
   .stat{text-align:center;padding:0 2px}
   .stat b{
     display:block;font-family:"Noto Serif KR",Batang,serif;font-size:21px;line-height:1.1;
-    color:var(--gold-bright);font-weight:700;
+    color:var(--navy-900);font-weight:700;
   }
   .stat span{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.02em;color:var(--text-dim);line-height:1.3}
 
@@ -168,30 +182,30 @@
   .nav{
     position:sticky;top:0;z-index:20;margin:16px -18px 0;
     padding:9px 18px;display:flex;gap:6px;overflow-x:auto;
-    background:rgba(255,255,255,.93);
+    background:rgba(255,254,250,.93);
     -webkit-backdrop-filter:blur(14px) saturate(140%);
     backdrop-filter:blur(14px) saturate(140%);
-    border-top:1px solid #f0f1f4;
-    border-bottom:1px solid var(--line);
-    box-shadow:0 8px 16px -14px rgba(17,24,39,.28);
+    border-top:1px solid #F1ECE0;
+    border-bottom:1px solid var(--line-gold);
+    box-shadow:0 8px 16px -14px rgba(11,31,58,.30);
     scrollbar-width:none;
   }
   .nav::-webkit-scrollbar{display:none}
   .nav a{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
     padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;
-    font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#1f2937;
-    background:#f9fafb;border:1px solid var(--line);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#1F2A3D;
+    background:linear-gradient(180deg,#ffffff,#FCFAF4);border:1px solid var(--line);
   }
-  .nav a:active{background:#fff4d6;border-color:#e0c27a}
+  .nav a:active{background:#FFF6DC;border-color:#D9BE7C}
   .nav a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
   .nav em{font-style:normal;font-size:12px}
 
   /* ── section ──────────────────────────── */
   .sec{margin-top:30px;scroll-margin-top:62px}
   .sec-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 4px}
-  .sec-no{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-soft)}
-  .sec-head h2{margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:17.5px;font-weight:700;color:#111827;letter-spacing:-.01em}
+  .sec-no{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-deep)}
+  .sec-head h2{margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:17.5px;font-weight:700;color:#0B1F3A;letter-spacing:-.01em}
   .sec-cnt{margin-left:auto;font-size:11px;color:var(--text-faint);font-weight:600;letter-spacing:.02em}
   .sec-sub{margin:5px 2px 13px;font-size:12.5px;line-height:1.55;color:var(--text-dim)}
   .note{margin:11px 2px 0;font-size:11.5px;line-height:1.5;color:var(--text-faint)}
@@ -203,12 +217,13 @@
     flex:0 0 auto;padding:6px 8px;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:11px;font-weight:600;letter-spacing:-.01em;
     color:var(--ink-2);background:#ffffff;border:1px solid var(--line);
-    box-shadow:0 1px 1px rgba(17,24,39,.03);
+    box-shadow:0 1px 1px rgba(11,31,58,.03);
     transition:background .16s ease,color .16s ease;
   }
   .filter .n{font-size:10px;opacity:.72;margin-left:2px;font-variant-numeric:tabular-nums}
   .filter[aria-pressed="true"]{
-    background:linear-gradient(180deg,#f3d88c,#d9ae4c);color:#2a1e05;border-color:#c9a45c;font-weight:700;
+    background:linear-gradient(180deg,#14306B,#0B1F3A);color:#F5D77F;border-color:var(--gold);font-weight:700;
+    box-shadow:0 4px 12px -8px rgba(11,31,58,.65);
   }
   .filter[aria-pressed="true"] .n{opacity:.85}
   .filter:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
@@ -217,12 +232,12 @@
   .timeline{list-style:none;margin:0;padding:0;position:relative}
   .timeline::before{
     content:"";position:absolute;left:51px;top:14px;bottom:16px;width:1px;
-    background:linear-gradient(180deg,rgba(201,164,92,.66) 0%,rgba(201,164,92,.30) 55%,rgba(201,164,92,.06) 100%);
+    background:linear-gradient(180deg,rgba(212,175,55,.72) 0%,rgba(212,175,55,.32) 55%,rgba(212,175,55,.06) 100%);
   }
   .tl{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:11px}
   .tl::before{
     content:"";position:absolute;left:48px;top:21px;width:7px;height:7px;border-radius:50%;
-    background:#c9a45c;box-shadow:0 0 0 3px #ffffff,0 0 0 4.5px rgba(201,164,92,.22);
+    background:var(--gold);box-shadow:0 0 0 3px #ffffff,0 0 0 4.5px rgba(212,175,55,.26);
   }
   .tl-when{padding-top:14px;text-align:right;line-height:1.15}
   .tl-when b{display:block;font-size:12.5px;font-weight:700;color:var(--gold-bright);letter-spacing:.01em;font-variant-numeric:tabular-nums}
@@ -232,58 +247,77 @@
   .tl-no b{
     display:flex;align-items:center;justify-content:center;
     width:27px;height:27px;border-radius:50%;
-    font-size:11.5px;font-weight:700;line-height:1;color:var(--gold-bright);
+    font-size:11.5px;font-weight:700;line-height:1;color:var(--gold-soft);
     font-variant-numeric:tabular-nums;
-    background:#fff8e6;border:1px solid #e2c77e;
+    background:#FFF9E6;border:1px solid #E2C77E;
   }
-  .tl.new .tl-no b{background:linear-gradient(180deg,#ecca7a,#c99a3c);border-color:#c99a3c;color:#2a1e05;box-shadow:0 0 0 3px rgba(201,164,92,.20)}
+  .tl.new .tl-no b{background:linear-gradient(180deg,#F5D77F,#D4AF37);border-color:#B8860B;color:#0B1F3A;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
 
   .tl-card{
     display:flex;align-items:center;gap:11px;
     padding:12px;border-radius:14px;text-decoration:none;color:inherit;
     background:#ffffff;border:1px solid var(--line);
-    box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 22px -18px rgba(17,24,39,.22);
+    box-shadow:var(--sh-card);
     transition:background .18s ease,border-color .18s ease,transform .12s ease;
   }
   .tl-card:active{transform:scale(.987)}
   .tl-card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-  @media (hover:hover){.tl-card:hover{background:#ffffff;border-color:#d9c48f;box-shadow:0 2px 4px rgba(17,24,39,.05),0 12px 24px -16px rgba(17,24,39,.26)}}
+  @media (hover:hover){.tl-card:hover{background:#ffffff;border-color:#D4AF37;box-shadow:0 2px 4px rgba(11,31,58,.05),0 14px 28px -16px rgba(11,31,58,.28)}}
   .tl.new .tl-card{
-    border-color:#e0c27a;
-    background:linear-gradient(180deg,#fffcf3,#ffffff);
-    box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 26px -18px rgba(201,164,92,.70);
+    border-color:#D9BE7C;
+    background:linear-gradient(180deg,#FFFDF4,#ffffff);
+    box-shadow:0 1px 2px rgba(11,31,58,.04),0 12px 26px -18px rgba(212,175,55,.75);
   }
   .tl-ico{
     flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;
-    background:linear-gradient(180deg,#fff9ea,#fff1d3);
-    border:1px solid #efdfb6;
+    background:linear-gradient(180deg,#FFFBEF,#FFF1D3);
+    border:1px solid #EBD9A8;
   }
+  /* 1번 보따리 아뜨리에 — 풍부한 에메랄드 × 골드 포인트 */
+  .tl.feat .tl-card{
+    border:1.5px solid #D4AF37;
+    background:linear-gradient(135deg,#EEFBF5 0%,#FFFFFF 48%,#FFFAEC 100%);
+    box-shadow:0 1px 2px rgba(11,31,58,.05),0 16px 32px -18px rgba(4,120,87,.48),0 6px 18px -12px rgba(212,175,55,.50);
+  }
+  .tl.feat .tl-ico{
+    background:linear-gradient(160deg,#065F46 0%,#059669 56%,#10B981 100%);
+    border-color:#065F46;color:#ffffff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(4,120,87,.60);
+  }
+  .tl.feat .tl-name{color:#064E3B}
+  .tl.feat .chev svg{stroke:#047857}
   .tl-tx{flex:1 1 auto;min-width:0}
-  .tl-name{display:block;font-size:14.8px;font-weight:700;line-height:1.32;letter-spacing:-.018em;color:#111827}
+  .tl-name{display:block;font-size:14.8px;font-weight:700;line-height:1.32;letter-spacing:-.018em;color:#0F1B2D}
   .tl-desc{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--text-dim)}
   .tl-meta{display:block;margin-top:4px;font-size:10.5px;line-height:1.4;color:var(--text-faint);letter-spacing:.01em}
   .sale{color:var(--live);font-weight:700}
   .chev{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;opacity:.9}
-  .chev svg{width:13px;height:13px;fill:none;stroke:#b0892f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .chev svg{width:13px;height:13px;fill:none;stroke:#B8860B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   .k{
     display:inline-block;margin-left:5px;padding:1.5px 6px;border-radius:5px;vertical-align:2px;
     font-size:9.5px;font-weight:700;letter-spacing:.02em;border:1px solid;
   }
-  .k-book{color:#7a5b14;border-color:#e8d4a2;background:#fff7e2}
-  .k-app{color:#0d6b3b;border-color:#b7e2c8;background:#ecfaf1}
-  .k-lecture{color:#1e4bb8;border-color:#c2d4fa;background:#eff4ff}
-  .k-space{color:#7a22c4;border-color:#e0c6f3;background:#f8f0fe}
-  .k-tool{color:#9a4508;border-color:#f1d2a4;background:#fff5e6}
+  .k-book{color:#7A5B14;border-color:#E8D4A2;background:#FFF7E2}
+  .k-app{color:#0D6B3B;border-color:#B7E2C8;background:#ECFAF1}
+  .k-lecture{color:#1E4BB8;border-color:#C2D4FA;background:#EFF4FF}
+  .k-space{color:#6B21A8;border-color:#E0C6F3;background:#F8F0FE}
+  .k-tool{color:#9A4508;border-color:#F1D2A4;background:#FFF5E6}
+  .k-studio{color:#065F46;border-color:#8EE0BF;background:#E6FBF2}
 
   /* ── 책 목록 ─────────────────────────── */
-  .grp{display:flex;align-items:center;gap:8px;margin:17px 2px 9px;font-size:11.5px;font-weight:700;color:var(--gold-soft);letter-spacing:.02em}
+  .grp{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:11.5px;font-weight:700;color:var(--gold-soft);letter-spacing:.02em}
   .grp:first-of-type{margin-top:2px}
-  .grp i{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(201,164,92,.48),transparent)}
+  .grp span{
+    display:inline-flex;align-items:center;gap:2px;padding:5px 11px;border-radius:999px;
+    background:linear-gradient(180deg,#FFFEFA,#FFF6DE);border:1px solid var(--line-gold);
+    box-shadow:0 1px 2px rgba(11,31,58,.04);color:var(--gold-soft);white-space:nowrap;
+  }
+  .grp i{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.55),transparent)}
   .bb{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;vertical-align:2px;font-size:9.5px;font-weight:700;letter-spacing:.02em;border:1px solid}
-  .b-sale{color:#0d6b3b;border-color:#b7e2c8;background:#ecfaf1}
-  .b-rev{color:#8a5a00;border-color:#f0d49a;background:#fff6e0}
-  .b-wip{color:#1e4bb8;border-color:#c2d4fa;background:#eff4ff}
+  .b-sale{color:#065F46;border-color:#A7E8CE;background:#ECFDF5}
+  .b-rev{color:#8A5A00;border-color:#F0D49A;background:#FFF6E0}
+  .b-wip{color:#1E40AF;border-color:#BFDBFE;background:#EFF6FF}
   .card.plain{cursor:default}
   .hb{font-size:12px;font-weight:700;color:var(--gold-soft);letter-spacing:0}
 
@@ -295,7 +329,7 @@
   }
   .bc::before{
     content:"";position:absolute;left:8%;right:-5%;bottom:-5px;height:11px;border-radius:50%;
-    background:radial-gradient(50% 50% at 50% 50%,rgba(17,24,39,.36),rgba(17,24,39,0) 72%);filter:blur(2px);
+    background:radial-gradient(50% 50% at 50% 50%,rgba(11,31,58,.38),rgba(11,31,58,0) 72%);filter:blur(2px);
   }
   .bc-in{
     position:absolute;inset:0;display:block;transform-style:preserve-3d;
@@ -305,7 +339,7 @@
   .bc-front{
     position:absolute;inset:0;display:block;overflow:hidden;border-radius:1px 4px 4px 1px;
     transform:translateZ(var(--t));background:#e7dcc8;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 1px 2px rgba(17,24,39,.20);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 1px 2px rgba(11,31,58,.22);
   }
   .bc-front img{display:block;width:100%;height:100%;object-fit:cover}
   .bc-front::after{
@@ -331,26 +365,40 @@
   }
   .bc.tl{--t:3.5px;--bw:44px;--bh:60px;margin:0 4px 0 1px;perspective:340px}
 
-  /* ── 책 전시관 버튼 (딥네이비 × 골드) ──── */
+  /* ── 책 전시관 버튼 (로열 네이비 × 골드 포일) ──── */
   .hall{
+    position:relative;overflow:hidden;
     display:flex;align-items:center;gap:11px;margin:0 0 16px;padding:12px 13px;
-    border-radius:14px;text-decoration:none;color:#fff7e2;
-    background:linear-gradient(135deg,#0e2342 0%,#15305b 52%,#1b3d72 100%);
-    border:1px solid #c9a45c;
-    box-shadow:0 12px 28px -18px rgba(11,27,51,.80),0 1px 0 rgba(255,255,255,.14) inset;
+    border-radius:14px;text-decoration:none;color:#FFFDF5;
+    background:linear-gradient(135deg,#0B1F3A 0%,#132C63 42%,#1E3A8A 100%);
+    border:1.5px solid #D4AF37;
+    box-shadow:inset 0 1px 0 rgba(245,215,127,.50),inset 0 0 0 1px rgba(11,31,58,.55),0 16px 34px -18px rgba(11,31,58,.78),0 5px 12px -6px rgba(212,175,55,.50);
     transition:transform .12s ease,filter .18s ease;
   }
+  .hall::before{
+    content:"";position:absolute;top:0;left:-60%;width:42%;height:100%;z-index:0;
+    background:linear-gradient(105deg,transparent 0%,rgba(245,215,127,.26) 42%,rgba(255,255,255,.36) 50%,rgba(245,215,127,.26) 58%,transparent 100%);
+    transform:skewX(-18deg);animation:foil 5.6s ease-in-out infinite;pointer-events:none;
+  }
+  .hall::after{
+    content:"";position:absolute;inset:3px;border-radius:10px;border:1px solid rgba(245,215,127,.42);
+    pointer-events:none;z-index:1;
+  }
+  @keyframes foil{0%,58%{left:-60%}100%{left:135%}}
+  .hall>*{position:relative;z-index:2}
   .hall:active{transform:scale(.987)}
   .hall:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-  @media (hover:hover){.hall:hover{filter:brightness(1.08)}}
+  @media (hover:hover){.hall:hover{filter:brightness(1.10)}}
   .hall-ico{
     flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;line-height:1;
-    background:linear-gradient(180deg,#f0dca8,#c9a45c);border:1px solid rgba(255,255,255,.42);
-    box-shadow:0 2px 6px rgba(8,18,36,.35);
+    background:linear-gradient(160deg,#F5D77F 0%,#D4AF37 56%,#B8860B 100%);
+    border:1px solid rgba(255,255,255,.58);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px rgba(5,12,28,.40);
   }
   .hall-tx{flex:1 1 auto;min-width:0;display:block}
-  .hall-tx b{display:block;font-size:14.8px;font-weight:800;line-height:1.3;letter-spacing:-.015em;color:#fff7e2}
-  .hall-tx span{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;color:#e6d09a}
+  .hall-tx b{display:block;font-size:14.8px;font-weight:800;line-height:1.3;letter-spacing:-.015em;color:#FFFDF5}
+  .hall-tx span{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;color:#F5D77F}
+  .hall .chev svg{stroke:#F5D77F}
 
   /* ── video ────────────────────────────── */
   .stack{display:flex;flex-direction:column;gap:10px}
@@ -358,21 +406,21 @@
     display:flex;align-items:center;gap:13px;
     padding:14px 13px;border-radius:var(--radius);text-decoration:none;color:inherit;
     background:#ffffff;border:1px solid var(--line);
-    box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 22px -18px rgba(17,24,39,.22);
+    box-shadow:var(--sh-card);
     transition:background .18s ease,border-color .18s ease,transform .12s ease;
   }
   .card:active{transform:scale(.987)}
   .card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-  @media (hover:hover){.card:hover{background:#ffffff;border-color:#d9c48f;box-shadow:0 2px 4px rgba(17,24,39,.05),0 12px 24px -16px rgba(17,24,39,.26)}}
+  @media (hover:hover){.card:hover{background:#ffffff;border-color:#D4AF37;box-shadow:0 2px 4px rgba(11,31,58,.05),0 14px 28px -16px rgba(11,31,58,.28)}}
   .ic{
     flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;line-height:1;
-    background:linear-gradient(180deg,#fff9ea,#fff1d3);
-    border:1px solid #efdfb6;
+    background:linear-gradient(180deg,#FFFBEF,#FFF1D3);
+    border:1px solid #EBD9A8;
   }
   .tx{flex:1 1 auto;min-width:0}
-  .tt{display:block;font-size:15px;font-weight:700;line-height:1.34;letter-spacing:-.018em;color:#111827}
+  .tt{display:block;font-size:15px;font-weight:700;line-height:1.34;letter-spacing:-.018em;color:#0F1B2D}
   .ss{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--text-dim)}
-  .card.vid .ic{background:linear-gradient(180deg,#fff4f4,#ffe9e9);border-color:#f6d2d2}
+  .card.vid .ic{background:linear-gradient(180deg,#FFF8F4,#FFEDE3);border-color:#F3D6C2}
   .sub-link{
     display:inline-flex;align-items:center;gap:5px;margin:11px 0 0 55px;
     font-size:12.5px;color:var(--gold-soft);text-decoration:none;
@@ -388,13 +436,13 @@
   /* ── contact ──────────────────────────── */
   .contact{
     margin-top:32px;padding:18px 15px 15px;border-radius:18px;scroll-margin-top:64px;
-    border:1px solid #e8d8b2;
-    background:linear-gradient(180deg,#ffffff 0%,#fffcf5 100%);
-    box-shadow:0 1px 2px rgba(17,24,39,.04),0 14px 30px -22px rgba(17,24,39,.30);
+    border:1px solid var(--line-gold);
+    background:linear-gradient(180deg,#ffffff 0%,#FFFCF4 100%);
+    box-shadow:var(--sh-lux);
   }
   .contact h2{
     margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:16.5px;font-weight:700;letter-spacing:-.01em;
-    display:flex;align-items:center;gap:8px;color:#111827;
+    display:flex;align-items:center;gap:8px;color:#0B1F3A;
   }
   .contact h2 svg{width:17px;height:17px;stroke:var(--gold-soft);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .contact p{margin:7px 0 14px;font-size:12.8px;color:var(--text-dim);line-height:1.6}
@@ -405,16 +453,16 @@
     display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 8px;
     border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
     text-decoration:none;cursor:pointer;
-    background:#ffffff;border:1px solid #d5dae2;color:#1f2937;
-    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    background:#ffffff;border:1px solid #DCE0E8;color:#1F2A3D;
+    box-shadow:0 1px 2px rgba(11,31,58,.04);
   }
-  .act.primary{background:linear-gradient(180deg,#ebcb7c,#c99a3c);color:#2a1e05;border-color:#c9a45c;font-weight:700}
+  .act.primary{background:linear-gradient(180deg,#F5D77F,#D4AF37);color:#0B1F3A;border-color:#B8860B;font-weight:700}
   .act:active{transform:scale(.98)}
   .act:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
   .act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .act.kakao{background:#fee500;color:#191919;border-color:#e6ce00;font-weight:800;box-shadow:0 3px 14px -6px rgba(230,206,0,.55)}
+  .act.kakao{background:#FEE500;color:#191919;border-color:#E6CE00;font-weight:800;box-shadow:0 4px 14px -6px rgba(230,206,0,.60)}
   .act.kakao:active{transform:scale(.98)}
-  .act.room{background:linear-gradient(180deg,#2f6fe0 0%,#1d4ed8 100%);color:#ffffff;border-color:#1d4ed8;font-weight:800;box-shadow:0 4px 14px -6px rgba(29,78,216,.55)}
+  .act.room{background:linear-gradient(180deg,#1D4ED8 0%,#1E3A8A 100%);color:#ffffff;border-color:#1E3A8A;font-weight:800;box-shadow:0 6px 16px -6px rgba(30,58,138,.60)}
   .act.room:active{transform:scale(.98)}
   .act.wide{grid-column:1 / -1;min-height:54px;font-size:15px}
   .act.wide.slim{min-height:44px;font-size:13px;font-weight:600}
@@ -428,29 +476,29 @@
     margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:14.5px;font-weight:600;
     letter-spacing:.14em;color:var(--gold-soft);white-space:nowrap;
   }
-  .sec-title span{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--gold-dim),rgba(201,164,92,0))}
+  .sec-title span{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--gold-dim),rgba(212,175,55,0))}
   .block{margin-bottom:15px}
   .block h3{
     margin:0 0 8px;font-size:12px;font-weight:700;color:var(--gold-soft);
     letter-spacing:.05em;display:flex;align-items:center;gap:7px;
   }
-  .block h3::after{content:"";flex:1 1 auto;height:1px;background:#e6e9ee}
+  .block h3::after{content:"";flex:1 1 auto;height:1px;background:#EBE4D4}
   ul{list-style:none;margin:0;padding:0}
-  ul li{position:relative;padding:4px 0 4px 14px;font-size:13.8px;line-height:1.55;color:#374151;letter-spacing:-.012em}
-  ul li::before{content:"";position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:#c9a45c;opacity:.9}
+  ul li{position:relative;padding:4px 0 4px 14px;font-size:13.8px;line-height:1.55;color:#334155;letter-spacing:-.012em}
+  ul li::before{content:"";position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.95}
 
   /* ── footer ───────────────────────────── */
-  .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+  .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line-gold);text-align:center}
   .foot .who{font-size:12.5px;color:var(--text-dim);line-height:1.9}
-  .foot .who strong{color:#111827;font-weight:700}
+  .foot .who strong{color:#0B1F3A;font-weight:700}
   .foot .cc{margin:9px 0 0;font-size:11px;color:var(--text-faint);letter-spacing:.02em}
 
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
-    background:#12294d;border:1px solid var(--gold);color:#fff7e2;
+    background:#0B1F3A;border:1px solid var(--gold);color:#FFFDF5;
     padding:11px 18px;border-radius:18px;text-align:center;line-height:1.45;
     max-width:calc(100vw - 36px);font-size:13px;font-weight:600;
-    box-shadow:0 12px 30px -10px rgba(17,24,39,.45);
+    box-shadow:0 14px 32px -10px rgba(11,31,58,.55);
     opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:40;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -460,23 +508,24 @@
     order:1;flex:0 1 auto;min-width:0;margin:0;
     display:flex;align-items:baseline;gap:4px;white-space:nowrap;overflow:hidden;
     font-family:"Noto Serif KR",Batang,serif;line-height:1.2;letter-spacing:.01em;
-    color:#12294d;
+    color:#0B1F3A;
   }
   h1.brand .b1{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--gold-soft)}
-  h1.brand .b2{font-size:17px;font-weight:700;letter-spacing:.01em;color:#12294d}
+  h1.brand .b2{font-size:17px;font-weight:700;letter-spacing:.01em;color:#0B1F3A}
 
   /* ── 흐르는 홍보 배너 (뉴스 전광판) ───── */
   .ticker{
     display:flex;align-items:stretch;margin:18px -18px 0;overflow:hidden;
-    border-top:1px solid #ebd9ad;border-bottom:1px solid #ebd9ad;
-    background:linear-gradient(180deg,#fff8e6,#fffcf4);
+    border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);
+    background:linear-gradient(180deg,#FFFAEF,#FFFEFB);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
   }
   .tk-lb{
     flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:0 10px;
-    font-size:9.5px;font-weight:800;letter-spacing:.11em;color:#2a1e05;
-    background:linear-gradient(180deg,#edd291,#cfa24a);white-space:nowrap;
+    font-size:9.5px;font-weight:800;letter-spacing:.11em;color:#F5D77F;
+    background:linear-gradient(180deg,#16346F,#0B1F3A);white-space:nowrap;
   }
-  .tk-lb i{width:5px;height:5px;border-radius:50%;background:#b83227;animation:pulse 2.6s ease-out infinite}
+  .tk-lb i{width:5px;height:5px;border-radius:50%;background:#F5D77F;animation:pulse 2.6s ease-out infinite}
   .tk-vp{position:relative;flex:1 1 auto;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent)}
   .tk-track{display:flex;align-items:center;width:max-content;animation:tk 46s linear infinite;will-change:transform}
   .ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
@@ -484,40 +533,40 @@
   .tk-i{
     position:relative;display:inline-flex;align-items:center;
     padding:8px 22px 8px 0;white-space:nowrap;text-decoration:none;
-    font-size:12px;font-weight:600;letter-spacing:-.01em;color:#374151;
+    font-size:12px;font-weight:600;letter-spacing:-.01em;color:#334155;
   }
   .tk-i::after{
     content:"·";position:absolute;right:6px;top:50%;transform:translateY(-50%);
-    color:#c9a45c;font-weight:700;
+    color:var(--gold);font-weight:700;
   }
-  a.tk-i{color:#12294d}
+  a.tk-i{color:#0B1F3A}
   a.tk-i:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px;border-radius:4px}
 
   /* ── 방명록 · 문의 ────────────────────── */
   .gb-visit{
     display:inline-flex;align-items:center;gap:6px;margin:0 2px 11px;padding:5px 11px;border-radius:999px;
     font-size:11px;font-weight:600;letter-spacing:-.01em;color:var(--gold-soft);
-    background:#fff8e6;border:1px solid #e6d2a0;
+    background:#FFF9E6;border:1px solid var(--line-gold);
   }
   .gb-visit b{color:var(--gold-bright);font-variant-numeric:tabular-nums}
-  .gb-box{margin:0 0 2px;padding:14px 13px;border-radius:16px;background:#ffffff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 22px -20px rgba(17,24,39,.20)}
+  .gb-box{margin:0 0 2px;padding:14px 13px;border-radius:16px;background:#ffffff;border:1px solid var(--line);box-shadow:var(--sh-card)}
   .gb-row{display:flex;flex-direction:column;gap:10px}
   .gb-f{display:flex;flex-direction:column;gap:5px}
-  .gb-f label{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#374151}
+  .gb-f label{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#334155}
   .gb-f .req{color:#b42318;font-weight:700}
   .gb-f .opt{font-weight:500;color:var(--text-faint);font-size:10.5px}
   .gb-f input,.gb-f textarea{
     width:100%;padding:11px 12px;border-radius:11px;font-family:inherit;font-size:16px;line-height:1.5;
-    color:#111827;background:#ffffff;border:1px solid #cbd2dc;outline:none;
+    color:#0F1B2D;background:#ffffff;border:1px solid #CBD2DC;outline:none;
     transition:border-color .16s ease,box-shadow .16s ease;
   }
-  .gb-f input::placeholder,.gb-f textarea::placeholder{color:#6b7280}
-  .gb-f input:focus,.gb-f textarea:focus{border-color:#c9a45c;box-shadow:0 0 0 3px rgba(201,164,92,.20)}
+  .gb-f input::placeholder,.gb-f textarea::placeholder{color:#6B7280}
+  .gb-f input:focus,.gb-f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
   .gb-f textarea{min-height:96px;resize:vertical}
   .gb-f.invalid input,.gb-f.invalid textarea{border-color:#d94848;background:#fff5f5}
   .gb-agree{
     display:flex;align-items:flex-start;gap:8px;margin:13px 0 0;padding:10px 11px;border-radius:11px;cursor:pointer;
-    background:#f1fbf5;border:1px solid #bde5cc;
+    background:#F1FBF5;border:1px solid #BDE5CC;
   }
   .gb-agree input{
     -webkit-appearance:none;appearance:none;flex:0 0 auto;position:relative;cursor:pointer;
@@ -525,24 +574,24 @@
     border:1.6px solid #2e9e5b;background:#ffffff;
   }
   .gb-agree input:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
-  .gb-agree input:checked{background:#16a34a;border-color:#16a34a}
+  .gb-agree input:checked{background:#059669;border-color:#059669}
   .gb-agree input:checked::after{
     content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;
     border:solid #ffffff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg);
   }
-  .gb-agree span{font-size:11.5px;line-height:1.55;color:#374151}
+  .gb-agree span{font-size:11.5px;line-height:1.55;color:#334155}
   .gb-agree.invalid{border-color:#d94848;background:#fff5f5}
   .gb-err{margin:9px 0 0;font-size:11.5px;color:#b42318}
   .gb-send{
     display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;margin-top:11px;
-    border:0;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
-    background:linear-gradient(180deg,#ebcb7c,#c99a3c);color:#2a1e05;box-shadow:0 3px 14px -6px rgba(201,164,92,.75);
+    border:1px solid #1E3A8A;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#1D4ED8 0%,#1E3A8A 100%);color:#F5D77F;box-shadow:0 10px 22px -12px rgba(30,58,138,.70),inset 0 1px 0 rgba(245,215,127,.35);
   }
   .gb-send:active{transform:scale(.99)}
   .gb-send[disabled]{opacity:.6;cursor:default}
   .gb-send svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .gb-done{padding:15px 13px;border-radius:14px;text-align:center;background:#edfaf2;border:1px solid #a7e3be}
-  .gb-done b{display:block;font-size:14.5px;font-weight:700;color:#0b6b37}
+  .gb-done{padding:15px 13px;border-radius:14px;text-align:center;background:#ecfdf5;border:1px solid #A7E8CE}
+  .gb-done b{display:block;font-size:14.5px;font-weight:700;color:#065F46}
   .gb-done p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-dim)}
   .gb-direct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
   .gb-direct .act{min-height:44px;font-size:12.5px}
@@ -552,7 +601,7 @@
 
   /* ── 하단 저작권·개인정보·면책 ─────────── */
   .legal{margin-top:16px;padding:13px 12px;border-radius:14px;text-align:left;background:#ffffff;border:1px solid var(--line)}
-  .legal p{margin:0 0 8px;font-size:10.8px;line-height:1.7;color:#4b5563}
+  .legal p{margin:0 0 8px;font-size:10.8px;line-height:1.7;color:#475569}
   .legal p:last-child{margin-bottom:0}
   .legal b{color:var(--gold-soft);font-weight:700;margin-right:5px}
 
@@ -563,35 +612,35 @@
   /* ── 3D AI 가상 오피스 (메인 최상단 라이브 창) ─────── */
   .o3d{
     margin:9px 0 2px;border-radius:18px;overflow:hidden;
-    border:1px solid #e3d2a6;
+    border:1px solid #E0CA8E;
     background:#ffffff;
-    box-shadow:0 14px 34px -22px rgba(17,24,39,.30),0 1px 2px rgba(17,24,39,.05);
+    box-shadow:0 1px 2px rgba(11,31,58,.05),0 18px 38px -24px rgba(11,31,58,.36),0 6px 16px -12px rgba(212,175,55,.35);
   }
-  .o3d-top{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(180deg,#ffffff,#fffcf3);border-bottom:1px solid #f0e7d2}
+  .o3d-top{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(180deg,#ffffff,#FFFCF3);border-bottom:1px solid #F0E7D2}
   .o3d-live{
     display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
-    font-size:9.5px;font-weight:800;letter-spacing:.09em;color:#0b6b37;
-    background:#ecfaf1;border:1px solid #a7e3be;
+    font-size:9.5px;font-weight:800;letter-spacing:.09em;color:#065F46;
+    background:#ECFDF5;border:1px solid #A7E8CE;
     border-radius:999px;padding:3px 7px;
   }
-  .o3d-live i{width:5px;height:5px;border-radius:50%;background:#16a34a;animation:o3dpulse 2.2s infinite}
+  .o3d-live i{width:5px;height:5px;border-radius:50%;background:#10B981;animation:o3dpulse 2.2s infinite}
   @keyframes o3dpulse{0%,100%{opacity:1}50%{opacity:.3}}
   .o3d-top h2{
     margin:0;flex:1 1 auto;min-width:0;font-family:"Noto Serif KR",Batang,serif;font-size:14px;font-weight:700;
-    color:#111827;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    color:#0B1F3A;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .o3d-full{
     flex:0 0 auto;margin-left:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
-    font-size:10.5px;font-weight:800;color:#2a1e05;text-decoration:none;
-    background:linear-gradient(180deg,#ebcb7c,#c99a3c);border-radius:8px;padding:5px 8px;
-    box-shadow:0 2px 10px rgba(201,164,92,.35);
+    font-size:10.5px;font-weight:800;color:#0B1F3A;text-decoration:none;
+    background:linear-gradient(180deg,#F5D77F,#D4AF37);border-radius:8px;padding:5px 8px;
+    box-shadow:0 2px 10px rgba(212,175,55,.40);
   }
   .o3d-btn-mode{
     flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
-    font-size:10px;font-weight:700;color:#12294d;background:#f2f6fc;
-    border:1px solid #c4d3ea;border-radius:8px;padding:4px 7px;cursor:pointer;
+    font-size:10px;font-weight:700;color:#0B1F3A;background:#F2F6FC;
+    border:1px solid #C4D3EA;border-radius:8px;padding:4px 7px;cursor:pointer;
   }
-  .o3d-btn-mode.active{background:#12294d;color:#fff6de;border-color:#12294d}
+  .o3d-btn-mode.active{background:#0B1F3A;color:#F5D77F;border-color:#0B1F3A}
   .o3d-frame{position:relative;background:#efe3cd;line-height:0;overflow:hidden}
   .o3d-frame iframe{
     display:block;width:100%;border:0;pointer-events:none;
@@ -606,8 +655,8 @@
   .o3d-frame.interactive .o3d-touch-barrier{display:none}
   .o3d-hint-chip{
     display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
-    background:rgba(255,255,255,.95);border:1.2px solid #c9a45c;
-    color:#12294d;font-size:11.5px;font-weight:700;box-shadow:0 4px 12px rgba(17,24,39,.18);
+    background:rgba(255,255,255,.95);border:1.2px solid #D4AF37;
+    color:#0B1F3A;font-size:11.5px;font-weight:700;box-shadow:0 4px 12px rgba(11,31,58,.18);
   }
   .o3d-note{
     margin:0;padding:8px 12px 10px;text-align:center;
@@ -730,7 +779,7 @@
   <section class="about" aria-label="이기복 소개">
     <p class="role">지우티엔씨 대표 · AI 교육·저자</p>
     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
-    <p class="tagline">책 · 무료 AI 앱 · 3D 오피스 · 강의 · 영상</p>
+    <p class="tagline">📚 책 · 🧰 무료 AI 앱 · 🏢 3D 오피스 · 🎓 강의 · 🎬 영상</p>
     <p class="intro">AI를 처음 접하는 분도 그날 바로 써먹게.<br>제가 만든 책·무료 AI 앱·강의를 번호 순으로 모았습니다.</p>
   </section>
 
@@ -765,25 +814,25 @@
   </section>
 
   <section class="stats" aria-label="쇼룸 규모">
-    <div class="stat"><b>9</b><span>만든 것</span></div>
-    <div class="stat"><b>3</b><span>무료 AI 앱</span></div>
-    <div class="stat"><b>13</b><span>지은 책</span></div>
-    <div class="stat"><b>9</b><span>유튜브 채널</span></div>
+    <div class="stat"><b>9</b><span>✨ 만든 것</span></div>
+    <div class="stat"><b>3</b><span>🧰 무료 AI 앱</span></div>
+    <div class="stat"><b>13</b><span>📚 지은 책</span></div>
+    <div class="stat"><b>9</b><span>🎬 유튜브 채널</span></div>
   </section>
 
   
   <!-- ══════════ 강의 요청서 상단 배너 ══════════ -->
-  <section style="margin:18px 0 6px;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#fff6e0 100%);border:1.5px solid #e2c77e;text-align:center;box-shadow:0 10px 24px -18px rgba(17,24,39,.30);">
-    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#7d5f17;letter-spacing:.05em;">🏛️ 기관 · 복지관 · 문화센터 · 기업 출강</p>
-    <h3 style="margin:0 0 10px;font-family:'Noto Serif KR',Batang,serif;font-size:17px;font-weight:700;color:#111827;">이기복 교수의 AI 실전 강의 신청·요청서</h3>
+  <section style="margin:18px 0 6px;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#FFF8E1 100%);border:1.5px solid #D4AF37;text-align:center;box-shadow:0 1px 2px rgba(11,31,58,.05),0 16px 34px -20px rgba(11,31,58,.32),0 6px 16px -12px rgba(212,175,55,.45);">
+    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#7D5F17;letter-spacing:.05em;">🏛️ 기관 · 복지관 · 문화센터 · 기업 출강</p>
+    <h3 style="margin:0 0 10px;font-family:'Noto Serif KR',Batang,serif;font-size:17px;font-weight:700;color:#0B1F3A;">🎓 이기복 교수의 AI 실전 강의 신청·요청서</h3>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-      <a href="https://kiboklee.github.io/class/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#ebcb7c,#c99a3c);color:#2a1e05;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(201,164,92,.35);">
+      <a href="https://kiboklee.github.io/class/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#F5D77F,#D4AF37);color:#0B1F3A;border:1px solid #B8860B;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(212,175,55,.65);">
         📝 온라인 강의 요청서 작성하기 →
       </a>
-      <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fee500;color:#191919;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(230,206,0,.35);">
+      <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#FEE500;color:#191919;border:1px solid #E6CE00;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(230,206,0,.55);">
         💬 카카오톡 1:1 문의하기
       </a>
-      <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#2f6fe0,#1d4ed8);color:#ffffff;border:1.5px solid #1d4ed8;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(29,78,216,.30);">
+      <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#1D4ED8,#1E3A8A);color:#ffffff;border:1.5px solid #1E3A8A;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -6px rgba(30,58,138,.60);">
         👥 AI 실전·수익화 단골방
       </a>
     </div>
@@ -806,19 +855,19 @@
     <p class="sec-sub">1번이 가장 최근에 만든 것입니다. 누르면 바로 열립니다.</p>
 
     <div class="filters" role="group" aria-label="종류별로 보기">
-      <button class="filter" type="button" data-f="all" aria-pressed="true">전체<span class="n">9</span></button>
+      <button class="filter" type="button" data-f="all" aria-pressed="true">✨ 전체<span class="n">9</span></button>
       <button class="filter" type="button" data-f="app" aria-pressed="false">📱 앱<span class="n">3</span></button>
       <button class="filter" type="button" data-f="book" aria-pressed="false">📚 책<span class="n">3</span></button>
       <button class="filter" type="button" data-f="tool" aria-pressed="false">🧰 공간·도구<span class="n">3</span></button>
     </div>
 
     <ol class="timeline">
-      <li class="tl new rv" data-type="tool">
+      <li class="tl new feat rv" data-type="tool">
         <div class="tl-no"><b>1</b></div>
         <a class="tl-card" href="https://kiboklee.github.io/cafe-studio/" target="_blank" rel="noopener">
           <span class="tl-ico" aria-hidden="true">🎨</span>
           <span class="tl-tx">
-            <span class="tl-name">보따리 아뜨리에 스튜디오<span class="k k-tool">도구</span></span>
+            <span class="tl-name">보따리 아뜨리에 스튜디오<span class="k k-studio">✨ 무료 스튜디오</span></span>
             <span class="tl-desc">내 사진·스티커로 1분 카톡 엽서·이모티콘 만들기</span>
             <span class="tl-meta">무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만</span>
           </span>
@@ -859,7 +908,7 @@
           <span class="tl-tx">
             <span class="tl-name">《할머니의 비밀 정원》<span class="k k-book">책</span></span>
             <span class="tl-desc">사계절 기억 여행 · 컬러링북 2권</span>
-            <span class="tl-meta"><span class="sale">판매중</span> · 종이책 114쪽 · 도안 50장 · 13,900원</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 114쪽 · 도안 50장 · 13,900원</span>
           </span>
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
         </a>
@@ -872,7 +921,7 @@
           <span class="tl-tx">
             <span class="tl-name">《마음을 채우는 컬러링북》<span class="k k-book">책</span></span>
             <span class="tl-desc">시니어 컬러링북 1권 · 하루 한 장</span>
-            <span class="tl-meta"><span class="sale">판매중</span> · 종이책 A4 114쪽 · 도안 50장 · 13,900원</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 A4 114쪽 · 도안 50장 · 13,900원</span>
           </span>
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
         </a>
@@ -924,7 +973,7 @@
           <span class="tl-tx">
             <span class="tl-name">《나만의 AI 자동비서 만들기》<span class="k k-book">책</span></span>
             <span class="tl-desc">코딩 없이 업무 자동화 · 이기복·정종운 공저</span>
-            <span class="tl-meta"><span class="sale">판매중</span> · 예스24 전자책 · 10,000원</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 예스24 전자책 · 10,000원</span>
           </span>
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
         </a>
@@ -946,7 +995,7 @@
     <a class="hall" href="https://kiboklee.github.io/books/" target="_blank" rel="noopener">
       <span class="hall-ico" aria-hidden="true">🎁</span>
       <span class="hall-tx">
-        <b>이기복 작가의 책 전시관</b>
+        <b>✨ 이기복 작가의 책 전시관</b>
         <span>입체 표지 13종 · 미리보기 6쪽 맛보기 →</span>
       </span>
     </a>
@@ -956,7 +1005,7 @@
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/coloring.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《마음을 채우는 컬러링북》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《마음을 채우는 컬러링북》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">시니어 컬러링북 1권 · 종이책 A4 114쪽 · 도안 50 · 13,900원</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -964,7 +1013,7 @@
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/garden.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《할머니의 비밀 정원 · 사계절 기억 여행》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《할머니의 비밀 정원 · 사계절 기억 여행》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">컬러링북 2권 · 종이책 114쪽 · 도안 50 · 13,900원</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -972,7 +1021,7 @@
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b1f9fd1cfd9cdd996a77c75" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/snow.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《눈 오는 날, 할머니의 따뜻한 보따리》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《눈 오는 날, 할머니의 따뜻한 보따리》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">그림 동화 1권 · 종이책 B5 56쪽 · 14,900원</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -984,7 +1033,7 @@
       <a class="card bk" href="https://bookk.co.kr/bookStore/68da250efa38b5025cab6475" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/eunsol.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《은솔이의 수채화 동네》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《은솔이의 수채화 동네》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">어른을 위한 그림 동화 2권 · 전자책 7,000원 · 종이책은 준비 중</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -992,7 +1041,7 @@
       <a class="card bk" href="https://litt.ly/_leki97/sale/OodMrfL" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/agent2.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《AI 에이전트, 배우지 말고 부려라》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《AI 에이전트, 배우지 말고 부려라》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">AI 실전서 2편 · PDF 9,900원 · 이기복·정종운 공저 · 종이책 곧 출간</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1000,7 +1049,7 @@
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b2384199d7fdf0e1498949e" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/agent1.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《AI 에이전트 만들기》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《AI 에이전트 만들기》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">AI 실전서 1편 · 전자책 9,900원 · 이기복·정종운 공저 · 종이책 곧 출간</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1008,7 +1057,7 @@
       <a class="card bk" href="https://litt.ly/_leki97/sale/tIj2WYA" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/xmas.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《크리스마스 행복나라》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《크리스마스 행복나라》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">컬러링북 3권 · 도안 50 · PDF 9,900원 · 영문 종이책 $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1016,7 +1065,7 @@
       <a class="card bk" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/auto.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《나만의 AI 자동비서 만들기》<span class="bb b-sale">판매중</span></span>
+          <span class="tt">《나만의 AI 자동비서 만들기》<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">전자책 108쪽 · 이기복·정종운 공저 · 10,000원</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1028,7 +1077,7 @@
       <a class="card bk" href="https://www.amazon.com/dp/B0HW2Y1JFW" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-heart.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">Coloring Book to Fill the Heart<span class="bb b-sale">판매중</span></span>
+          <span class="tt">Coloring Book to Fill the Heart<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">《마음을 채우는 컬러링북》 영문판 · 아마존 종이책 116쪽 · $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1036,7 +1085,7 @@
       <a class="card bk" href="https://www.amazon.com/dp/B0HW34PSHK" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-garden.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">Grandma’s Secret Garden<span class="bb b-sale">판매중</span></span>
+          <span class="tt">Grandma’s Secret Garden<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">《할머니의 비밀 정원》 영문판 · 아마존 종이책 114쪽 · $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1044,7 +1093,7 @@
       <a class="card bk" href="https://www.amazon.com/dp/B0HWL2W5WQ" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-xmas.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">Christmas Happy Land<span class="bb b-sale">판매중</span></span>
+          <span class="tt">Christmas Happy Land<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">《크리스마스 행복나라》 영문판 · 아마존 종이책 114쪽 · $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1052,7 +1101,7 @@
       <a class="card bk" href="https://www.amazon.com/dp/B0HWQGVG12" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-cafe.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">The Prettiest Cafe in the World<span class="bb b-sale">판매중</span></span>
+          <span class="tt">The Prettiest Cafe in the World<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">컬러링북 4권 · 《세상에서 제일 예쁜 카페》 영문판 · 아마존 종이책·Kindle · $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1060,7 +1109,7 @@
       <a class="card bk" href="https://www.amazon.com/dp/B0HWQKJHYZ" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-agent.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">AI Agents: Don’t Learn Them, Command Them<span class="bb b-sale">판매중</span></span>
+          <span class="tt">AI Agents: Don’t Learn Them, Command Them<span class="bb b-sale">✨ 판매중</span></span>
           <span class="ss">《AI 에이전트, 배우지 말고 부려라》 영문판 · 아마존 Kindle · $9.99</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1072,7 +1121,7 @@
       <a class="card bk" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
         <span class="ic" aria-hidden="true">🚀</span>
         <span class="tx">
-          <span class="tt">《라이브핏 AI로 준비하는 나의 첫 판매》<span class="bb b-wip">원고 완성</span></span>
+          <span class="tt">《라이브핏 AI로 준비하는 나의 첫 판매》<span class="bb b-wip">🖋 원고 완성</span></span>
           <span class="ss">내 상품 첫 판매 5단계 실습 · 웹앱으로 먼저 공개</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
@@ -1175,7 +1224,7 @@
     </div>
 
     <a class="sub-link" href="https://youtube.com/shorts/_dxtJvRswYk" target="_blank" rel="noopener">
-      대표 쇼츠 영상 바로 보기
+      🎬 대표 쇼츠 영상 바로 보기
       <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
     </a>
     <p class="note">채널 이름과 주소는 유튜브에서 직접 확인한 값입니다.</p>
@@ -1286,7 +1335,7 @@
   </section>
 
   <section class="career" aria-labelledby="car-title">
-    <div class="sec-title"><h2 id="car-title">경력사항</h2><span></span></div>
+    <div class="sec-title"><h2 id="car-title">🏅 경력사항</h2><span></span></div>
 
     <div class="block">
       <h3>현)</h3>
