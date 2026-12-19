@@ -3572,14 +3572,24 @@
     });
   }
 
+  /* 연하장 4단계 가이드의 ‘📸 저장한 그림 불러오기’로 열었는지 기억 */
+  let photoFromGuide = false;
+  $('#photoInput').addEventListener('cancel', () => { photoFromGuide = false; });
   $('#photoInput').addEventListener('change', async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = '';
+    const fromGuide = photoFromGuide;
+    photoFromGuide = false;
     if (!f) return;
     toast('사진을 준비하고 있어요');
     const src = await downscale(f);
     if (!src) { toast('이 사진은 열 수 없어요. 다른 사진으로 해 보세요'); return; }
     addPhoto(src);
+    if (fromGuide) {
+      /* 그림을 올리면 스튜디오 캔버스(스티커 단계)로 자동 이동 */
+      gotoStep('2');
+      toast('저장한 그림을 불러왔어요 · 산타모자·복주머니·말풍선을 붙여 보세요');
+    }
   });
 
   /* 📸 내가 칠한 책 사진 → 배경 캔버스 (기기 안에서만 처리, 서버 업로드 없음, 3:4 비율에 자동으로 맞춤) */
@@ -3771,6 +3781,147 @@
     if (vip) { toast('이미 비밀코드로 열려 있어요 · 연하장 50선을 모두 쓸 수 있어요'); return; }
     openVipModal('');
   });
+  /* 4단계 가이드 ③ — 기존 내 사진 업로드 input을 그대로 실행하고, 올리면 스티커 단계로 이동 */
+  const xmasUploadBtn = $('#xmasUploadBtn');
+  if (xmasUploadBtn) xmasUploadBtn.addEventListener('click', () => {
+    const pin = $('#photoInput');
+    if (!pin) return;
+    photoFromGuide = true;
+    pin.click();
+  });
+
+  /* ══════════════════════ 🛒 맞춤 제작 주문받기 (1~10번 번호별 주문) ══════════════════════
+     카드의 [○번 주문하기]를 누르면 주문서에 번호·상품명·가격이 자동으로 적히고,
+     [📋 주문서 복사 + 카톡 1:1로 보내기]를 누르면 주문서가 클립보드에 복사되며 카톡 1:1 창이 새 탭으로 열린다. */
+  const XO_MENUS = [
+    { no: 1, name: '부모님 효도 엽서', desc: '사진·인사말', price: 5000 },
+    { no: 2, name: '시니어·친구 안부 엽서', desc: '큰 글씨', price: 5000 },
+    { no: 3, name: '아이·조카 크리스마스 엽서', desc: '귀여운 동화풍', price: 5000 },
+    { no: 4, name: '눈꽃 내리는 크리스마스 움직이는 카드', desc: 'GIF/영상', price: 10000 },
+    { no: 5, name: '반짝이 2027 정미년(붉은 양) 새해 카드', desc: 'GIF/영상', price: 10000 },
+    { no: 6, name: '설날 복주머니·떡국 움직이는 카드', desc: 'GIF/영상', price: 10000 },
+    { no: 7, name: '부모님 감동 3D AI 영상 연하장', desc: '5~10초', price: 19900 },
+    { no: 8, name: '아이·가족 이름 넣은 산타 3D 영상', desc: '5~10초', price: 19900 },
+    { no: 9, name: '우리 가게 단골용 설·새해 로고 카드 3장', desc: '이미지 3장', price: 29000 },
+    { no: 10, name: '소상공인·거래처 풀 패키지', desc: '이미지 3장 + 영상 1편', price: 39000 }
+  ];
+  const XO_MOODS = ['따뜻한 수채화', '화려한 골드', '전통 한옥', '귀여운 동화풍', '깔끔한 로고'];
+  let xoNo = 0;   /* 고른 번호 (0 = 아직 안 고름) */
+
+  function xoItem(no) { return XO_MENUS.find((m) => m.no === Number(no)) || null; }
+  function xoPrice(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+
+  function buildXorder() {
+    const menu = $('#xoMenu');
+    if (menu) {
+      menu.innerHTML = XO_MENUS.map((m) =>
+        '<div class="xo-card" data-xo="' + m.no + '">' +
+          '<div class="xo-card-top">' +
+            '<span class="xo-no" aria-hidden="true">' + m.no + '</span>' +
+            '<span class="xo-name">' + xmasEsc(m.name) + '</span>' +
+          '</div>' +
+          '<div class="xo-card-bot">' +
+            '<span class="xo-desc">' + xmasEsc(m.desc) + '</span>' +
+            '<span class="xo-price">' + xoPrice(m.price) + '</span>' +
+          '</div>' +
+          '<button class="xo-pick" type="button" data-xo-pick="' + m.no + '" aria-pressed="false">' + m.no + '번 주문하기</button>' +
+        '</div>'
+      ).join('');
+    }
+    const sel = $('#xoSelect');
+    if (sel) {
+      sel.innerHTML = '<option value="0">— 위 1~10번 카드에서 골라 주세요 —</option>' +
+        XO_MENUS.map((m) => '<option value="' + m.no + '">' + m.no + '번 · ' + xmasEsc(m.name) + ' — ' + xoPrice(m.price) + '</option>').join('');
+    }
+    const chips = $('#xoMoodChips');
+    if (chips) {
+      chips.innerHTML = XO_MOODS.map((t) =>
+        '<button class="xo-chip" type="button" data-xo-mood="' + xmasEsc(t) + '">' + xmasEsc(t) + '</button>'
+      ).join('');
+    }
+    syncXorder(false);
+  }
+
+  function syncXorder(scroll) {
+    const m = xoItem(xoNo);
+    $$('#xoMenu .xo-card').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.xo) === xoNo));
+    $$('#xoMenu .xo-pick').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.xoPick) === xoNo ? 'true' : 'false'));
+    const sel = $('#xoSelect');
+    if (sel && Number(sel.value) !== xoNo) sel.value = String(xoNo || 0);
+    const picked = $('#xoPicked');
+    if (picked) {
+      picked.innerHTML = m
+        ? '✅ 선택한 메뉴: <b>' + m.no + '번 · ' + xmasEsc(m.name) + '</b> (' + xmasEsc(m.desc) + ') · <b>' + xoPrice(m.price) + '</b>'
+        : '아직 고른 메뉴가 없어요. 위에서 번호를 눌러 주세요.';
+    }
+    if (scroll) {
+      const form = $('#xoForm');
+      if (form) {
+        form.classList.remove('is-flash');
+        void form.offsetWidth;
+        form.classList.add('is-flash');
+        /* 폰에서는 그림(무대)이 위에 붙어 있으므로, 주문서 첫 칸이 무대 바로 아래에 오도록 내린다 */
+        const wide = window.matchMedia('(min-width:760px)').matches;
+        const stageWrap = $('#stageWrap');
+        const offset = (!wide && stageWrap) ? (stageWrap.getBoundingClientRect().bottom + 10) : 12;
+        const y = form.getBoundingClientRect().top + window.scrollY - offset;
+        try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      }
+    }
+  }
+
+  function xoOrderText() {
+    const m = xoItem(xoNo);
+    const to = (($('#xoTo') && $('#xoTo').value) || '').trim();
+    const msg = (($('#xoMsg') && $('#xoMsg').value) || '').trim();
+    const mood = (($('#xoMood') && $('#xoMood').value) || '').trim();
+    const head = m
+      ? '[보따리 아뜨리에 맞춤 주문 #' + m.no + '번]'
+      : '[보따리 아뜨리에 맞춤 연하장 주문]';
+    return [
+      head,
+      '· 메뉴: ' + (m ? m.no + '번 · ' + m.name + ' (' + m.desc + ') — ' + xoPrice(m.price) : '상담 후 결정'),
+      '· 받는 분: ' + (to || '미정'),
+      '· 인사말·이름/상호: ' + (msg || '미정'),
+      '· 원하는 느낌: ' + (mood || '미정')
+    ].join('\n');
+  }
+
+  const xoMenuEl = $('#xoMenu');
+  if (xoMenuEl) xoMenuEl.addEventListener('click', (ev) => {
+    const card = ev.target.closest('.xo-card');
+    if (!card) return;
+    xoNo = Number(card.dataset.xo) || 0;
+    syncXorder(true);
+  });
+  const xoSelectEl = $('#xoSelect');
+  if (xoSelectEl) xoSelectEl.addEventListener('change', () => {
+    xoNo = Number(xoSelectEl.value) || 0;
+    syncXorder(false);
+  });
+  const xoMoodChips = $('#xoMoodChips');
+  if (xoMoodChips) xoMoodChips.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-xo-mood]');
+    if (!b) return;
+    const inp = $('#xoMood');
+    if (inp) inp.value = b.dataset.xoMood;
+    $$('#xoMoodChips .xo-chip').forEach((el) => el.classList.toggle('is-on', el === b));
+  });
+  const xoMoodEl = $('#xoMood');
+  if (xoMoodEl) xoMoodEl.addEventListener('input', () => {
+    $$('#xoMoodChips .xo-chip').forEach((el) => el.classList.toggle('is-on', el.dataset.xoMood === xoMoodEl.value.trim()));
+  });
+  const xoSubmitEl = $('#xoSubmit');
+  if (xoSubmitEl) xoSubmitEl.addEventListener('click', () => {
+    /* 앵커 기본 동작이 카톡 1:1 채팅방을 새 탭으로 연다 — 클립보드 복사는 그 자리에서 함께 실행 */
+    const text = xoOrderText();
+    copyToClipboard(text, (ok) => {
+      toast(ok
+        ? '복사됐어요! 열린 카톡방에 붙여넣기 해서 보내 주세요.'
+        : '복사가 막혔어요 · 열린 카톡방에 주문 내용을 직접 적어 보내 주세요');
+    });
+  });
 
   /* ══════════════════════ 시작 ══════════════════════ */
   async function init() {
@@ -3781,6 +3932,7 @@
     buildFormatRow();
     buildCatRow();
     buildStickerGrid();
+    buildXorder();
     buildTagStyleChips();
     buildTagChips();
     buildPhraseChips();

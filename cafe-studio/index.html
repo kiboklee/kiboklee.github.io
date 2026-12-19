@@ -214,6 +214,51 @@
       <!-- STEP 5 · 🎄 크리스마스·2027 연하장 -->
       <div class="pane" data-pane="5" id="xmasPane" hidden>
         <h2>🎄 크리스마스·2027 연하장 50선</h2>
+
+        <!-- 4단계 따라 하기 가이드 & AI 그림 사이트 바로가기 -->
+        <section class="xguide" id="xguide" aria-label="연하장 만드는 4단계 따라 하기">
+          <div class="xg-head">
+            <span class="xg-badge">따라 하기</span>
+            <h3>4단계면 끝! AI 연하장 만들기</h3>
+          </div>
+          <ol class="xg-steps">
+            <li class="xg-step">
+              <span class="xg-num" aria-hidden="true">1</span>
+              <div class="xg-body">
+                <strong class="xg-title">그림 명령어 복사</strong>
+                <p>아래 카드에서 <span class="xg-key">🎨 프롬프트 복사</span> 버튼을 누르세요.</p>
+              </div>
+            </li>
+            <li class="xg-step">
+              <span class="xg-num" aria-hidden="true">2</span>
+              <div class="xg-body">
+                <strong class="xg-title">AI 그림 사이트 바로 열기</strong>
+                <div class="xg-links">
+                  <a class="xg-link gpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="xg-ico" aria-hidden="true">💬</span><span>챗GPT 열기</span></a>
+                  <a class="xg-link gem" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="xg-ico" aria-hidden="true">✨</span><span>제미나이 열기</span></a>
+                  <a class="xg-link bing" href="https://www.bing.com/images/create" target="_blank" rel="noopener"><span class="xg-ico" aria-hidden="true">🖼️</span><span>빙 이미지<small>(무료)</small></span></a>
+                </div>
+                <p>열린 채팅창에 <b>붙여넣기 → 전송</b>하면 10초 만에 그림이 나와요! 그림을 <b>길게 눌러 [이미지 저장]</b>(폰 갤러리에 저장) 하세요.</p>
+              </div>
+            </li>
+            <li class="xg-step">
+              <span class="xg-num" aria-hidden="true">3</span>
+              <div class="xg-body">
+                <strong class="xg-title">저장한 그림 불러와서 꾸미기</strong>
+                <button class="xg-upload" id="xmasUploadBtn" type="button">📸 저장한 그림 불러오기</button>
+                <p>폰 갤러리에서 방금 저장한 그림을 고르면 스튜디오 그림 위에 바로 올라와요.</p>
+              </div>
+            </li>
+            <li class="xg-step">
+              <span class="xg-num" aria-hidden="true">4</span>
+              <div class="xg-body">
+                <strong class="xg-title">스티커·인사말 붙이고 저장</strong>
+                <p>산타모자·복주머니·말풍선을 붙인 뒤 <b>[저장]</b> 탭에서 <span class="xg-key">💌 예쁜 엽서</span>를 고르고 <b>📸 이미지로 저장하기</b> → 카톡에 보내세요!</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
         <p class="hint">대상별 <b>완성 인사말</b>과 <b>AI 그림 프롬프트</b>를 원터치로 복사해요. <b>무료 맛보기 10선</b>(주제마다 2개)은 누구나, <b>전체 50선</b>은 PDF 첫 장의 비밀코드를 넣으면 이 스튜디오에서 바로 열려요. 크리스마스(12/25) · 2027 정미년 새해(1/1) · 설날(2027년 2월 6일)까지 두고두고 쓰세요.</p>
 
         <div class="xmas-prog" id="xmasProg">
@@ -223,6 +268,41 @@
 
         <div class="xmas-tabs" id="xmasTabs" role="tablist" aria-label="연하장 대상 주제"></div>
         <div class="xmas-list" id="xmasList"></div>
+
+        <!-- 🛒 맞춤 제작 주문받기 (1~10번 번호별 주문) -->
+        <section class="xorder" id="xorder" aria-labelledby="xorderTitle">
+          <div class="xo-head">
+            <span class="xo-badge">주문 받기</span>
+            <h3 id="xorderTitle">🛒 맞춤 제작 주문받기</h3>
+            <p class="xo-lead">원하는 번호를 누르면 아래 주문서에 <b>번호·상품명·가격</b>이 자동으로 적혀요. 받는 분과 인사말만 적고 <b>카톡 1:1</b>로 보내면 돼요.</p>
+          </div>
+
+          <div class="xo-menu" id="xoMenu" role="group" aria-label="1~10번 맞춤 연하장 주문 메뉴"></div>
+
+          <div class="xo-form" id="xoForm">
+            <h4>📝 주문서 쓰기</h4>
+            <label class="xo-field">
+              <span>선택한 메뉴 <em>(위 1~10번 카드를 누르면 자동으로 정해져요)</em></span>
+              <select id="xoSelect"></select>
+            </label>
+            <label class="xo-field">
+              <span>받는 분</span>
+              <input id="xoTo" type="text" maxlength="30" placeholder="예: 부모님 · 거래처" autocomplete="off">
+            </label>
+            <label class="xo-field">
+              <span>넣고 싶은 인사말 · 이름/상호</span>
+              <input id="xoMsg" type="text" maxlength="60" placeholder="예: 사랑하는 부모님, 새해 복 많이 받으세요" autocomplete="off">
+            </label>
+            <label class="xo-field">
+              <span>원하는 느낌</span>
+              <input id="xoMood" type="text" maxlength="40" placeholder="예: 따뜻한 수채화 / 화려한 골드 / 전통 한옥" autocomplete="off">
+            </label>
+            <div class="xo-moodchips" id="xoMoodChips" role="group" aria-label="원하는 느낌 빠른 선택"></div>
+            <p class="xo-picked" id="xoPicked">아직 고른 메뉴가 없어요. 위에서 번호를 눌러 주세요.</p>
+            <a class="xo-submit" id="xoSubmit" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">📋 주문서 복사 + 카톡 1:1로 보내기</a>
+            <p class="xo-note">버튼을 누르면 주문서가 복사되고 카카오톡 1:1 채팅방이 새 창으로 열려요. 열린 채팅방에 <b>붙여넣기 → 전송</b>만 하면 돼요.</p>
+          </div>
+        </section>
 
         <div class="xmas-cta" id="xmasCta">
           <h3>🔓 전체 50선 · 주제별 10선 모두 받기</h3>
