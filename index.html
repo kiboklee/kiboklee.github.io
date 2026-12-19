@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이기복의 AI 실전교실 | 공개 쇼룸 · 책 · 무료 AI 앱 · 강의</title>
-<meta name="description" content="이기복의 AI 실전교실(지우티엔씨 대표 이기복) 공개 쇼룸. 번호 순으로 보는 시니어 컬러링북·라이브핏 AI·공공조달관리사 무료 웹앱 3종, 보따리 아뜨리에 스튜디오, 지은 책 10권(판매 4권), 3D AI 가상 오피스, AI 실전 강의, 유튜브 9채널, 방명록·강의 문의.">
+<meta name="description" content="이기복의 AI 실전교실(지우티엔씨 대표 이기복) 공개 쇼룸. 번호 순으로 보는 시니어 컬러링북·라이브핏 AI·공공조달관리사 무료 웹앱 3종, 보따리 아뜨리에 스튜디오, 지은 책 13권(종이책 3·전자책 5·영문판 5), 3D AI 가상 오피스, AI 실전 강의, 유튜브 9채널, 방명록·강의 문의.">
 <meta name="author" content="이기복">
 <meta name="theme-color" content="#0A1729">
 <link rel="canonical" href="https://kiboklee.github.io/">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이기복의 AI 실전교실">
 <meta property="og:title" content="이기복의 AI 실전교실 — 책 · 무료 AI 앱 · 강의">
-<meta property="og:description" content="번호 순으로 보는 쇼룸. 무료 AI 앱 3종 · 보따리 아뜨리에 스튜디오 · 책 10권(판매 4권) · 3D 가상 오피스 · AI 실전 강의 · 유튜브 9채널 · 방명록.">
+<meta property="og:description" content="번호 순으로 보는 쇼룸. 무료 AI 앱 3종 · 보따리 아뜨리에 스튜디오 · 책 13권(종이책·전자책·영문판) · 3D 가상 오피스 · AI 실전 강의 · 유튜브 9채널 · 방명록.">
 <meta property="og:url" content="https://kiboklee.github.io/">
 <meta property="og:image" content="https://kiboklee.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="이기복 · AI 실전 교육 공개 쇼룸">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이기복의 AI 실전교실">
-<meta name="twitter:description" content="무료 AI 웹앱 3종 · 보따리 아뜨리에 스튜디오 · 책 10권(판매 4권) · 3D 가상 오피스 · 강의 · 유튜브 9채널 · 방명록">
+<meta name="twitter:description" content="무료 AI 웹앱 3종 · 보따리 아뜨리에 스튜디오 · 책 13권(종이책·전자책·영문판) · 3D 가상 오피스 · 강의 · 유튜브 9채널 · 방명록">
 <meta name="twitter:image" content="https://kiboklee.github.io/og-image.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -246,11 +246,6 @@
     background:linear-gradient(180deg,rgba(201,164,92,.19),rgba(201,164,92,.07));
     border:1px solid rgba(201,164,92,.30);
   }
-  .tl-cov{
-    flex:0 0 40px;width:40px;height:56px;object-fit:cover;border-radius:4px;
-    box-shadow:0 4px 10px -6px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.22);
-    background:#e6ddca;
-  }
   .tl-tx{flex:1 1 auto;min-width:0}
   .tl-name{display:block;font-size:14.8px;font-weight:700;line-height:1.32;letter-spacing:-.018em;color:#fbf8f1}
   .tl-desc{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--text-dim)}
@@ -279,6 +274,50 @@
   .b-wip{color:#c2d8f7;border-color:rgba(120,170,240,.30);background:rgba(120,170,240,.10)}
   .card.plain{cursor:default}
   .hb{font-size:12px;font-weight:700;color:var(--gold-soft);letter-spacing:0}
+
+  /* ── 입체 책 표지 썸네일 (두툼한 종이 두께 + 책등 + 그림자) ── */
+  .bc{
+    --t:5px;--bw:60px;--bh:82px;
+    position:relative;flex:0 0 auto;width:var(--bw);height:var(--bh);
+    margin:1px 6px 1px 1px;perspective:480px;
+  }
+  .bc::before{
+    content:"";position:absolute;left:8%;right:-5%;bottom:-5px;height:11px;border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0) 72%);filter:blur(2px);
+  }
+  .bc-in{
+    position:absolute;inset:0;display:block;transform-style:preserve-3d;
+    transform:rotateY(-24deg) rotateX(1.5deg);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .bc-front{
+    position:absolute;inset:0;display:block;overflow:hidden;border-radius:1px 4px 4px 1px;
+    transform:translateZ(var(--t));background:#e7dcc8;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  .bc-front img{display:block;width:100%;height:100%;object-fit:cover}
+  .bc-front::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(8,5,0,.36) 0,rgba(255,255,255,.17) 4.5%,rgba(255,255,255,0) 13%),
+      linear-gradient(180deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 22%,rgba(0,0,0,.09) 100%);
+  }
+  .bc-pages{
+    position:absolute;top:1.8%;left:100%;width:calc(var(--t)*2);height:96.4%;
+    transform-origin:0 50%;transform:translateZ(calc(var(--t)*-1)) rotateY(-90deg);
+    border-radius:0 2.5px 2.5px 0;
+    background:repeating-linear-gradient(90deg,#fffef9 0 1.4px,#ded0b6 1.4px 2.8px);
+    box-shadow:inset -1px 0 2px rgba(60,40,20,.4);
+  }
+  .bc-spine{
+    position:absolute;top:0;left:0;width:calc(var(--t)*2);height:100%;
+    transform-origin:0 50%;transform:translateZ(var(--t)) rotateY(90deg);
+    border-radius:1px 0 0 1px;background:linear-gradient(90deg,#241709,#705740 45%,#231609);
+  }
+  @media (hover:hover){
+    .card:hover .bc-in,.tl-card:hover .bc-in{transform:rotateY(-12deg) rotateX(1deg) translateY(-1px)}
+  }
+  .bc.tl{--t:3.5px;--bw:44px;--bh:60px;margin:0 4px 0 1px;perspective:340px}
 
   /* ── 책 전시관 버튼 ──────────────────── */
   .hall{
@@ -584,7 +623,12 @@
     .timeline::before{left:46px}
     .tl::before{left:43px}
     .tl-name{font-size:14.2px}
-    .tl-cov{flex-basis:36px;width:36px;height:50px}
+    .bc{--t:4.5px;--bw:56px;--bh:78px;margin-right:4px}
+    .bc.tl{--t:3px;--bw:38px;--bh:52px}
+  }
+  @media (max-width:330px){
+    .bc{--t:4px;--bw:50px;--bh:70px}
+    .bc.tl{--t:3px;--bw:36px;--bh:50px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -709,7 +753,7 @@
   <section class="stats" aria-label="쇼룸 규모">
     <div class="stat"><b>9</b><span>만든 것</span></div>
     <div class="stat"><b>3</b><span>무료 AI 앱</span></div>
-    <div class="stat"><b>10</b><span>지은 책</span></div>
+    <div class="stat"><b>13</b><span>지은 책</span></div>
     <div class="stat"><b>9</b><span>유튜브 채널</span></div>
   </section>
 
@@ -797,7 +841,7 @@
       <li class="tl rv" data-type="book">
         <div class="tl-no"><b>4</b></div>
         <a class="tl-card" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
-          <img class="tl-cov" src="assets/books/coloring-2.jpg" width="40" height="56" alt="《할머니의 비밀 정원》 표지" loading="lazy">
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/garden.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
           <span class="tl-tx">
             <span class="tl-name">《할머니의 비밀 정원》<span class="k k-book">책</span></span>
             <span class="tl-desc">사계절 기억 여행 · 컬러링북 2권</span>
@@ -810,7 +854,7 @@
       <li class="tl rv" data-type="book">
         <div class="tl-no"><b>5</b></div>
         <a class="tl-card" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
-          <img class="tl-cov" src="assets/books/coloring-1.jpg" width="40" height="56" alt="《마음을 채우는 컬러링북》 표지" loading="lazy">
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/coloring.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
           <span class="tl-tx">
             <span class="tl-name">《마음을 채우는 컬러링북》<span class="k k-book">책</span></span>
             <span class="tl-desc">시니어 컬러링북 1권 · 하루 한 장</span>
@@ -862,7 +906,7 @@
       <li class="tl rv" data-type="book">
         <div class="tl-no"><b>9</b></div>
         <a class="tl-card" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">📖</span>
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/auto.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
           <span class="tl-tx">
             <span class="tl-name">《나만의 AI 자동비서 만들기》<span class="k k-book">책</span></span>
             <span class="tl-desc">코딩 없이 업무 자동화 · 이기복·정종운 공저</span>
@@ -873,17 +917,17 @@
       </li>
     </ol>
 
-    <p class="note">1번이 가장 최근에 만든 것입니다. 새로 만든 것이 생기면 1번으로 올라옵니다. 책 열 권 전체와 출간 준비 중인 책은 아래 📚 책에서 보실 수 있습니다.</p>
+    <p class="note">1번이 가장 최근에 만든 것입니다. 새로 만든 것이 생기면 1번으로 올라옵니다. 책 13권 전체와 출간 준비 중인 책은 아래 📚 책에서 보실 수 있습니다.</p>
   </section>
 
   <!-- ══════════ 책 ══════════ -->
   <section class="sec" id="books" aria-labelledby="h-books">
     <div class="sec-head">
       <span class="sec-no">02</span>
-      <h2 id="h-books">📚 책 <span class="hb">10권</span></h2>
+      <h2 id="h-books">📚 책 <span class="hb">13권</span></h2>
       <span class="sec-cnt">확인 완료</span>
     </div>
-    <p class="sec-sub">지금 살 수 있는 책 4권, 출간 심사 중 2권, 준비 중 4권입니다. 살 수 있는 책은 누르면 바로 구매 페이지로 갑니다.</p>
+    <p class="sec-sub">종이책 3권 → 전자책·PDF 5권 → 해외 영문판 5권, 모두 13권입니다. 표지를 누르면 바로 구매 페이지로 갑니다.</p>
 
     <a class="hall" href="https://kiboklee.github.io/books/" target="_blank" rel="noopener">
       <span class="hall-ico" aria-hidden="true">🎁</span>
@@ -893,10 +937,10 @@
       </span>
     </a>
 
-    <div class="grp"><span>지금 살 수 있는 책 · 4권</span><i></i></div>
+    <div class="grp"><span>📕 종이책 · 부크크 · 3권</span><i></i></div>
     <div class="stack">
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
-        <span class="ic" aria-hidden="true">🎨</span>
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/coloring.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
           <span class="tt">《마음을 채우는 컬러링북》<span class="bb b-sale">판매중</span></span>
           <span class="ss">시니어 컬러링북 1권 · 종이책 A4 114쪽 · 도안 50 · 13,900원</span>
@@ -904,22 +948,59 @@
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
       </a>
       <a class="card bk" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
-        <span class="ic" aria-hidden="true">🌷</span>
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/garden.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
           <span class="tt">《할머니의 비밀 정원 · 사계절 기억 여행》<span class="bb b-sale">판매중</span></span>
           <span class="ss">컬러링북 2권 · 종이책 114쪽 · 도안 50 · 13,900원</span>
         </span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
       </a>
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">🌸</span>
+      <a class="card bk" href="https://bookk.co.kr/bookStore/6b1f9fd1cfd9cdd996a77c75" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/snow.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">《눈 오는 날, 할머니의 따뜻한 보따리》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">그림 동화 1권 · 종이책 B5 56쪽 · 14,900원</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+    </div>
+
+    <div class="grp"><span>📱 전자책 · PDF · 5권</span><i></i></div>
+    <div class="stack">
+      <a class="card bk" href="https://bookk.co.kr/bookStore/68da250efa38b5025cab6475" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/eunsol.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
           <span class="tt">《은솔이의 수채화 동네》<span class="bb b-sale">판매중</span></span>
-          <span class="ss">어른을 위한 그림 동화 2권 · 전자책 7,000원 · 종이책은 심사 중</span>
+          <span class="ss">어른을 위한 그림 동화 2권 · 전자책 7,000원 · 종이책은 준비 중</span>
         </span>
-      </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://litt.ly/_leki97/sale/OodMrfL" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/agent2.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">《AI 에이전트, 배우지 말고 부려라》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">AI 실전서 2편 · PDF 9,900원 · 이기복·정종운 공저 · 종이책 곧 출간</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://bookk.co.kr/bookStore/6b2384199d7fdf0e1498949e" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/agent1.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">《AI 에이전트 만들기》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">AI 실전서 1편 · 전자책 9,900원 · 이기복·정종운 공저 · 종이책 곧 출간</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://litt.ly/_leki97/sale/tIj2WYA" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/xmas.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">《크리스마스 행복나라》<span class="bb b-sale">판매중</span></span>
+          <span class="ss">컬러링북 3권 · 도안 50 · PDF 9,900원 · 영문 종이책 $9.99</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
       <a class="card bk" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
-        <span class="ic" aria-hidden="true">🤖</span>
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/auto.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
           <span class="tt">《나만의 AI 자동비서 만들기》<span class="bb b-sale">판매중</span></span>
           <span class="ss">전자책 108쪽 · 이기복·정종운 공저 · 10,000원</span>
@@ -928,47 +1009,52 @@
       </a>
     </div>
 
-    <div class="grp"><span>출간 심사 중 · 2권</span><i></i></div>
+    <div class="grp"><span>🌎 해외 영문판 · 아마존 · 5권</span><i></i></div>
     <div class="stack">
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">❄️</span>
+      <a class="card bk" href="https://www.amazon.com/dp/B0HW2Y1JFW" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-heart.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《눈 오는 날, 할머니의 따뜻한 보따리》<span class="bb b-rev">심사 중</span></span>
-          <span class="ss">그림 동화 1권 · B5 56쪽 · 종이책으로 출간 심사 중</span>
+          <span class="tt">Coloring Book to Fill the Heart<span class="bb b-sale">판매중</span></span>
+          <span class="ss">《마음을 채우는 컬러링북》 영문판 · 아마존 종이책 116쪽 · $9.99</span>
         </span>
-      </div>
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">🛠</span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://www.amazon.com/dp/B0HW34PSHK" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-garden.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《AI 에이전트 만들어 팝니다》<span class="bb b-rev">심사 중</span></span>
-          <span class="ss">AI 실전서 1편 · B5 146쪽 · 이기복·정종운 공저</span>
+          <span class="tt">Grandma’s Secret Garden<span class="bb b-sale">판매중</span></span>
+          <span class="ss">《할머니의 비밀 정원》 영문판 · 아마존 종이책 114쪽 · $9.99</span>
         </span>
-      </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://www.amazon.com/dp/B0HWL2W5WQ" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-xmas.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">Christmas Happy Land<span class="bb b-sale">판매중</span></span>
+          <span class="ss">《크리스마스 행복나라》 영문판 · 아마존 종이책 114쪽 · $9.99</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://www.amazon.com/dp/B0HWQGVG12" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-cafe.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">The Prettiest Cafe in the World<span class="bb b-sale">판매중</span></span>
+          <span class="ss">컬러링북 4권 · 《세상에서 제일 예쁜 카페》 영문판 · 아마존 종이책·Kindle · $9.99</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card bk" href="https://www.amazon.com/dp/B0HWQKJHYZ" target="_blank" rel="noopener">
+        <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/en-agent.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+        <span class="tx">
+          <span class="tt">AI Agents: Don’t Learn Them, Command Them<span class="bb b-sale">판매중</span></span>
+          <span class="ss">《AI 에이전트, 배우지 말고 부려라》 영문판 · 아마존 Kindle · $9.99</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
     </div>
 
-    <div class="grp"><span>출간 준비 중 · 4권</span><i></i></div>
+    <div class="grp"><span>⏳ 출간 준비 중 · 1권</span><i></i></div>
     <div class="stack">
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">💰</span>
-        <span class="tx">
-          <span class="tt">《내 대신 돈 버는 AI 에이전트》<span class="bb b-wip">출간 준비</span></span>
-          <span class="ss">AI 실전서 2편 · A5 222쪽 · 이기복·정종운 공저 · 표지·내지 완성</span>
-        </span>
-      </div>
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">🎄</span>
-        <span class="tx">
-          <span class="tt">《크리스마스 행복나라》<span class="bb b-wip">출간 준비</span></span>
-          <span class="ss">컬러링북 3권 · 도안 50 · B5 114쪽 · 영문판 Christmas Happy Land 함께 준비</span>
-        </span>
-      </div>
-      <div class="card bk plain">
-        <span class="ic" aria-hidden="true">📘</span>
-        <span class="tx">
-          <span class="tt">《AI 왕초보 탈출기》<span class="bb b-wip">교정 중</span></span>
-          <span class="ss">출판사 기획 · 176쪽 · 이기복·정종운 공저 · 교정본 전달 완료</span>
-        </span>
-      </div>
       <a class="card bk" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
         <span class="ic" aria-hidden="true">🚀</span>
         <span class="tx">
@@ -979,7 +1065,7 @@
       </a>
     </div>
 
-    <p class="note">심사를 통과하면 구매 링크를 달아 이 목록에 바로 올립니다. 책을 통째로 만들고 싶으시면 <a href="#contact" style="color:var(--gold-soft)">문의</a>로 원고만 보내 주세요.</p>
+    <p class="note">새 책이 출간되면 표지와 구매 링크를 달아 이 목록에 바로 올립니다. 책을 통째로 만들고 싶으시면 <a href="#contact" style="color:var(--gold-soft)">문의</a>로 원고만 보내 주세요.</p>
   </section>
 
   <!-- ══════════ 영상 ══════════ -->
