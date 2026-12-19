@@ -3647,18 +3647,93 @@
     inp.value = '';
   });
 
+  /* ══ 그림판(무대) 접기·자동 축소 ══
+     · 🎄 연하장 탭에서는 그림판을 완전히 접어 가이드·50선·주문서가 화면 전체를 쓴다.
+     · 배경·스티커·문구·저장 탭에서 폰으로 아래로 스크롤하면 그림판이 절반 높이로 쏙 작아지고,
+       맨 위로 올리면 다시 커진다(작아진 그림판 옆 ‘⤢ 펼치기’ 버튼으로 잠시 크게 볼 수도 있다). */
+  const stageWrapEl = $('#stageWrap');
+  const stagePeekBtn = $('#stagePeekBtn');
+  const stageReturnBtn = $('#stageReturnBtn');
+  let lastCanvasStep = '1';
+  let stagePinned = false;
+  let stageCompactRaf = 0;
+  let stageCompactTimer = 0;
+
+  function isWideView() { return window.matchMedia('(min-width:760px)').matches; }
+  function activeStepNo() { const on = $('.step.is-on'); return on ? on.dataset.step : '1'; }
+  function compactTriggerY() {
+    /* 그림판 윗변이 화면 맨 위에 붙는 스크롤 위치 */
+    return Math.max(48, (stageWrapEl ? stageWrapEl.offsetTop : 120) - 6);
+  }
+  function syncStageCompact() {
+    if (!stageWrapEl) return;
+    const inXmas = activeStepNo() === '5';
+    document.body.classList.toggle('is-xmas-step', inXmas);
+    if (isWideView() || inXmas) {
+      stageWrapEl.classList.remove('is-compact', 'is-pinned');
+      stagePinned = false;
+      if (stagePeekBtn) {
+        stagePeekBtn.setAttribute('aria-pressed', 'false');
+        stagePeekBtn.setAttribute('aria-label', '그림판 펼치기');
+        stagePeekBtn.textContent = '⤢ 펼치기';
+      }
+      return;
+    }
+    if (drag) return; /* 스티커를 끄는 중에는 모양을 바꾸지 않는다 */
+    const y = window.scrollY || window.pageYOffset || 0;
+    const trigger = compactTriggerY();
+    let compact = stageWrapEl.classList.contains('is-compact');
+    if (!compact && y > trigger) compact = true;
+    else if (compact && y < trigger - 36) { compact = false; stagePinned = false; }
+    stageWrapEl.classList.toggle('is-compact', compact);
+    stageWrapEl.classList.toggle('is-pinned', compact && stagePinned);
+    if (stagePeekBtn) {
+      stagePeekBtn.setAttribute('aria-pressed', stagePinned ? 'true' : 'false');
+      stagePeekBtn.setAttribute('aria-label', stagePinned ? '그림판 접기' : '그림판 펼치기');
+      stagePeekBtn.textContent = stagePinned ? '⤡ 접기' : '⤢ 펼치기';
+    }
+  }
+  function onStageScroll() {
+    if (stageCompactRaf) return;
+    stageCompactRaf = requestAnimationFrame(() => { stageCompactRaf = 0; syncStageCompact(); });
+  }
+  window.addEventListener('scroll', onStageScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    clearTimeout(stageCompactTimer);
+    stageCompactTimer = setTimeout(syncStageCompact, 80);
+  });
+  if (stagePeekBtn) stagePeekBtn.addEventListener('click', () => {
+    if (!stageWrapEl.classList.contains('is-compact')) return;
+    stagePinned = !stagePinned;
+    syncStageCompact();
+  });
+  if (stageReturnBtn) stageReturnBtn.addEventListener('click', () => {
+    gotoStep(lastCanvasStep || '2');
+  });
+
   /* 단계 */
   $('#steps').addEventListener('click', (ev) => {
     const b = ev.target.closest('.step');
     if (!b) return;
     const n = b.dataset.step;
+    if (n !== '5') lastCanvasStep = n;
     $$('.step').forEach((el) => el.classList.toggle('is-on', el.dataset.step === n));
     $$('.pane').forEach((p) => { p.hidden = p.dataset.pane !== n; });
     const panel = $('#panel');
-    const wide = window.matchMedia('(min-width:760px)').matches;
-    const y = panel.getBoundingClientRect().top + window.scrollY
-      - (wide ? 8 : $('.stage').offsetHeight + 6);
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    const wide = isWideView();
+    document.body.classList.toggle('is-xmas-step', n === '5');
+    if (n === '5') {
+      syncStageCompact();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, 0); }
+      return;
+    }
+    /* 폰에서는 이 탭을 누르면 아래로 내려가며 그림판이 절반 높이로 작아지므로 그 높이에 맞춰 자리를 잡는다 */
+    const stageH = wide ? 8 : (Math.min(window.innerHeight * 0.25, 280) + 12);
+    const y = panel.getBoundingClientRect().top + window.scrollY - stageH;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    syncStageCompact();
   });
 
   /* 문구 */
@@ -3860,10 +3935,15 @@
         form.classList.remove('is-flash');
         void form.offsetWidth;
         form.classList.add('is-flash');
-        /* 폰에서는 그림(무대)이 위에 붙어 있으므로, 주문서 첫 칸이 무대 바로 아래에 오도록 내린다 */
+        /* 폰에서는 그림(무대)이 위에 붙어 있으므로, 주문서 첫 칸이 무대(또는 연하장 탭의 ‘돌아가기’ 바) 바로 아래에 오도록 내린다 */
         const wide = window.matchMedia('(min-width:760px)').matches;
-        const stageWrap = $('#stageWrap');
-        const offset = (!wide && stageWrap) ? (stageWrap.getBoundingClientRect().bottom + 10) : 12;
+        let offset = 12;
+        if (!wide) {
+          const sr = $('#stageReturnBtn');
+          const sw = $('#stageWrap');
+          if (sw && sw.offsetHeight) offset = sw.getBoundingClientRect().bottom + 10;
+          else if (sr) offset = sr.getBoundingClientRect().bottom + 10;
+        }
         const y = form.getBoundingClientRect().top + window.scrollY - offset;
         try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
         catch (e) { window.scrollTo(0, Math.max(0, y)); }

@@ -148,6 +148,47 @@ h1{
   margin:0 -16px;padding:8px 16px 2px;
   background:var(--paper);
 }
+
+/* ── 그림판 접기(연하장 탭) · 스크롤 시 자동 축소 ───────────────────
+   · 🎄 연하장 탭에서는 그림판을 완전히 접어 4단계 가이드·연하장 50선·맞춤 주문서가 화면 전체를 쓴다.
+   · 배경·스티커·문구·저장 탭에서 폰으로 아래로 스크롤하면 그림판이 절반 높이로 쏙 작아진다.
+     (맨 위로 올리면 다시 커지고, 작아진 그림판 옆의 ‘⤢ 펼치기’ 버튼으로 잠시 크게 볼 수 있다) */
+.stage-return{
+  display:none;align-items:center;gap:8px;width:100%;min-height:50px;
+  margin:2px 0 10px;padding:0 14px;border-radius:14px;
+  border:1px solid var(--gold-soft);background:var(--card);color:var(--ink);
+  font-size:14px;font-weight:700;box-shadow:var(--shadow-s);text-align:left;
+}
+.stage-return .sr-go{margin-left:auto;font-size:22px;line-height:1;color:var(--gold)}
+.stage-return:active{transform:scale(.99)}
+body.is-xmas-step .stage-return{display:flex}
+body.is-xmas-step .stage{display:none}
+body.is-xmas-step .xmas-banner{display:none}
+body.is-xmas-step main{grid-template-columns:minmax(0,1fr)}
+body.is-xmas-step .panel{max-width:860px;margin:0 auto;width:100%}
+
+.stage-peek{
+  display:none;align-items:center;justify-content:center;gap:4px;
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;
+  min-height:44px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font-size:12px;font-weight:700;box-shadow:var(--shadow-s);white-space:nowrap;
+}
+.stage-peek:active{transform:translateY(-50%) scale(.96)}
+.stage-peek[aria-pressed="true"]{border-color:var(--gold);color:var(--ink)}
+
+@media (max-width:759.98px){
+  html{overflow-anchor:none}
+  .stage-return{position:sticky;top:0;z-index:7}
+  #stage{transition:height .24s cubic-bezier(.22,.7,.28,1),width .24s cubic-bezier(.22,.7,.28,1)}
+  .stage.is-compact .stage-peek{display:inline-flex}
+  .stage.is-compact:not(.is-pinned){padding:4px 16px 2px}
+  .stage.is-compact:not(.is-pinned) #stage{height:min(25vh,280px)}
+  .stage.is-compact:not(.is-pinned) #stage.is-square{height:auto;width:min(100%,25vh,280px)}
+  .stage.is-compact:not(.is-pinned) .stage-hint{display:none}
+  .stage.is-compact:not(.is-pinned)::after{bottom:-7px;height:7px;opacity:.65}
+  .stage.is-compact.is-pinned{padding:8px 16px 2px}
+}
 .stage::after{
   content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;
   background:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,0));

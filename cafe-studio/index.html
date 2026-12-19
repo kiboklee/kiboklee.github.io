@@ -38,10 +38,15 @@
   </nav>
 
   <main>
+    <button class="stage-return" id="stageReturnBtn" type="button" aria-label="내 그림판으로 돌아가기">
+      <span aria-hidden="true">🎨</span><span>내 그림판으로 돌아가기</span><span class="sr-go" aria-hidden="true">›</span>
+    </button>
+
     <section class="stage" id="stageWrap">
       <div class="mat">
         <canvas id="stage" width="1080" height="1440" aria-label="내가 만드는 카페 그림"></canvas>
       </div>
+      <button class="stage-peek" id="stagePeekBtn" type="button" aria-pressed="false" aria-label="그림판 펼치기">⤢ 펼치기</button>
       <p class="stage-hint" id="stageHint">빈 곳을 밀면 화면이 내려가고, 스티커를 끌면 자리를 옮겨요</p>
     </section>
 
