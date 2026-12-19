@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8EDDD">
-<title>내가 주인공인 카페 스튜디오</title>
-<meta name="description" content="책 《세상에서 제일 예쁜 카페》 그림 위에 내 사진과 가족 스티커, 관계 이름표를 얹어 엽서나 색칠 도안으로 저장하는 스튜디오.">
+<title>내가 주인공인 카페 스튜디오 · 크리스마스·2027 연하장 50선</title>
+<meta name="description" content="책 《세상에서 제일 예쁜 카페》 그림 위에 내 사진과 가족 스티커, 관계 이름표를 얹어 엽서나 색칠 도안으로 저장하고, 크리스마스·2027 새해 AI 연하장 인사말과 그림 프롬프트 50선을 원터치로 복사하는 스튜디오.">
 <link rel="icon" href="https://kiboklee.github.io/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,11 +20,21 @@
     <button class="ghost-btn" id="peekBtn" type="button">크게 보기</button>
   </header>
 
+  <button class="xmas-banner" id="xmasGoBtn" type="button" aria-label="크리스마스·2027 연하장 50선 열기">
+    <span class="xb-emoji" aria-hidden="true">🎄</span>
+    <span class="xb-text">
+      <b>크리스마스·2027 연하장 50선</b>
+      <span>대상별 완성 인사말 + AI 그림 프롬프트 · 원터치 복사</span>
+    </span>
+    <span class="xb-arrow" aria-hidden="true">›</span>
+  </button>
+
   <nav class="steps" id="steps" aria-label="만드는 순서">
     <button class="step is-on" type="button" data-step="1"><i>1</i><span>배경</span></button>
     <button class="step" type="button" data-step="2"><i>2</i><span>스티커</span></button>
     <button class="step" type="button" data-step="3"><i>3</i><span>문구</span></button>
     <button class="step" type="button" data-step="4"><i>4</i><span>저장</span></button>
+    <button class="step step-xmas" type="button" data-step="5"><i aria-hidden="true">🎄</i><span>연하장</span></button>
   </nav>
 
   <main>
@@ -86,7 +96,7 @@
       <!-- STEP 2 -->
       <div class="pane" data-pane="2" hidden>
         <h2>주인공 스티커와 내 사진</h2>
-        <p class="hint">탭에서 스티커를 골라 누르면 그림 위에 올라가요. <b>말풍선·도장</b> 탭에는 ‘감사해요·사랑해’ 같은 인사말 풍선과 낙관·하트 도장·우표가 들어 있어요. 올린 스티커를 누르면 아래 막대에서 크기·회전을 바꿀 수 있고, 그림 빈 곳을 누르면 선택이 풀려요.</p>
+        <p class="hint">탭에서 스티커를 골라 누르면 그림 위에 올라가요. <b>🎄 크리스마스·새해</b> 탭에는 산타 모자·트리·눈사람·복주머니·2027 정미년 뱃지와 ‘메리 크리스마스 · 새해 복 많이 받으세요’ 말풍선이, <b>말풍선·도장</b> 탭에는 ‘감사해요·사랑해’ 풍선과 낙관·하트 도장·우표가 들어 있어요. 올린 스티커를 누르면 아래 막대에서 크기·회전을 바꿀 수 있고, 그림 빈 곳을 누르면 선택이 풀려요.</p>
 
         <div class="upload-card">
           <div class="upload-head">
@@ -201,6 +211,32 @@
         <p class="fineprint">올린 사진과 만든 그림은 이 스튜디오 안에만 저장돼요. 밖으로 나가지 않아요.</p>
       </div>
 
+      <!-- STEP 5 · 🎄 크리스마스·2027 연하장 -->
+      <div class="pane" data-pane="5" id="xmasPane" hidden>
+        <h2>🎄 크리스마스·2027 연하장 50선</h2>
+        <p class="hint">대상별 <b>완성 인사말</b>과 <b>AI 그림 프롬프트</b>를 원터치로 복사해요. <b>무료 맛보기 10선</b>(주제마다 2개)은 누구나, <b>전체 50선</b>은 PDF 첫 장의 비밀코드를 넣으면 이 스튜디오에서 바로 열려요. 크리스마스(12/25) · 2027 정미년 새해(1/1) · 설날(2027년 2월 6일)까지 두고두고 쓰세요.</p>
+
+        <div class="xmas-prog" id="xmasProg">
+          <span class="xp-count" id="xmasCount">🎁 무료 <b>10</b> / 전체 <b>50</b>선</span>
+          <button class="xmas-open-btn" id="xmasOpenBtn" type="button">🔑 비밀코드로 전체 열기</button>
+        </div>
+
+        <div class="xmas-tabs" id="xmasTabs" role="tablist" aria-label="연하장 대상 주제"></div>
+        <div class="xmas-list" id="xmasList"></div>
+
+        <div class="xmas-cta" id="xmasCta">
+          <h3>🔓 전체 50선 · 주제별 10선 모두 받기</h3>
+          <p>『크리스마스 &amp; 2027 새해 AI 연하장 프롬프트 50선』 PDF에는 50개 인사말·프롬프트와 1분 따라 하기 가이드, QR 링크가 들어 있어요. PDF · 《세상에서 제일 예쁜 카페》 구매자에게는 <b>첫 장에 비밀코드</b>가 적혀 있어요.</p>
+          <div class="xmas-cta-btns">
+            <a class="xmas-link lil" href="https://litt.ly/_leki97" target="_blank" rel="noopener">🛒 리틀리에서 PDF · 이용권 보기</a>
+            <a class="xmas-link" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener">🛒 크티(ctee)에서 보기</a>
+            <a class="xmas-link kakao" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카카오톡 1:1 · 우리 가게 맞춤 연하장 제작 문의</a>
+          </div>
+        </div>
+
+        <p class="note">프롬프트에는 이미 ‘글자·숫자·로고 없음, 글 쓸 여백 비움’이 들어 있어요. AI 그림은 글자 없이 뽑고, 인사말은 따로 얹어야 한글이 깨지지 않아요.</p>
+      </div>
+
     </section>
   </main>
 
@@ -252,8 +288,8 @@
     <div class="sheet-in vip-modal" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
       <button class="vip-x" type="button" id="vipClose" aria-label="닫기">✕</button>
       <div class="vip-emblem" aria-hidden="true">🔑</div>
-      <h3 id="vipTitle">VIP 비밀코드로 전체 배경 열기</h3>
-      <p class="vip-lead">《세상에서 제일 예쁜 카페》 종이책 · 전자책 · 리틀리 이용권 구매자 전용 배경입니다. 책/PDF 첫 장의 비밀코드를 입력하면 30종 배경이 모두 열립니다!</p>
+      <h3 id="vipTitle">VIP 비밀코드로 전체 열기</h3>
+      <p class="vip-lead">《세상에서 제일 예쁜 카페》 종이책 · 전자책 · 리틀리 이용권 구매자, 그리고 《크리스마스 &amp; 2027 새해 AI 연하장 프롬프트 50선》 PDF 구매자 전용입니다. 책 · PDF 첫 장의 비밀코드를 입력하면 <b>배경 전체</b>와 <b>연하장 프롬프트 50선</b>이 모두 열립니다!</p>
       <label class="vip-field" for="vipCode">
         <span>비밀코드</span>
         <input id="vipCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="책 · PDF 첫 장의 비밀코드">
@@ -262,10 +298,11 @@
       <button class="vip-submit" id="vipApply" type="button">🔓 코드 넣고 전체 열기</button>
       <div class="vip-or"><span>아직 비밀코드가 없나요?</span></div>
       <div class="vip-buy">
-        <a class="vip-buy-btn lil" href="https://litt.ly/_leki97" target="_blank" rel="noopener">🛒 리틀리에서 이용권(2,900원) 받기</a>
+        <a class="vip-buy-btn lil" href="https://litt.ly/_leki97" target="_blank" rel="noopener">🛒 리틀리에서 이용권 · 연하장 PDF 받기</a>
+        <a class="vip-buy-btn book" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener">🛒 크티(ctee)에서 보기</a>
         <a class="vip-buy-btn book" href="https://kiboklee.github.io/" target="_blank" rel="noopener">📕 부크크 종이책 보기</a>
       </div>
-      <p class="vip-note">코드는 《세상에서 제일 예쁜 카페》 종이책 · 전자책 · PDF 첫 장에 적혀 있어요. 한 번 입력하면 이 기기에서는 계속 열려 있어요.</p>
+      <p class="vip-note">코드는 《세상에서 제일 예쁜 카페》 종이책 · 전자책 또는 《크리스마스 &amp; 2027 새해 AI 연하장 프롬프트 50선》 PDF 첫 장에 적혀 있어요. 한 번 입력하면 이 기기에서는 계속 열려 있어요.</p>
     </div>
   </div>
 
@@ -280,6 +317,7 @@
   </div>
 
 </div>
+<script src="xmas-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
