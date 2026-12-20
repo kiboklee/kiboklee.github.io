@@ -95,11 +95,6 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
 .sec-count{display:inline-block;margin-left:6px;vertical-align:3px;font:800 12px/1 var(--sans);color:var(--gold-d);
   background:#f7ecd9;border:1px solid #ead6b6;border-radius:99px;padding:4px 9px;letter-spacing:0}
 .sec-head p.sub-line{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
-.share .sec-head{text-align:center;border-bottom:0;padding-bottom:0}
-.share .sec-num{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-d);
-  padding:6px 13px;border-radius:99px;background:#fff8ea;border:1px solid var(--line2)}
-.share .sec-head h2{margin:10px 0 6px;font:700 clamp(22px,6vw,30px)/1.3 var(--serif)}
-.share .sec-head p{margin:0 auto;max-width:560px;font-size:14.5px;color:var(--muted);line-height:1.6}
 
 /* ── 부크크풍 서점 진열 (폰 2열 · 태블릿 3열 · PC 4열) ── */
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
@@ -167,6 +162,8 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
 .ttl.en{font-size:13.5px;letter-spacing:0;font-family:Georgia,'Noto Serif KR','Times New Roman',serif}
 .price{margin:5px 0 0;width:100%;font:800 15px/1.2 var(--sans);color:#211910;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl{display:inline-flex;align-items:center;margin-left:2px;padding:2px 5px;border-radius:99px;
+  background:#e3f4ec;border:1px solid #bfe0d0;color:#186149;font:800 9.5px/1.1 var(--sans);letter-spacing:-.02em;vertical-align:1px}
 .btns{display:flex;gap:5px;width:100%;margin-top:8px}
 .btn-pv,.btn-buy{flex:1 1 0;min-width:0;height:38px;padding:0 3px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
   border-radius:10px;font:800 12.5px/1 var(--sans);letter-spacing:-.03em;white-space:nowrap;cursor:pointer;
@@ -223,6 +220,8 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
 .buy .bi{font-size:16px}
 .buy .bp{font-size:14px;font-weight:700;opacity:.96;white-space:nowrap}
 .buy .bp i{font-style:normal;opacity:.8}
+.buy-tag{flex:none;padding:3px 6px;border-radius:99px;background:#fff;color:#0e5d6b;font:800 10px/1.15 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.buy-tip{margin:-4px 2px 2px;padding:0 3px;font-size:12px;line-height:1.45;color:var(--muted);word-break:keep-all}
 .buy.paper{background:linear-gradient(180deg,#8c5a2a,#6a421b)}
 .buy.ebook{background:linear-gradient(180deg,#23795a,#185a43)}
 .buy.pdf{background:linear-gradient(180deg,#15798a,#0e5d6b)}
@@ -235,27 +234,32 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
   font:800 14.5px/1 var(--sans);cursor:pointer;box-shadow:0 4px 10px -7px rgba(20,80,160,.55)}
 .bs-pv:active{transform:scale(.98);background:#eaf5ff}
 
-/* ── QR 공유 카드 ── */
-.share{margin-top:36px}
-.qr-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
-  padding:24px 16px 20px;text-align:center}
-@media(min-width:780px){.qr-card{max-width:600px;margin-left:auto;margin-right:auto;padding:28px 24px 24px}}
-.qr-main{display:flex;flex-direction:column;align-items:center}
-.qr-frame{display:block;width:min(64vw,236px);padding:10px;border-radius:18px;background:#fff;cursor:pointer;
+/* ── QR 공유 카드 (상단 컴팩트) ── */
+.share{margin-top:10px}
+.qr-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:12px 13px 10px;text-align:left}
+@media(min-width:780px){.qr-card{max-width:760px;margin-left:auto;margin-right:auto;padding:16px 22px 14px}}
+.qr-top{display:flex;align-items:center;gap:12px}
+.qr-frame{display:block;flex:none;width:96px;padding:5px;border-radius:13px;background:#fff;cursor:pointer;
   border:1.5px solid var(--line2);box-shadow:0 10px 22px -16px rgba(74,46,16,.5);transition:transform .15s}
+@media(min-width:780px){.qr-top>.qr-frame{width:112px;padding:6px}}
 .qr-frame:active{transform:scale(.98)}
 .qr-frame img{display:block;width:100%;height:auto;aspect-ratio:1/1}
-.qr-title{margin:13px 0 0;font:600 19.5px/1.4 var(--serif);color:#241a11}
-.qr-url{margin:4px 0 0;font-size:14.5px;font-weight:800;color:var(--gold-d);letter-spacing:.01em;word-break:break-all}
-.qr-hint{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
-.qr-sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:20px auto 0}
-.qr-mini{display:flex;flex-direction:column;align-items:center;padding:12px 8px 12px;border-radius:18px;
+.qr-copy{min-width:0;flex:1 1 auto}
+.qr-kicker{margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--gold-d)}
+.qr-title{margin:0;font:600 clamp(15.5px,4.5vw,20px)/1.3 var(--serif);color:#241a11;letter-spacing:-.01em;word-break:keep-all}
+.qr-url{margin:2px 0 0;font-size:clamp(12.5px,3.5vw,14px);font-weight:800;color:var(--gold-d);letter-spacing:.01em;word-break:break-all}
+.qr-hint{margin:4px 0 0;font-size:clamp(11px,3.1vw,13px);line-height:1.45;color:var(--muted);word-break:keep-all}
+.qr-guide{margin:8px 0 0;padding:7px 9px;border-radius:11px;border:1px solid #cfe8d3;background:#f0faf2;
+  font-size:clamp(11px,3.1vw,13px);font-weight:700;line-height:1.5;color:#1f5534;word-break:keep-all}
+.qr-guide b{color:#12472a;font-weight:800}
+.qr-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:480px;margin:8px 0 0}
+.qr-mini{display:flex;align-items:center;gap:7px;min-width:0;padding:4px 7px;border-radius:11px;
   background:#fffaf1;border:1px solid var(--line)}
 .qr-mini.room{background:linear-gradient(180deg,#fffdf8,#f9eedb)}
-.qr-mini .qr-frame{width:100%;max-width:148px;padding:7px;border-radius:14px;border-width:1px}
-.qr-mini-t{margin-top:9px;font-size:14px;font-weight:800;line-height:1.4;color:var(--ink);text-decoration:none;word-break:keep-all}
+.qr-mini .qr-frame{width:34px;padding:2px;border-radius:8px;border-width:1px;box-shadow:none}
+.qr-mini-t{min-width:0;font-size:11px;font-weight:800;line-height:1.3;color:var(--ink);text-decoration:none;word-break:keep-all}
 .qr-mini-t span{color:var(--gold-d)}
-.qr-tip{margin:16px auto 0;max-width:540px;font-size:13.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
 
 /* ── QR 크게 보기 (흰 화면) ── */
 .qrb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
@@ -342,6 +346,37 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
     <p class="hero-soon">📚 《제미나이 왕초보 탈출기》 출간 예정 · 크라운출판사</p>
   </section>
 
+  <section class="sec share" id="share" aria-labelledby="h-share">
+    <div class="qr-card">
+      <div class="qr-top">
+        <button class="qr-frame qr-zoom" type="button" data-qr="qr/books.svg" data-qr-title="📚 이기복 작가의 책 전시관" data-qr-url="https://kiboklee.github.io/books/" aria-label="책 전시관 QR 코드 크게 보기">
+          <img src="qr/books.svg" width="216" height="216" alt="이기복 작가의 책 전시관 QR 코드 — https://kiboklee.github.io/books/">
+        </button>
+        <div class="qr-copy">
+          <p class="qr-kicker">📷 스마트폰 카메라로 바로 열기</p>
+          <h2 class="qr-title" id="h-share">📚 이기복 작가의 책 전시관</h2>
+          <p class="qr-url">kiboklee.github.io/books/</p>
+          <p class="qr-hint">모임·강의장에서 스마트폰 카메라로 바로 찍어 보세요. QR을 누르면 크게 보여요.</p>
+        </div>
+      </div>
+      <p class="qr-guide">💡 PDF는 <b>[리틀리]</b> 버튼으로 회원가입·로그인 없이 바로 구매(카톡 자동 발송) / 종이책은 서점 로그인 필요</p>
+      <div class="qr-sub">
+        <div class="qr-mini">
+          <button class="qr-frame qr-zoom" type="button" data-qr="qr/kakao-1on1.svg" data-qr-title="💬 카톡 1:1 문의" data-qr-url="https://open.kakao.com/o/sTxg7QFi" aria-label="카톡 1:1 문의 QR 코드 크게 보기">
+            <img src="qr/kakao-1on1.svg" width="148" height="148" alt="카톡 1:1 문의 QR 코드" loading="lazy">
+          </button>
+          <a class="qr-mini-t" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카톡 1:1 문의 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="qr-mini room">
+          <button class="qr-frame qr-zoom" type="button" data-qr="qr/kakao-room.svg" data-qr-title="💬 이기복(벨라) AI 모임방" data-qr-url="https://open.kakao.com/o/pHZjVtKi" aria-label="이기복(벨라) AI 모임방 QR 코드 크게 보기">
+            <img src="qr/kakao-room.svg" width="148" height="148" alt="이기복(벨라) AI 모임방 QR 코드" loading="lazy">
+          </button>
+          <a class="qr-mini-t" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">💬 이기복(벨라) AI 모임방 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="sections">
       <section class="sec" id="paper" aria-labelledby="h-paper">
         <div class="sec-head">
@@ -363,7 +398,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
           <div class="meta-box">
             <span class="badge paper">종이책</span>
             <h3 class="ttl">마음을 채우는 컬러링북</h3>
-            <p class="price">13,900원</p>
+            <p class="price">13,900원 <span class="nl" title="리틀리 PDF · 회원가입·로그인 없이 바로 구매">로그인 없이</span></p>
             <div class="btns">
               <button class="btn-pv" type="button" data-pv="coloring" aria-haspopup="dialog" aria-controls="pv"><span aria-hidden="true">📖</span>미리보기</button>
               <button class="btn-buy" type="button" data-buy="coloring" aria-haspopup="dialog" aria-controls="bs"><span aria-hidden="true">🛒</span>구매처</button>
@@ -383,7 +418,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
           <div class="meta-box">
             <span class="badge paper">종이책</span>
             <h3 class="ttl">할머니의 비밀 정원</h3>
-            <p class="price">13,900원</p>
+            <p class="price">13,900원 <span class="nl" title="리틀리 PDF · 회원가입·로그인 없이 바로 구매">로그인 없이</span></p>
             <div class="btns">
               <button class="btn-pv" type="button" data-pv="garden" aria-haspopup="dialog" aria-controls="pv"><span aria-hidden="true">📖</span>미리보기</button>
               <button class="btn-buy" type="button" data-buy="garden" aria-haspopup="dialog" aria-controls="bs"><span aria-hidden="true">🛒</span>구매처</button>
@@ -403,7 +438,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
           <div class="meta-box">
             <span class="badge paper">종이책</span>
             <h3 class="ttl">눈 오는 날, 할머니의 따뜻한 보따리</h3>
-            <p class="price">14,900원</p>
+            <p class="price">14,900원 <span class="nl" title="리틀리 PDF · 회원가입·로그인 없이 바로 구매">로그인 없이</span></p>
             <div class="btns">
               <button class="btn-pv" type="button" data-pv="snow" aria-haspopup="dialog" aria-controls="pv"><span aria-hidden="true">📖</span>미리보기</button>
               <button class="btn-buy" type="button" data-buy="snow" aria-haspopup="dialog" aria-controls="bs"><span aria-hidden="true">🛒</span>구매처</button>
@@ -432,7 +467,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
           <div class="meta-box">
             <span class="badge ebook">전자책</span>
             <h3 class="ttl">은솔이의 수채화 동네</h3>
-            <p class="price">7,000원</p>
+            <p class="price">7,000원 <span class="nl" title="리틀리 PDF · 회원가입·로그인 없이 바로 구매">로그인 없이</span></p>
             <div class="btns">
               <button class="btn-pv" type="button" data-pv="eunsol" aria-haspopup="dialog" aria-controls="pv"><span aria-hidden="true">📖</span>미리보기</button>
               <button class="btn-buy" type="button" data-buy="eunsol" aria-haspopup="dialog" aria-controls="bs"><span aria-hidden="true">🛒</span>구매처</button>
@@ -492,7 +527,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
           <div class="meta-box">
             <span class="badge ebook">전자책</span>
             <h3 class="ttl">크리스마스 행복나라</h3>
-            <p class="price">9,900원</p>
+            <p class="price">9,900원 <span class="nl" title="리틀리 PDF · 회원가입·로그인 없이 바로 구매">로그인 없이</span></p>
             <div class="btns">
               <button class="btn-pv" type="button" data-pv="xmas" aria-haspopup="dialog" aria-controls="pv"><span aria-hidden="true">📖</span>미리보기</button>
               <button class="btn-buy" type="button" data-buy="xmas" aria-haspopup="dialog" aria-controls="bs"><span aria-hidden="true">🛒</span>구매처</button>
@@ -632,39 +667,6 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         </div>
       </section>
   </div>
-
-  <section class="sec share" id="share" aria-labelledby="h-share">
-    <div class="sec-head">
-      <span class="sec-num">QR · 함께 보기</span>
-      <h2 id="h-share">📷 스마트폰 카메라로 바로 열기</h2>
-      <p>모임·강의장에서 스마트폰 카메라를 QR에 비추면 바로 열려요. QR을 누르면 크게 띄울 수 있습니다.</p>
-    </div>
-    <div class="qr-card">
-      <div class="qr-main">
-        <button class="qr-frame qr-zoom" type="button" data-qr="qr/books.svg" data-qr-title="📚 이기복 작가의 책 전시관" data-qr-url="https://kiboklee.github.io/books/" aria-label="책 전시관 QR 코드 크게 보기">
-          <img src="qr/books.svg" width="216" height="216" alt="이기복 작가의 책 전시관 QR 코드 — https://kiboklee.github.io/books/">
-        </button>
-        <p class="qr-title">📚 이기복 작가의 책 전시관</p>
-        <p class="qr-url">kiboklee.github.io/books/</p>
-        <p class="qr-hint">모임·강의장에서 스마트폰 카메라로 바로 찍어 보세요.</p>
-      </div>
-      <div class="qr-sub">
-        <div class="qr-mini">
-          <button class="qr-frame qr-zoom" type="button" data-qr="qr/kakao-1on1.svg" data-qr-title="💬 카톡 1:1 문의" data-qr-url="https://open.kakao.com/o/sTxg7QFi" aria-label="카톡 1:1 문의 QR 코드 크게 보기">
-            <img src="qr/kakao-1on1.svg" width="148" height="148" alt="카톡 1:1 문의 QR 코드" loading="lazy">
-          </button>
-          <a class="qr-mini-t" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 카톡 1:1 문의 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="qr-mini room">
-          <button class="qr-frame qr-zoom" type="button" data-qr="qr/kakao-room.svg" data-qr-title="💬 이기복(벨라) AI 모임방" data-qr-url="https://open.kakao.com/o/pHZjVtKi" aria-label="이기복(벨라) AI 모임방 QR 코드 크게 보기">
-            <img src="qr/kakao-room.svg" width="148" height="148" alt="이기복(벨라) AI 모임방 QR 코드" loading="lazy">
-          </button>
-          <a class="qr-mini-t" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">💬 이기복(벨라) AI 모임방 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <p class="qr-tip">📷 QR을 눌러 크게 띄운 뒤, 다른 사람 스마트폰 카메라로 찍어도 돼요.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -694,8 +696,9 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
           <a class="buy paper" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📕</span>부크크 종이책</span><span class="bp">13,900원 <i aria-hidden="true">↗</i></span></a>
+          <p class="buy-tip">↩ 부크크 로그인 후 튕기면 이 화면에서 다시 눌러 주세요</p>
           <a class="buy ebook" href="https://bookk.co.kr/bookStore/6b1a97a0700eccdd83ed3e5f" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📱</span>부크크 전자책</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
-          <a class="buy pdf" href="https://litt.ly/_leki97/sale/OuYTrlR" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <a class="buy pdf" href="https://litt.ly/_leki97/sale/OuYTrlR" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF <span class="buy-tag">로그인 없이 구매</span></span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy pdf" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>크티</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy amazon" href="https://www.amazon.com/dp/B0HW2Y1JFW" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">🌎</span>아마존 영문판</span><span class="bp">$9.99 <i aria-hidden="true">↗</i></span></a>
         </div>
@@ -709,8 +712,9 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
           <a class="buy paper" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📕</span>부크크 종이책</span><span class="bp">13,900원 <i aria-hidden="true">↗</i></span></a>
+          <p class="buy-tip">↩ 부크크 로그인 후 튕기면 이 화면에서 다시 눌러 주세요</p>
           <a class="buy ebook" href="https://bookk.co.kr/bookStore/6b1f4dc5e026607cb636a39a" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📱</span>부크크 전자책</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
-          <a class="buy pdf" href="https://litt.ly/_leki97/sale/DpICdwS" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <a class="buy pdf" href="https://litt.ly/_leki97/sale/DpICdwS" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF <span class="buy-tag">로그인 없이 구매</span></span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy pdf" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>크티</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy amazon" href="https://www.amazon.com/dp/B0HW34PSHK" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">🌎</span>아마존 영문판</span><span class="bp">$9.99 <i aria-hidden="true">↗</i></span></a>
         </div>
@@ -724,7 +728,8 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
           <a class="buy paper" href="https://bookk.co.kr/bookStore/6b1f9fd1cfd9cdd996a77c75" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📕</span>부크크 종이책</span><span class="bp">14,900원 <i aria-hidden="true">↗</i></span></a>
-          <a class="buy pdf" href="https://litt.ly/_leki97/sale/Rw7mxr2" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <p class="buy-tip">↩ 부크크 로그인 후 튕기면 이 화면에서 다시 눌러 주세요</p>
+          <a class="buy pdf" href="https://litt.ly/_leki97/sale/Rw7mxr2" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF <span class="buy-tag">로그인 없이 구매</span></span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy pdf" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>크티</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
         </div>
         <button class="bs-pv" type="button" data-sheet-pv="snow"><span aria-hidden="true">📖</span> 미리보기 6쪽 맛보기</button>
@@ -737,7 +742,8 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
           <a class="buy ebook" href="https://bookk.co.kr/bookStore/68da250efa38b5025cab6475" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📱</span>부크크 전자책</span><span class="bp">7,000원 <i aria-hidden="true">↗</i></span></a>
-          <a class="buy pdf" href="https://litt.ly/_leki97/sale/K7Uwbtr" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <p class="buy-tip">↩ 부크크 로그인 후 튕기면 이 화면에서 다시 눌러 주세요</p>
+          <a class="buy pdf" href="https://litt.ly/_leki97/sale/K7Uwbtr" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF <span class="buy-tag">로그인 없이 구매</span></span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy pdf" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>크티</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
         </div>
         <button class="bs-pv" type="button" data-sheet-pv="eunsol"><span aria-hidden="true">📖</span> 미리보기 6쪽 맛보기</button>
@@ -762,6 +768,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
           <a class="buy ebook" href="https://bookk.co.kr/bookStore/6b2384199d7fdf0e1498949e" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📱</span>부크크 전자책</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <p class="buy-tip">↩ 부크크 로그인 후 튕기면 이 화면에서 다시 눌러 주세요</p>
         </div>
         <p class="soon">🙂 종이책은 곧 부크크에서도 만나실 수 있어요.</p>
         <button class="bs-pv" type="button" data-sheet-pv="agent1"><span aria-hidden="true">📖</span> 미리보기 6쪽 맛보기</button>
@@ -773,7 +780,7 @@ main{max-width:1020px;margin:0 auto;padding:0 14px 8px}
         <p class="bs-desc">눈 내리는 마을, 산타와 순록, 달콤한 빵집, 숲속 친구들, 아늑한 집 — 다섯 가지 겨울 이야기로 만든 도안 50장. 큰 그림과 굵은 선이라 색연필로 칠하기 좋습니다.</p>
         <p class="buy-h"><span aria-hidden="true">🛒</span> 구매하러 가기</p>
         <div class="buy-list">
-          <a class="buy pdf" href="https://litt.ly/_leki97/sale/tIj2WYA" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
+          <a class="buy pdf" href="https://litt.ly/_leki97/sale/tIj2WYA" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>리틀리 PDF <span class="buy-tag">로그인 없이 구매</span></span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy pdf" href="https://ctee.kr/place/leki97" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">📄</span>크티</span><span class="bp">9,900원 <i aria-hidden="true">↗</i></span></a>
           <a class="buy amazon" href="https://www.amazon.com/dp/B0HWL2W5WQ" target="_blank" rel="noopener"><span class="bl"><span class="bi" aria-hidden="true">🌎</span>아마존 영문 종이책</span><span class="bp">$9.99 <i aria-hidden="true">↗</i></span></a>
         </div>
