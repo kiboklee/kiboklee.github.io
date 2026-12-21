@@ -2101,15 +2101,15 @@ var Room = (function(){
       labels:[
         {id:"bookk", x:300, y:500, z:0, ico:"📚", name:"① 국내 서점 · 부크크"},
         {id:"amazon", x:1260, y:440, z:0, ico:"🌎", name:"② 아마존 KDP · 영문판"},
-        {id:"soon", x:900, y:650, z:0, ico:"⏳", name:"③ 가족·지인 출간 예정"},
+        {id:"soon", x:900, y:520, z:0, ico:"✍️", name:"③ 저자별 서가"},
         {id:"apps4", x:430, y:890, z:0, ico:"📱", name:"④ 앱 체험존"},
         {id:"atelier", x:1520, y:1180, z:0, ico:"🎁", name:"보따리 아뜨리에"}
       ],
-      place:{ bookk:{x:300,y:380}, amazon:{x:1250,y:400}, soon:{x:900,y:660}, apps4:{x:450,y:880}, atelier:{x:1520,y:1150} },
-      anchor:{ entry:{x:1560,y:1290}, bookk:{x:340,y:500}, amazon:{x:1250,y:470}, soon:{x:900,y:700}, apps4:{x:450,y:900}, atelier:{x:1490,y:1190} },
+      place:{ bookk:{x:300,y:380}, amazon:{x:1250,y:400}, soon:{x:500,y:20}, apps4:{x:450,y:880}, atelier:{x:1520,y:1150} },
+      anchor:{ entry:{x:1560,y:1290}, bookk:{x:340,y:500}, amazon:{x:1250,y:470}, soon:{x:900,y:470}, apps4:{x:450,y:900}, atelier:{x:1490,y:1190} },
       route:{ nodes:[[330,440],[500,470],[900,470],[1480,470],[480,690],[900,690],[1300,760],[480,900],[950,900],[1480,1210],[1560,1290],[950,1130],[1305,1180]],
               edges:[[0,1],[1,2],[2,3],[1,4],[2,5],[3,6],[4,5],[4,7],[5,6],[5,8],[6,12],[12,9],[7,8],[8,11],[8,9],[9,10],[11,10]],
-              anode:{bookk:0,amazon:3,soon:5,apps4:7,atelier:9,entry:10}, entry:10 } },
+              anode:{bookk:0,amazon:3,soon:2,apps4:7,atelier:9,entry:10}, entry:10 } },
     "3F":{ kick:"AI Research Lab · 3F",
       labels:[
         {id:"lab", x:330, y:230, z:150, ico:"🧠", name:"AI 기획·개발실"},
@@ -3351,7 +3351,7 @@ var Room = (function(){
   }
   /* ═══════════════════════════════════════════════════════════
      2F · 이기복 서점 · 앱 체험존 — 넓어진 플래그십 서점 (1800×1400)
-     · ① 국내 서점(부크크) 8권 · ② 아마존 KDP 영문판 5권 · ③ 가족·지인 출간 예정 3권
+     · ① 국내 서점(부크크) 이기복 단독 5권 · ② 아마존 KDP 영문판 5권 · ③ 저자별 서가 6권(정종운 4 · 정우철 1 · 정지철 1)
      · ④ 앱 체험존(스마트폰·태블릿 목업 5종) · 보따리 아뜨리에(레드버블 · 마플샵 복스튜디오)
      · 다른 층은 기존 1320×1020 그대로 — build2F에서만 W·D·VB를 넓혀 쓰고 되돌린다
      ═══════════════════════════════════════════════════════════ */
@@ -3470,7 +3470,7 @@ var Room = (function(){
     }
     return o;
   }
-  /* ── 2F 뒤쪽 벽(y=0): ① 국내 서점 · 부크크(공저 3권) + ② Amazon KDP · 영문판(4권) ── */
+  /* ── 2F 뒤쪽 벽(y=0): ③ 저자별 서가(정종운 4권 → 정우철 → 정지철, 한 줄에 나란히) + ② Amazon KDP · 영문판 ── */
   function shopWallArt(){
     var g = "";
     g += '<rect x="0" y="0" width="'+W+'" height="9" fill="#6b4a2c"/>';
@@ -3483,14 +3483,36 @@ var Room = (function(){
     g += '<circle cx="'+(W/2-248)+'" cy="29.5" r="2.4" fill="#f6dfa8"/><circle cx="'+(W/2+248)+'" cy="29.5" r="2.4" fill="#f6dfa8"/>';
 
     var h = 158, v = 94, gap = 16, i;
-    /* ① 국내 서점 · 부크크 — 공저 3권 */
-    var k1 = ["agent2","agent1","auto"], k1w = shopRowWidth(h, k1, gap), sw1 = k1w + 44, x1 = 286, cx1 = x1 + sw1/2;
-    g += '<rect x="'+f(x1)+'" y="50" width="'+f(sw1)+'" height="230" rx="8" fill="#fdf3df" stroke="rgba(184,145,63,.55)" stroke-width="1.1"/>';
-    g += '<rect x="'+f(cx1-142)+'" y="56" width="284" height="23" rx="11.5" fill="#9a5a1c" stroke="#e8d2a6" stroke-width="1.2"/>';
-    g += '<text x="'+f(cx1)+'" y="72" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#fff8e8" letter-spacing="1">① 국내 서점 · 부크크</text>';
-    g += '<rect x="'+f(x1+10)+'" y="252" width="'+f(sw1-20)+'" height="7" rx="2" fill="#8a6440"/><rect x="'+f(x1+10)+'" y="252" width="'+f(sw1-20)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
-    g += shopCoverRow(x1+22, v, h, k1, gap, null, "back");
-    g += '<text x="'+f(cx1)+'" y="273" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#8a5a20">이기복·정종운 공저 3권 · 판매중</text>';
+    /* ③ 저자별 서가 — 정종운 4권(공저 3 + 수필집 1) → 정우철 1권 → 정지철 1권, 한 줄에 나란히 */
+    var ah = 132, av = 120, agap = 9, agapA = 28;
+    var agroups = [
+      { badge:"정종운 4권", col:"#2f6f5b", keys:["auto","agent2","agent1","jjw-slowclock"] },
+      { badge:"정우철", col:"#55489a", keys:["zwc-ledger"] },
+      { badge:"정지철", col:"#9c3457", keys:["jjc-twokeys"] }
+    ];
+    var atot = 0, gi, ag, gw;
+    for(gi=0; gi<agroups.length; gi++){
+      atot += shopRowWidth(ah, agroups[gi].keys, agap);
+      if(gi) atot += agapA;
+    }
+    var asw = atot + 48, ax1 = Math.round((18 + 1026 - (atot + 48))/2), acx = ax1 + asw/2, au = ax1 + 24;
+    g += '<rect x="'+f(ax1)+'" y="50" width="'+f(asw)+'" height="230" rx="8" fill="#f6f0fc" stroke="rgba(110,84,168,.5)" stroke-width="1.1"/>';
+    g += '<rect x="'+f(acx-170)+'" y="51" width="340" height="21" rx="10.5" fill="#55489a" stroke="#e8d2a6" stroke-width="1.2"/>';
+    g += '<text x="'+f(acx)+'" y="66.2" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.8" font-weight="700" fill="#fff8e8" letter-spacing="1">③ 저자별 서가 · 정종운·정우철·정지철</text>';
+    for(gi=0; gi<agroups.length; gi++){
+      ag = agroups[gi]; gw = shopRowWidth(ah, ag.keys, agap);
+      var gcx = au + gw/2, cw = ag.keys.length > 1 ? 96 : 72, ch = 18, cy = 78;
+      g += '<rect x="'+f(gcx-cw/2)+'" y="'+cy+'" width="'+cw+'" height="'+ch+'" rx="9" fill="'+ag.col+'" stroke="#e8d2a6" stroke-width="1"/>';
+      g += '<text x="'+f(gcx)+'" y="'+(cy+13.4)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.4" font-weight="700" fill="#fff8e8">'+ag.badge+'</text>';
+      g += shopCoverRow(au, av, ah, ag.keys, agap, null, "back");
+      if(gi < agroups.length-1){
+        var dv = au + gw + agapA/2;
+        g += '<path d="M'+f(dv)+' 99 V 250" stroke="rgba(110,84,168,.24)" stroke-width="1" stroke-dasharray="3 3"/>';
+      }
+      au += gw + agapA;
+    }
+    g += '<rect x="'+f(ax1+10)+'" y="252" width="'+f(asw-20)+'" height="7" rx="2" fill="#8a6440"/><rect x="'+f(ax1+10)+'" y="252" width="'+f(asw-20)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
+    g += '<text x="'+f(acx)+'" y="272" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#55489a">정종운 4권 · 정우철 1권 · 정지철 1권 — 표지를 누르면 책 소개가 열려요</text>';
 
     /* ② Amazon KDP · 영문판 — 컬러링북 영문판 4권 */
     var k2 = ["en-heart","en-garden","en-xmas"], k2w = shopRowWidth(h, k2, gap), sw2 = k2w + 44, x2 = W - 286 - sw2, cx2 = x2 + sw2/2;
@@ -3647,46 +3669,6 @@ var Room = (function(){
     add(1010, o);
     lightPool(1300, 270, 150, .30);
     add(1040, flowerPot(1648, 252, .8, "#f0a83c"));
-  }
-  /* ③ 가족·지인 출간 예정 — 가운데 자유 진열 판넬 (① 정종운 → ② 정우철 → ③ 정지철) */
-  function shopSoon(){
-    rugAt(676, 546, 728, 290, "#f0e9fb", "rgba(110,84,168,.32)");
-    var x0=700, x1=1380, w=x1-x0, yb=574, yd=14, yF=yb+yd, zTop=258, zBot=14;
-    var o = footShadow(x0-12, yb-8, w+24, 46, .16);
-    o += I.box(x0-12, yb-8, 0, w+24, 46, zBot, "walnut", {t:"#9a7147", f:"url(#gWalnutF)", s:"#543a24"});
-    o += I.box(x0-12, yb-8, zBot, w+24, 46, 2.6, "brass");
-    o += I.box(x0+8, yb+2, zBot+2.6, 14, 12, zTop-zBot-2.6, "walnut");
-    o += I.box(x1-22, yb+2, zBot+2.6, 14, 12, zTop-zBot-2.6, "walnut");
-    o += I.box(x0, yb, zBot+2.6, w, yd, zTop-zBot-2.6, {t:"#8a6440", f:"#5b3f26", s:"#4a301b"});
-    o += I.box(x0-8, yb-2, zTop, w+16, yd+4, 6, "brass");
-    var tx = f((x0-yF)*I.C), ty = f((x0+yF)*0.5 - H);
-    o += '<g transform="matrix(.8660254 .5 0 1 '+tx+' '+ty+')">';
-    o += '<rect x="8" y="30" width="'+(w-16)+'" height="248" rx="8" fill="#f5effc" stroke="rgba(184,145,63,.55)" stroke-width="1.4"/>';
-    var pw = 330, ph2 = 26, py = 40;
-    o += '<rect x="'+f(w/2-pw/2)+'" y="'+py+'" width="'+pw+'" height="'+ph2+'" rx="13" fill="#55489a" stroke="#d9cdf2" stroke-width="1.2"/>';
-    o += '<text x="'+f(w/2)+'" y="'+(py+18.5)+'" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#fff8e8" letter-spacing="1">③ 가족·지인 출간 예정</text>';
-    var h = 148, v = 104, keys = ["jjw-slowclock","zwc-ledger","jjc-twokeys"];
-    var authors = ["① 정종운","② 정우철","③ 정지철"], acol = ["#2f6f5b","#55489a","#9c3457"];
-    var gaps = 46, ws = [], sum = 0, i;
-    for(i=0;i<keys.length;i++){ ws.push(h*(SHOP_COVER[keys[i]]||.70) + shopThick(keys[i], h)); sum += ws[i]; }
-    var u = (w - (sum + gaps*2))/2, centers = [];
-    for(i=0;i<keys.length;i++){
-      var cx = u + ws[i]/2; centers.push(cx);
-      var aw = 100, ah = 23, ay = 74;
-      o += '<rect x="'+f(cx-aw/2)+'" y="'+ay+'" width="'+aw+'" height="'+ah+'" rx="11.5" fill="'+acol[i]+'" stroke="#e8d2a6" stroke-width="1.1"/>';
-      o += '<text x="'+f(cx)+'" y="'+(ay+16.2)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#fff8e8">'+authors[i]+'</text>';
-      o += shopCoverArt(u, v, h, keys[i], {wall:"back"});
-      u += ws[i] + gaps;
-    }
-    for(i=0;i<2;i++){
-      var ax = centers[i] + ws[i]/2 + gaps/2, ay2 = v + h*0.58;
-      o += '<text x="'+f(ax)+'" y="'+f(ay2)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#8a76b8">→</text>';
-    }
-    o += '<rect x="26" y="252" width="'+(w-52)+'" height="7" rx="2" fill="#8a6440"/><rect x="26" y="252" width="'+(w-52)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
-    o += '<text x="'+f(w/2)+'" y="271" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.8" font-weight="700" fill="#5b4a86">세 권 모두 부크크에서 출간을 준비 중입니다 · 표지를 누르면 책 소개가 열려요</text>';
-    o += '</g>';
-    add(1230, o);
-    lightPool(1040, 660, 150, .30);
   }
   /* 카운터 앞 이름표 (앱 체험존) */
   function shopPlate(px, py, z, pw, ph, fill, txt, size, col){
@@ -4041,13 +4023,13 @@ var Room = (function(){
     back += '<g transform="matrix(.8660254 -.5 0 1 '+f(-D*I.C)+' '+f(D/2-H)+')"><rect x="0" y="0" width="'+D+'" height="'+H+'" fill="url(#gWallShop)"/>' + shopWallLeftArt() + '</g>';
     back += skirting();
     flat += shopFloor();
-    flat += zoneTint(20,20,580,530,"#f9e6c2",.62);
-    flat += zoneTint(680,20,1090,470,"#d3e1f7",.66);
-    flat += zoneTint(660,500,760,210,"#ece4fa",.66);
+    flat += zoneTint(20,20,470,540,"#f9e6c2",.62);
+    flat += zoneTint(20,20,1010,300,"#ece4fa",.66);
+    flat += zoneTint(1040,20,730,470,"#d3e1f7",.66);
     flat += zoneTint(120,720,740,590,"#cfeae2",.66);
     flat += zoneTint(1300,860,470,400,"#f9d5e1",.68);
-    flat += zoneFloor(20,20,580,530) + zoneFloor(680,20,1090,470) + zoneFloor(660,500,760,210) + zoneFloor(120,720,740,590) + zoneFloor(1300,860,470,400);
-    shopLedge(); shopBookk(); shopAmazon(); shopSoon(); shopApps(); shopAtelier(); liftLobby("2F", W-170, D-114);
+    flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,720,740,590) + zoneFloor(1300,860,470,400);
+    shopLedge(); shopBookk(); shopAmazon(); shopApps(); shopAtelier(); liftLobby("2F", W-170, D-114);
     var col2 = "";
     col2 += colorPendant(300,320,200,26,"#f0c674") + colorPendant(1150,300,200,26,"#6fa8dc");
     col2 += colorPendant(900,720,206,24,"#9a86d6") + colorPendant(450,900,200,24,"#5fbfa8") + colorPendant(1500,1100,200,24,"#e8697d");
@@ -5055,12 +5037,12 @@ var Room = (function(){
       ico:"🏛", bubble:"", sx:.5},
 
     /* ── 2F · 이기복 서점 · 앱 체험존 (4구역 + 보따리 아뜨리에) ── */
-    bookk:{area:"bookk", name:"① 국내 서점 · 부크크", kick:"2F · Bookshop", sub:"판매 중인 국내 책 8권 · 표지를 누르면 구매 링크", short:"국내 서점",
+    bookk:{area:"bookk", name:"① 국내 서점 · 부크크", kick:"2F · Bookshop", sub:"이기복 단독 5권 · 표지를 누르면 구매 링크", short:"국내 서점",
       ico:"📚", bubble:"", sx:.6},
     amazon:{area:"amazon", name:"② 아마존 KDP · 영문판", kick:"2F · Amazon KDP", sub:"해외 서점 영문판 5권 · 표지를 누르면 구매 링크", short:"아마존 KDP",
       ico:"🌎", bubble:"", sx:.6},
-    soon:{area:"soon", name:"③ 가족·지인 출간 예정", kick:"2F · Coming Soon", sub:"정종운 → 정우철 → 정지철 · 부크크 출간 준비 중 3권", short:"출간 예정",
-      ico:"⏳", bubble:"", sx:.6},
+    soon:{area:"soon", name:"③ 저자별 서가 · 정종운·정우철·정지철", kick:"2F · Authors", sub:"정종운 4권 → 정우철 → 정지철 · 한 줄에 나란히", short:"저자별 서가",
+      ico:"✍️", bubble:"", sx:.6},
     apps4:{area:"apps4", name:"④ 앱 체험존", kick:"2F · App Zone", sub:"무료 앱·스튜디오 5종 · 스마트폰·태블릿으로 바로 체험", short:"앱 체험",
       ico:"📱", bubble:"", sx:.6},
     atelier:{area:"atelier", name:"보따리 아뜨리에 스튜디오", kick:"2F · Goods Corner", sub:"카톡 엽서·이모티콘 스튜디오 · 레드버블·마플샵 굿즈 10종", short:"아뜨리에",
@@ -5258,7 +5240,7 @@ var Room = (function(){
         "• <b>직접 만든다</b> — 책·앱·영상을 손으로 만든다",
         "• <b>공개해 증명</b> — 만든 것은 열어 보여 준다",
         "• <b>기록은 자동</b> — 반복은 기계에 맡긴다",
-        "• <b>이웃에 먼저</b> — 가족과 이웃에 먼저 써 본다"
+        "• <b>이웃에 먼저</b> — 이웃과 동네 가게에 먼저 써 본다"
       ],
       ctas:[{t:"AI 활용 7원칙 열기",hall:true},{t:"앱 체험관",zone:"apps"}] },
 
@@ -6534,11 +6516,13 @@ var Room = (function(){
   /* ── 2F · 이기복 서점 · 앱 진열관 — 저자별 구역 (공개 13권 + 출간 예정 3권) ── */
   var BOOKS_ALL = "https://kiboklee.github.io/books/";
   var SHOP_CAT = {
-    bookk:{ico:"📚", label:"① 국내 서점 · 부크크", notice:"8권", line:"국내에서 지금 구매할 수 있는 책 8권 — 이기복 단독 5권(종이책 3 · 전자책 2)과 이기복·정종운 공저 3권입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
-    amazon:{ico:"🌎", label:"② 아마존 KDP · 영문판", notice:"5권", line:"해외 서점 아마존 KDP에서 판매 중인 영문판 5권 — 컬러링북 영문판 4권과 AI 실전서 영문판 1권입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
-    soon:{ico:"⏳", label:"③ 가족·지인 출간 예정", notice:"3권", line:"① 정종운 → ② 정우철 → ③ 정지철. 세 분의 책이 부크크에서 출간을 준비 중입니다. 출간되면 구매 버튼이 열립니다."}
+    bookk:{ico:"📚", label:"① 국내 서점 · 부크크", notice:"5권", line:"국내에서 지금 구매할 수 있는 이기복 단독 5권(종이책 3 · 전자책 2)입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
+    amazon:{ico:"🌎", label:"② 아마존 KDP · 영문판", notice:"5권", line:"해외 서점 아마존 KDP에서 판매 중인 영문판 5권 — 컬러링북 영문판 4권과 《AI 에이전트, 배우지 말고 부려라》 영문판(정종운 공저) 1권입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
+    soon:{ico:"✍️", label:"③ 저자별 서가", notice:"6권", line:"정종운 4권(공저 3권 + 수필집 《느린 시계가 알려준 것들》) → 정우철 《값없는 것들의 장부》 → 정지철 《열쇠가 두 개인 저녁》. 세 작가의 책 6권을 한 줄에 나란히 진열했습니다. 판매 중인 3권은 표지를 누르면 구매 버튼이 열리고, 출간 예정 3권은 책 소개만 열립니다."}
   };
   var SHOP_CATS = ["bookk","amazon","soon"];
+  /* ③ 저자별 서가 표시 순서 — 정종운 4권(자동비서 → AI 에이전트 2편 → 1편 → 느린 시계) → 정우철 → 정지철 */
+  var SHOP_ORDER = { soon:["auto","agent2","agent1","jjw-slowclock","zwc-ledger","jjc-twokeys"] };
   var SHOP_BOOKS = [
     { key:"coloring", cat:"bookk", ser:"컬러링북 1권", title:"마음을 채우는 컬러링북",
       sub:"하루 한 장, 색연필로 쉬어가는 시간", meta:"이기복 지음 · A4 114쪽 · 도안 50장", price:"13,900원",
@@ -6576,14 +6560,14 @@ var Room = (function(){
         {cls:"pdf", ico:"📄", label:"리틀리 PDF", price:"9,900원", url:"https://litt.ly/_leki97/sale/K7Uwbtr", tag:"로그인 없이 바로 구매"},
         {cls:"pdf", ico:"📄", label:"크티", price:"9,900원", url:"https://ctee.kr/place/leki97"}
       ] },
-    { key:"agent2", cat:"bookk", ser:"AI 실전서 2편", title:"AI 에이전트, 배우지 말고 부려라",
+    { key:"agent2", cat:"soon", author:"정종운", ser:"AI 실전서 2편", title:"AI 에이전트, 배우지 말고 부려라",
       sub:"말 한마디로 네 AI 비서에게 일 맡기기", meta:"이기복 · 정종운 지음 · 228쪽", price:"9,900원",
       desc:"하루에 네 명의 AI 비서에게 일을 맡기는 법. 아침 브리핑부터 장보기, 원고 정리, 마감 챙기기까지 — 코딩 없이 말과 마우스로 끝내는 실전 가이드.",
       soon:"🙂 종이책은 곧 부크크에서도 만나실 수 있어요.",
       buy:[
         {cls:"kindle", ico:"📲", label:"아마존 Kindle 영문판", price:"$9.99", url:"https://www.amazon.com/dp/B0HWQKJHYZ"}
       ] },
-    { key:"agent1", cat:"bookk", ser:"AI 실전서 1편", title:"AI 에이전트 만들기",
+    { key:"agent1", cat:"soon", author:"정종운", ser:"AI 실전서 1편", title:"AI 에이전트 만들기",
       sub:"말로 시켜서 카톡·웹앱·수익까지 끝내는 실전 가이드", meta:"이기복 · 정종운 지음 · 146쪽", price:"9,900원",
       desc:"설정 네 칸만 채우면 오늘 저녁 첫 비서가 생깁니다. 내 카카오톡 채널에 AI 비서 세우기, 서버비 0원으로 내 웹앱 만들기, 만든 것을 값으로 바꾸는 법까지.",
       soon:"🙂 종이책은 곧 부크크에서도 만나실 수 있어요.",
@@ -6599,14 +6583,14 @@ var Room = (function(){
         {cls:"pdf", ico:"📄", label:"크티", price:"9,900원", url:"https://ctee.kr/place/leki97"},
         {cls:"amazon", ico:"🌎", label:"아마존 영문 종이책", price:"$9.99", url:"https://www.amazon.com/dp/B0HWL2W5WQ"}
       ] },
-    { key:"auto", cat:"bookk", ser:"AI 입문서", title:"나만의 AI 자동비서 만들기",
+    { key:"auto", cat:"soon", author:"정종운", ser:"AI 입문서", title:"나만의 AI 자동비서 만들기",
       sub:"메일·일정·자료 정리를 직접 완성하는 코딩 없는 실습 안내서", meta:"이기복 · 정종운 지음 · 두온교육(주) · 108쪽", price:"10,000원",
       desc:"AI에게 일을 맡기는 첫 걸음을 함께 합니다. 메일 분류, 일정 정리, 자료 요약을 내 손으로 직접 만들어 보는 코딩 없는 실습 안내서.",
       soon:"💡 예스24에서 30일 대여도 7,000원에 만나실 수 있어요.",
       buy:[
         {cls:"ebook", ico:"📱", label:"예스24 전자책", price:"10,000원", url:"https://www.yes24.com/product/goods/201371303"}
       ] },
-    /* ── 가족·지인 단행본 3권 (출간 예정 · 부크크) — 정종운 → 정우철 → 정지철 ── */
+    /* ── ③ 저자별 서가 — 정종운(공저 3 + 수필집 1) → 정우철 → 정지철, 한 줄에 나란히 ── */
     { key:"jjw-slowclock", cat:"soon", author:"정종운", ser:"수필집", title:"느린 시계가 알려준 것들", soonBook:true,
       sub:"정종운 지음 · 수필집 · 52쪽", meta:"정종운 지음 · 수필집 · 52쪽 · 부크크", price:"출간 예정",
       desc:"정종운 작가의 수필집입니다. 52쪽 · 부크크에서 출간을 준비하고 있습니다." },
@@ -6714,14 +6698,17 @@ var Room = (function(){
     return null;
   }
   function shopCatList(cat){
-    return SHOP_BOOKS.filter(function(b){ return b.cat === cat; });
+    var list = SHOP_BOOKS.filter(function(b){ return b.cat === cat; });
+    var ord = SHOP_ORDER[cat];
+    if(ord) list.sort(function(a,b){ return ord.indexOf(a.key) - ord.indexOf(b.key); });
+    return list;
   }
   function shopSoonBadge(){ return '<p class="shopSoon">'+SHOP_SOON+'</p>'; }
   function shopBookCard(b){
     var t = b.en ? '<span class="sbEn" lang="en">'+b.title+'</span>' : b.title;
     var badges = b.soonBook
       ? '<span class="shopBadge soon">출간 예정'+(b.author?' · '+b.author:'')+(b.ser?' · '+b.ser:'')+'</span>'
-      : '<span class="sbBadges"><span class="shopBadge '+b.cat+'">'+SHOP_CAT[b.cat].label+(b.ser?' · '+b.ser:'')+'</span><span class="shopBadge sale">판매중</span></span>';
+      : '<span class="sbBadges"><span class="shopBadge '+b.cat+'">'+SHOP_CAT[b.cat].label+(b.author?' · '+b.author:'')+(b.ser?' · '+b.ser:'')+'</span><span class="shopBadge sale">판매중</span></span>';
     return '<button class="shopCard'+(b.soonBook?' soonCard':'')+'" type="button" data-book-open="'+b.key+'" aria-label="'+b.title+' 상세 보기">' +
       '<span class="sbCover"><img src="../books/covers/'+b.key+'.webp" alt="'+b.title+' 표지" loading="lazy" decoding="async"></span>' +
       '<span class="sbTx">'+badges +
@@ -6740,7 +6727,7 @@ var Room = (function(){
         '<p class="shopLead">'+SHOP_CAT[cat].line+'</p>' +
         '<div class="shopList">'+shopCatList(cat).map(shopBookCard).join("")+'</div></div>';
     }).join("");
-    return '<div class="libSum"><span>📚 공개 13권 + 출간 예정 3권</span><span>📚 부크크 8권</span><span>🌎 아마존 KDP 5권</span><span>⏳ 출간 예정 3권</span></div>' +
+    return '<div class="libSum"><span>📚 공개 16권</span><span>📚 이기복 단독 5권</span><span>✍️ 저자별 서가 6권</span><span>🌎 아마존 KDP 5권</span><span>⏳ 출간 예정 3권</span></div>' +
       shopLegend() +
       secs + shopSoonBadge() + shopExhibitLink() + floorNote(SHOP_NOTE);
   }
@@ -7175,7 +7162,7 @@ var Room = (function(){
     {n:"직접 만든다", e:"Build", d:"책·앱·영상을 손으로 만든다. 남의 것을 베끼지 않고 내 원고·내 화면으로 짓습니다."},
     {n:"공개해 증명", e:"Show", d:"만든 것은 열어 보여 준다. 링크 하나로 누구나 바로 써 보게 합니다."},
     {n:"기록은 자동", e:"Auto", d:"반복되는 입력·정리·안내는 기계에 맡긴다. 사람은 판단과 인사에 집중합니다."},
-    {n:"이웃에 먼저", e:"Share", d:"가족과 이웃, 동네 가게에 먼저 써 본다. 그 자리가 곧 다음 강의의 교재가 됩니다."}
+    {n:"이웃에 먼저", e:"Share", d:"이웃과 동네 가게에 먼저 써 본다. 그 자리가 곧 다음 강의의 교재가 됩니다."}
   ];
   function tplHall(){
     var rows = HALLW.map(function(m, i){
