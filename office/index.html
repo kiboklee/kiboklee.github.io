@@ -1531,6 +1531,16 @@ body.stageFull .backdrop{z-index:65}
   <linearGradient id="gFloorSport" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset=".5" stop-color="#f4e4c8"/><stop offset="1" stop-color="#e8d2ad"/></linearGradient>
   <linearGradient id="gWallSport" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf8"/><stop offset=".55" stop-color="#e2f3ec"/><stop offset="1" stop-color="#cfe9df"/></linearGradient>
   <linearGradient id="gMirror" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".55" stop-color="#d3ebf6"/><stop offset="1" stop-color="#b9dcec"/></linearGradient>
+  <!-- ── 4F 휴식 코너: 벨벳 로즈 소파 · 포인트 쿠션 · 머그컵 ── -->
+  <linearGradient id="gRoseF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7a8b4"/><stop offset=".5" stop-color="#c98494"/><stop offset="1" stop-color="#ab6a7c"/></linearGradient>
+  <linearGradient id="gRoseS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2bcc6"/><stop offset=".5" stop-color="#dc97a6"/><stop offset="1" stop-color="#c17d8e"/></linearGradient>
+  <linearGradient id="gRoseLF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c0c9"/><stop offset=".5" stop-color="#dc9baa"/><stop offset="1" stop-color="#c38494"/></linearGradient>
+  <linearGradient id="gRoseLS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd8db"/><stop offset=".5" stop-color="#ecb2bd"/><stop offset="1" stop-color="#d494a3"/></linearGradient>
+  <linearGradient id="gRoseBS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9d6d9"/><stop offset=".5" stop-color="#e9b0bb"/><stop offset="1" stop-color="#d3919f"/></linearGradient>
+  <linearGradient id="gSageP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eadc"/><stop offset=".55" stop-color="#b5d1be"/><stop offset="1" stop-color="#95b6a1"/></linearGradient>
+  <linearGradient id="gIvoryP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#f7e8cc"/><stop offset="1" stop-color="#e6d0a8"/></linearGradient>
+  <linearGradient id="gMugF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#e6d2b2"/></linearGradient>
+  <linearGradient id="gThrowF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6eb"/><stop offset=".55" stop-color="#f6e2d0"/><stop offset="1" stop-color="#e4c4ae"/></linearGradient>
   <!-- ── 2F 도톰한 입체 책(종이 블록·윗면·표지 광택) ── -->
   <linearGradient id="gBookPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e3"/><stop offset=".55" stop-color="#efdcb6"/><stop offset="1" stop-color="#d5bf93"/></linearGradient>
   <linearGradient id="gBookTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e6d5b2"/></linearGradient>
@@ -4343,6 +4353,168 @@ var Room = (function(){
     add(1400, o);
     lightPool(960,270,140,.3);
   }
+  /* ═══════════════════════════════════════════════════════════
+     4F · 휴식 코너 — 벨벳 로즈 라운지 소파 · 사이드 테이블 · 머그컵
+     · 왼쪽 벽면 거울 아래, 복싱 링·파크골프·스트레칭 존과 겹치지 않는 자리
+     · 동선 노드(330,520 · 520,470)와 복싱 앵커(520,500)에서 떨어뜨림
+     · 체육관 유리벽(y=556, 높이 148)에 가리지 않게 y ≤ 402 안에 둔다
+     ═══════════════════════════════════════════════════════════ */
+  function rrPts(x,y,w,d,r,z,n){
+    r = Math.min(r, w/2, d/2); n = n || 4;
+    var cs = [[x+w-r, y+d-r, 0],[x+r, y+d-r, Math.PI/2],[x+r, y+r, Math.PI],[x+w-r, y+r, Math.PI*1.5]];
+    var s = [], i, c, a;
+    for(c=0;c<4;c++){
+      for(i=0;i<=n;i++){
+        a = cs[c][2] + (Math.PI/2)*i/n;
+        s.push(P(cs[c][0]+Math.cos(a)*r, cs[c][1]+Math.sin(a)*r, z));
+      }
+    }
+    return s.join(" ");
+  }
+  function rrPoly(x,y,w,d,r,z,fill,extra){
+    return '<polygon points="'+rrPts(x,y,w,d,r,z)+'" fill="'+fill+'"'+(extra?" "+extra:"")+'/>';
+  }
+  /* 라운지 포인트 쿠션 — 등받이에 기댄 둥근 사각 베개 */
+  function loungePillow(cx, cy, cz, a, b, t, deg, fill, edge, stroke){
+    var th = deg*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
+    function F(u,v){ return [cx - v*sn, cy + u, cz + v*cs]; }
+    function B(u,v){ return [cx - v*sn - t*cs, cy + u, cz + v*cs - t*sn]; }
+    function pF(u,v){ return P(cx - v*sn, cy + u, cz + v*cs); }
+    var o = "";
+    o += I.quad([F(-a,b), F(a,b), B(a,b), B(-a,b)], edge);      /* 윗면 두께 */
+    o += I.quad([F(a,-b), F(a,b), B(a,b), B(a,-b)], edge);      /* +y 옆면 두께 */
+    o += '<polygon points="'+[pF(-a,-b),pF(a,-b),pF(a,b),pF(-a,b)].join(" ")+'" fill="'+fill+'" stroke="'+fill+'" stroke-width="4" stroke-linejoin="round"/>';
+    o += '<polygon points="'+[pF(-a,-b),pF(a,-b),pF(a,b),pF(-a,b)].join(" ")+'" fill="none" stroke="rgba(255,250,246,.30)" stroke-width=".8" stroke-linejoin="round"/>';
+    /* 폭신한 윗면 광택 띠 */
+    o += '<polygon points="'+[pF(-a+4.2,b-3.2),pF(a-4.2,b-3.2),pF(a-6.6,b-6.6),pF(-a+6.6,b-6.6)].join(" ")+'" fill="rgba(255,255,255,.34)"/>';
+    /* 가운데 금장 단추 + 살짝 패인 자국 */
+    var bx = I.SX(cx, cy), by = I.SY(cx, cy, cz);
+    o += '<ellipse cx="'+f(bx)+'" cy="'+f(by)+'" rx="4.2" ry="3.4" fill="rgba(105,52,64,.16)"/>';
+    o += '<ellipse cx="'+f(bx)+'" cy="'+f(by)+'" rx="2.5" ry="2.0" fill="rgba(112,58,46,.36)"/>';
+    o += '<ellipse cx="'+f(bx-0.4)+'" cy="'+f(by-0.5)+'" rx="1.7" ry="1.4" fill="#f2d79a"/>';
+    return o;
+  }
+  function lounge4F(){
+    var o = "", i, tr, tc;
+    var x0 = 90, y0 = 134, L = 264, Dp = 100, aw = 23;
+    var rose  = {t:"#f8d4d8", f:"url(#gRoseF)", s:"url(#gRoseS)"};      /* 몸체 · 팔걸이 */
+    var roseL = {t:"#fde8ea", f:"url(#gRoseLF)", s:"url(#gRoseLS)"};    /* 좌석 쿠션 */
+    var roseB = {t:"#fbdde0", f:"url(#gRoseLF)", s:"url(#gRoseBS)"};    /* 등받이 쿠션 */
+    var wood  = {t:"#bb8c5a", f:"url(#gWalnutF)", s:"#6e4a29"};
+    var cord  = "rgba(253,232,220,.66)", gold = "url(#gBrassF)";
+
+    /* ── 러그: 둥근 모서리 · 블러시 아이보리 + 로즈골드 테두리 ── */
+    var rx = 56, ry = 96, rw = 218, rd = 306, rr = 30;
+    rugs += rrPoly(rx+5, ry+6, rw, rd, rr, 0.9, "rgba(120,74,52,.20)", 'filter="url(#soft)"');
+    rugs += rrPoly(rx, ry, rw, rd, rr, 1.4, "#eec9c6");
+    rugs += rrPoly(rx+8, ry+8, rw-16, rd-16, rr-7, 1.7, "#fdf2e4");
+    rugs += rrPoly(rx+15, ry+15, rw-30, rd-30, rr-12, 1.9, "none", 'stroke="url(#gGoldLine)" stroke-width="1.7" opacity=".85"');
+    rugs += rrPoly(rx+20, ry+20, rw-40, rd-40, rr-15, 2.0, "none", 'stroke="rgba(205,135,148,.45)" stroke-width="1.1" stroke-dasharray="2.2 3"');
+    rugs += '<ellipse cx="' + f(I.SX(rx+rw*0.46, ry+rd*0.42)) + '" cy="' + f(I.SY(rx+rw*0.46, ry+rd*0.42, 2.05)) + '" rx="52" ry="30" fill="rgba(255,255,255,.22)" filter="url(#soft)"/>';
+
+    /* ── 부드러운 바닥 그림자 ── */
+    o += I.shadow(x0-6, y0-4, Dp+18, L+20, .20);
+    o += rrPoly(x0+4, y0+6, Dp-8, L-10, 12, 1.1, "rgba(92,52,34,.20)", 'filter="url(#soft)"');
+
+    /* ── 우드 + 골드 다리 ── */
+    function sleg(lx, ly){
+      return cylS(lx, ly, 2.6, 0, 3.6, {t:"#f4dca0", f:gold, s:"#a5843c"}, 10) +
+             cylS(lx, ly, 3.1, 3.6, 9.4, {t:"#b98b5c", f:"url(#gWalnutF)", s:"#5a3d20"}, 10);
+    }
+    o += sleg(x0+Dp-13, y0+15) + sleg(x0+Dp-13, y0+L/2) + sleg(x0+Dp-13, y0+L-15) + sleg(x0+13, y0+L-15);
+
+    /* ── 월넛 베이스 레일 + 골드 장식선 ── */
+    o += I.box(x0+4, y0+aw-7, 13, Dp-8, L-2*aw+14, 11, wood);
+    o += I.quad([[x0+Dp-4.06, y0+aw-5, 19.2],[x0+Dp-4.06, y0+L-aw+5, 19.2],[x0+Dp-4.06, y0+L-aw+5, 21.3],[x0+Dp-4.06, y0+aw-5, 21.3]], gold, 'opacity=".92"');
+    o += I.quad([[x0+6, y0+L-aw+7.06, 19.2],[x0+Dp-6, y0+L-aw+7.06, 19.2],[x0+Dp-6, y0+L-aw+7.06, 21.3],[x0+6, y0+L-aw+7.06, 21.3]], gold, 'opacity=".92"');
+
+    /* ── 팔걸이 (둥근 패드 상단 + 파이핑) ── */
+    function sarm(ya){
+      var a = "";
+      a += I.box(x0, ya, 13, Dp, aw, 46, rose);
+      a += I.box(x0-1.5, ya-1.5, 57, Dp+3, aw+3, 9, roseL);
+      a += I.quad([[x0+Dp+1.3, ya-0.5, 66.3],[x0+Dp+1.3, ya+aw+0.5, 66.3],[x0+Dp-2.5, ya+aw+0.5, 66.3],[x0+Dp-2.5, ya-0.5, 66.3]], "rgba(255,248,244,.34)");
+      a += '<path d="M' + P(x0+Dp+0.7, ya+1.5, 57.2) + ' L' + P(x0+Dp+0.7, ya+aw-1.5, 57.2) + '" stroke="' + cord + '" stroke-width="1.3"/>';
+      a += '<path d="M' + P(x0+Dp+0.4, ya+2, 15.4) + ' L' + P(x0+Dp+0.4, ya+aw-2, 15.4) + '" stroke="' + cord + '" stroke-width="1.1" opacity=".8"/>';
+      return a;
+    }
+
+    /* ── 먼 쪽 팔걸이 → 등받이 → 좌석 → 등받이 쿠션 → 가까운 팔걸이 ── */
+    o += sarm(y0);
+    var bh = 78;
+    o += I.box(x0, y0+aw-2, 13, 16, L-2*aw+4, bh-13, rose);
+    o += I.box(x0-1, y0+aw-1, bh-5, 18, L-2*aw+2, 6, roseL);
+    o += '<path d="M' + P(x0+16.4, y0+aw, bh-4.2) + ' L' + P(x0+16.4, y0+L-aw, bh-4.2) + '" stroke="' + cord + '" stroke-width="1.2"/>';
+
+    var xs = x0 + 25, sw = Dp - 27, cw = (L - 2*aw)/3;
+    for(i=0;i<3;i++){
+      var sy = y0 + aw + i*cw + 1.2, sd = cw - 2.4;
+      o += I.box(xs, sy, 24, sw, sd, 24, roseL);
+      o += I.quad([[xs+6, sy+7, 48.3],[xs+sw-6, sy+7, 48.3],[xs+sw-6, sy+sd-7, 48.3],[xs+6, sy+sd-7, 48.3]], "rgba(255,255,255,.18)");
+      o += '<ellipse cx="' + f(I.SX(xs+sw*0.46, sy+sd/2)) + '" cy="' + f(I.SY(xs+sw*0.46, sy+sd/2, 48.7)) + '" rx="' + f(sw*0.28) + '" ry="' + f(sd*0.26) + '" fill="rgba(255,248,244,.36)" filter="url(#soft)"/>';
+      o += '<path d="M' + P(xs+sw+0.3, sy+2.2, 26.4) + ' L' + P(xs+sw+0.3, sy+sd-2.2, 26.4) + '" stroke="' + cord + '" stroke-width="1.3"/>';
+      o += '<path d="M' + P(xs+sw-1.2, sy+2.6, 47.1) + ' L' + P(xs+sw-1.2, sy+sd-2.6, 47.1) + '" stroke="rgba(255,248,242,.62)" stroke-width="1.5"/>';
+      if(i>0) o += '<path d="M' + P(xs+1.5, sy-1.2, 48.15) + ' L' + P(xs+sw-1.5, sy-1.2, 48.15) + '" stroke="rgba(150,72,90,.34)" stroke-width="1.2"/>';
+    }
+    var bx0 = x0 + 15, bw = 21;
+    for(i=0;i<3;i++){
+      var by = y0 + aw + i*cw + 2.2, bd = cw - 4.4;
+      o += I.box(bx0, by, 30, bw, bd, 47, roseB);
+      o += I.quad([[bx0+3, by+6, 77.3],[bx0+bw-3, by+6, 77.3],[bx0+bw-3, by+bd-6, 77.3],[bx0+3, by+bd-6, 77.3]], "rgba(255,255,255,.20)");
+      for(tr=0;tr<2;tr++){
+        for(tc=0;tc<2;tc++){
+          var ux = by + bd*(tc ? .70 : .30), uz = 47 + tr*13;
+          o += '<ellipse cx="' + f(I.SX(bx0+bw+0.1, ux)) + '" cy="' + f(I.SY(bx0+bw+0.1, ux, uz)) + '" rx="2.3" ry="1.8" fill="rgba(122,48,70,.42)"/>';
+          o += '<ellipse cx="' + f(I.SX(bx0+bw+0.1, ux)-0.5) + '" cy="' + f(I.SY(bx0+bw+0.1, ux, uz)-0.6) + '" rx="1.0" ry=".8" fill="rgba(255,238,232,.40)"/>';
+        }
+      }
+      o += '<path d="M' + P(bx0+bw-0.4, by+2, 76.1) + ' L' + P(bx0+bw-0.4, by+bd-2, 76.1) + '" stroke="rgba(255,248,242,.55)" stroke-width="1.3"/>';
+      if(i>0) o += '<path d="M' + P(bx0+bw+0.2, by-1.4, 30.4) + ' L' + P(bx0+bw+0.2, by-1.4, 76.4) + '" stroke="rgba(130,56,74,.34)" stroke-width="1.2"/>';
+    }
+    o += sarm(y0 + L - aw);
+    /* ── 가까운 팔걸이에 걸친 크림 담요 (접힌 결 + 술 장식) ── */
+    var tya = y0 + L - aw + 2.5, txo = x0 + Dp + 2.6;
+    o += I.box(x0-2.2, tya, 66.2, Dp+5.2, 15.5, 3.2, {t:"#fff6ec", f:"url(#gThrowF)", s:"#ead2c0"});
+    o += I.quad([[txo, tya, 66.2],[txo, tya+15.5, 66.2],[txo, tya+15.5, 37],[txo, tya, 37]], "url(#gThrowF)");
+    o += '<path d="M'+P(txo+0.2, tya+5.2, 66)+' L'+P(txo+0.2, tya+5.2, 38)+' M'+P(txo+0.2, tya+10.4, 66)+' L'+P(txo+0.2, tya+10.4, 38)+'" stroke="rgba(190,150,130,.30)" stroke-width="1.1"/>';
+    o += '<path d="M'+P(txo, tya, 66.6)+' L'+P(txo, tya+15.5, 66.6)+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>';
+    for(i=0;i<7;i++){
+      var fy = tya + 1.4 + i*2.1;
+      o += '<path d="M'+P(txo, fy, 37)+' L'+P(txo, fy, 31.5)+'" stroke="#f4e0cf" stroke-width="1.1" stroke-linecap="round"/>';
+    }
+
+    /* ── 포인트 쿠션 2개 (세이지 · 아이보리/골드) ── */
+    o += loungePillow(x0+46, y0+aw+cw*0.5, 65.0, 19.5, 18.5, 11, 15, "url(#gSageP)", "#98b8a2", "#88ab94");
+    o += loungePillow(x0+46, y0+aw+cw*2.5, 65.0, 19.5, 18.5, 11, 15, "url(#gIvoryP)", "#e2cda6", "#d6bd90");
+
+    /* ── 원형 사이드 테이블 (대리석 + 골드) ── */
+    var tx = 224, ty = 368, tr = 25, th = 37;
+    o += I.shadow(tx-tr-4, ty-tr-4, tr*2+8, tr*2+8, .17);
+    o += cylS(tx, ty, tr*0.56, 0, 2.6, {t:"#f4dca0", f:gold, s:"#a5843c"}, 20);
+    o += cylS(tx, ty, 2.8, 2.6, th-6.8, {t:"#f4dca0", f:gold, s:"#a5843c"}, 12);
+    o += cylS(tx, ty, tr, th-4.2, 4.2, {t:"url(#gMarbleT)", f:"url(#gBrassF)", s:"#a5843c"}, 26);
+    o += '<ellipse cx="' + f(I.SX(tx, ty)) + '" cy="' + f(I.SY(tx, ty, th+0.4)) + '" rx="' + f(tr*0.62) + '" ry="' + f(tr*0.3) + '" fill="rgba(255,255,255,.50)" filter="url(#soft)"/>';
+
+    /* ── 따뜻한 머그컵 + 받침 + 김 ── */
+    var mx = 222, my = 369, mz = th;
+    o += cylS(mx, my, 9.8, mz, 1.3, {t:"#fff9ee", f:"#efdfc0", s:"#d5c19c"}, 20);
+    o += cylS(mx, my, 5.6, mz+1.3, 7.8, {t:"#fff7ea", f:"url(#gMugF)", s:"#d9c6a3"}, 20);
+    var mxs = I.SX(mx, my), mys = I.SY(mx, my, mz+9.1);
+    o += '<ellipse cx="' + f(mxs) + '" cy="' + f(mys) + '" rx="4.7" ry="2.4" fill="#8b5a3a"/>';
+    o += '<ellipse cx="' + f(mxs-0.8) + '" cy="' + f(mys-0.4) + '" rx="2.5" ry="1" fill="rgba(255,232,206,.40)"/>';
+    o += '<ellipse cx="' + f(I.SX(mx, my+6.6)) + '" cy="' + f(I.SY(mx, my+6.6, mz+5.4)) + '" rx="2.7" ry="3.5" fill="none" stroke="#f3e2c6" stroke-width="1.8"/>';
+    o += '<g stroke="rgba(255,250,240,.85)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".85">' +
+         '<path d="M' + f(mxs-1.6) + ' ' + f(mys-4.6) + ' q -3.3 -4.6 0 -8.6 q 3.3 -4 0 -7.6"/>' +
+         '<path d="M' + f(mxs+2.3) + ' ' + f(mys-5.6) + ' q 3.1 -4.3 0 -8 q -3.1 -3.7 0 -6.8"/>' +
+         '</g>';
+    o += cylS(mx+6.8, my-5.6, 2.7, mz+0.5, 1.6, {t:"#e6b877", f:"#c8914f", s:"#a8743a"}, 12);
+
+    /* ── 작은 화분 (고무나무 화분) ── */
+    o += I.bigLeaf(228, 120, .56);
+
+    add(1000, o);
+    lightPool(170, 250, 170, .30);
+  }
   function build4F(){
     reset();
     back = windowWall() + '<g transform="matrix(.8660254 -.5 0 1 -883.2 220)"><rect x="0" y="0" width="'+D+'" height="'+H+'" fill="url(#gWallSport)"/>' + sportWallArt() + '</g>';
@@ -4351,6 +4523,7 @@ var Room = (function(){
     flat += zoneTint(700,90,540,410,"#c8ecd8",.7) + zoneTint(700,572,240,300,"#c8e8a3",.8);
     flat += zoneFloor(690,80,560,420) + zoneFloor(680,560,280,320) + zoneFloor(60,560,570,400);
     flat += I.slab(1092,884,1.5,206,112,"rgba(244,238,226,.9)",'stroke="rgba(150,128,96,.4)" stroke-width="1.6"');
+    lounge4F();
     gymZone(); parkGolfZone(); stretchZone(); liftLobby("4F");
     var col4 = "";
     col4 += colorPendant(300,720,196,30,"#e8b34c");
