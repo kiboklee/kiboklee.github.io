@@ -681,6 +681,10 @@
     margin:0;padding:8px 12px 10px;text-align:center;
     font-size:11.2px;color:var(--text-dim);letter-spacing:-.01em;
   }
+  @media (max-width:640px){
+    /* 폰: 3D 창을 세로로 더 크고 시원하게 (가로:세로 1.29 고정을 풀고 폰 화면에 맞춤) */
+    .o3d-frame iframe{aspect-ratio:auto;height:min(108vw,440px);min-height:300px}
+  }
   @media (max-width:400px){
     .o3d-top{gap:5px;padding:7px 9px}
     .o3d-em{display:none}
@@ -783,7 +787,7 @@
       <span class="o3d-live"><i aria-hidden="true"></i>LIVE 3D</span>
       <h2 id="o3d-t"><span class="o3d-em">🏢</span> 3D 가상 오피스</h2>
       <button type="button" class="o3d-btn-mode" id="o3dModeBtn" onclick="toggleO3dMode()">🎮 3D 조작 켜기</button>
-      <a class="o3d-full" href="/office/" target="_blank" rel="noopener">전체화면 <span aria-hidden="true">↗</span></a>
+      <a class="o3d-full" id="o3dFull" href="/office/" target="_blank" rel="noopener" onclick="return openOfficeFull(event)">전체화면 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="o3d-frame" id="o3dFrame">
       <iframe id="o3dIframe" src="/office/?embed=1" title="이기복 3D 가상 오피스" allow="fullscreen"></iframe>
@@ -1522,6 +1526,19 @@ function toggleO3dMode(){
 }
 /* 버튼이 onclick="toggleO3dMode()"로 부르므로 밖에서도 쓸 수 있게 name-space에 올린다 */
 window.toggleO3dMode = toggleO3dMode;
+
+/* '전체화면' — 폰 화면 전체를 채우는 단독 /office/ 페이지를 새 탭으로 연다.
+   새 탭이 막히면(인앱 브라우저 등) 같은 탭으로 바로 이동해 어느 폰에서도 반드시 열린다. */
+function openOfficeFull(ev){
+  var url = '/office/';
+  var w = null;
+  try{ w = window.open(url, '_blank'); }catch(e){}
+  if(w){ try{ w.opener = null; }catch(e){} }
+  if(ev){ ev.preventDefault(); }
+  if(!w){ location.href = url; }
+  return false;
+}
+window.openOfficeFull = openOfficeFull;
 
   /* ── 스크롤 등장 ───────────────────────── */
   var items = document.querySelectorAll('.rv');

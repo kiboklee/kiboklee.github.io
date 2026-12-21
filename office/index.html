@@ -868,6 +868,25 @@ html.is-embedded .main{padding:6px}
    (쇼룸 첫 화면이 '살아 있는 3D 오피스' 한 장면이 되도록) */
 html.is-embedded .stage{flex:1 1 auto;height:auto;min-height:0;border-radius:12px}
 html.is-embedded .panel{display:none!important}
+/* 임베드에서는 메인 쇼룸의 '전체화면 ↗'이 그 역할을 하므로 겹치는 전체화면 아이콘·죽은 안내 버튼은 숨긴다 */
+html.is-embedded #fullBtn{display:none!important}
+html.is-embedded .stageInfo,html.is-embedded .gestureHint{display:none!important}
+@media (max-width:640px){
+  /* 임베드(메인 쇼룸 iframe): 작은 창에서도 겹치지 않게 오른쪽 도구를 작게 — ＋ · − · ⤢(맞춤) · ⏸ */
+  html.is-embedded .hudCtl{right:7px;bottom:7px;top:auto;flex-direction:column;gap:4px;align-items:flex-end}
+  html.is-embedded .hudCtl button{width:32px;height:32px;border-radius:9px;background:rgba(255,253,248,.96)}
+  html.is-embedded .hudCtl button svg{width:15px;height:15px}
+  html.is-embedded .hudCtl .zoomBtn{font-size:19px}
+  html.is-embedded .hudCtl .motionBtn{order:9;width:28px;height:28px;border-radius:8px}
+  html.is-embedded .hudCtl .motionBtn svg{width:12px;height:12px}
+  html.is-embedded #zoomIn{order:1}
+  html.is-embedded #zoomOut{order:2}
+  html.is-embedded #zoomFit{order:3}
+  /* 확대 비율(%): 작은 창에서도 또렷하고 크게 */
+  html.is-embedded .zoomBadge{left:7px;top:46px;padding:4px 10px;font-size:13px;font-weight:800;letter-spacing:.01em;
+    background:rgba(255,253,248,.97);border:1.5px solid rgba(170,128,48,.6);color:#6f4e0d;
+    box-shadow:0 4px 10px -8px rgba(90,64,30,.8)}
+}
 .introCard{
   width:min(520px,100%);
   max-height:calc(100dvh - 36px);
@@ -1283,8 +1302,9 @@ body.stageFull .backdrop{z-index:65}
   #zoomIn{order:1}#zoomOut{order:2}#fullBtn{order:3}#zoomFit{order:4}
   #fullBtn{display:grid}
   .zoomBadge{display:inline-flex;align-items:center;position:absolute;left:8px;top:48px;z-index:9;
-    padding:3px 9px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(184,145,63,.4);
-    font-size:10.5px;font-weight:700;color:var(--gold-2);pointer-events:none;box-shadow:0 6px 14px -12px rgba(90,64,30,.7)}
+    padding:4px 10px;border-radius:999px;background:rgba(255,253,248,.97);border:1.5px solid rgba(170,128,48,.6);
+    font-size:13px;font-weight:800;letter-spacing:.01em;color:#6f4e0d;pointer-events:none;
+    box-shadow:0 6px 14px -10px rgba(90,64,30,.75)}
   .stageInfo{display:inline-flex;align-items:center;gap:4px;position:absolute;left:8px;bottom:12px;z-index:9;
     padding:9px 12px;border-radius:999px;background:rgba(255,253,248,.95);border:1px solid rgba(184,145,63,.5);
     font-size:11.5px;font-weight:700;color:#4a3a1e;box-shadow:0 8px 18px -12px rgba(90,64,30,.8);cursor:pointer}
@@ -1363,8 +1383,8 @@ body.stageFull .backdrop{z-index:65}
         </button>
         <button class="zoomBtn" id="zoomOut" type="button" aria-label="축소" title="축소">−</button>
         <button class="zoomBtn" id="zoomIn" type="button" aria-label="확대" title="확대">＋</button>
-        <button id="zoomFit" type="button" aria-label="전체 보기" title="전체 보기">
-          <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <button id="zoomFit" type="button" aria-label="화면 맞춤" title="화면 맞춤">
+          <svg viewBox="0 0 24 24"><path d="M13 11l7-7M14 4h6v6M11 13l-7 7M10 20H4v-6"/></svg>
         </button>
         <button id="fullBtn" type="button" aria-label="전체화면" title="전체화면" aria-pressed="false">
           <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M20 15v5h-5M4 15v5h5"/></svg>
