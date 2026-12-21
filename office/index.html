@@ -1224,6 +1224,82 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 /* 3D 서점 표지·앱 클릭 커서 */
 #world [data-book],#world [data-open]{cursor:pointer}
 
+/* ── 확대·전체화면 새 도구 (넓은 화면에서는 숨기고 폰에서만 크게 보여 준다) ── */
+#fullBtn{display:none}
+.zoomBadge,.stageInfo,.gestureHint{display:none}
+.lbl.lblOff{opacity:0;visibility:hidden;pointer-events:none}
+/* 전체화면(폰): 3D 오피스를 화면 전체로 */
+body.stageFull .stage{position:fixed;inset:0;z-index:60;width:100vw;height:100dvh;border-radius:0;border:0;box-shadow:none}
+body.stageFull .topbar,body.stageFull .foot{display:none!important}
+body.stageFull .main{padding:0;overflow:visible}
+body.stageFull .panel{z-index:70}
+body.stageFull .backdrop{z-index:65}
+
+/* ── 폰(≤640px): 3D 오피스를 폰 화면 꽉 차게 + 손가락 핀치 줌·드래그 + 접히는 하단 시트 ── */
+@media (max-width:640px){
+  html,body{height:100%;overflow:hidden}
+  #app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  /* ① 상단 헤더를 슬림하게 */
+  .topbar{padding:5px 10px;gap:6px;flex-wrap:nowrap}
+  .brand{gap:7px}
+  .emblem{flex:0 0 28px;width:28px;height:28px;border-radius:9px}
+  .emblem svg{width:15px;height:15px}
+  .brandTxt .kick{display:none}
+  .brandTxt h1{font-size:13.5px;letter-spacing:-.03em}
+  .brandTxt h1 em{display:none}
+  .brandTxt .role{display:none}
+  .newsPill,.livePill{display:none!important}
+  .visitor{padding:3px 8px 3px 4px;gap:4px;font-size:10.5px;max-width:96px}
+  .visitor .av{flex:0 0 20px;width:20px;height:20px;font-size:10px}
+  .visitor b{max-width:54px}
+  .welcomeBtn{padding:0;width:30px;height:30px;justify-content:center;border-radius:10px}
+  .welcomeBtn .wbLbl{display:none}
+  /* ② 3D 스테이지가 남은 화면을 전부 채운다 */
+  .main{flex:1 1 auto;min-height:0;flex-direction:column;gap:0;padding:5px;overflow:hidden}
+  .stage{flex:1 1 auto;height:auto;min-height:0;width:100%;border-radius:16px}
+  .foot{display:none}
+  /* 슬림 층 버튼 */
+  .floorBar{left:5px;top:5px;width:calc(100% - 10px);padding:2px;gap:2px;border-radius:12px}
+  .flBtn{padding:3px 2px 4px;border-radius:8px}
+  .flBtn b{font-size:11px}
+  .flBtn span{font-size:7.5px}
+  .hudLive,.hint{display:none}
+  .chipsRail{display:none!important}
+  /* 오른쪽 아래 큼직한 터치 버튼: ＋ · − · 전체화면 · 맞춤 · 움직임 */
+  .hudCtl{right:7px;bottom:10px;top:auto;flex-direction:column;gap:7px;align-items:flex-end}
+  .hudCtl button{width:46px;height:46px;border-radius:14px;background:rgba(255,253,248,.96)}
+  .hudCtl button svg{width:21px;height:21px}
+  .hudCtl .zoomBtn{font-size:24px}
+  .hudCtl .motionBtn{order:9;width:36px;height:36px;border-radius:11px}
+  .hudCtl .motionBtn svg{width:15px;height:15px}
+  #zoomIn{order:1}#zoomOut{order:2}#fullBtn{order:3}#zoomFit{order:4}
+  #fullBtn{display:grid}
+  .zoomBadge{display:inline-flex;align-items:center;position:absolute;left:8px;top:48px;z-index:9;
+    padding:3px 9px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(184,145,63,.4);
+    font-size:10.5px;font-weight:700;color:var(--gold-2);pointer-events:none;box-shadow:0 6px 14px -12px rgba(90,64,30,.7)}
+  .stageInfo{display:inline-flex;align-items:center;gap:4px;position:absolute;left:8px;bottom:12px;z-index:9;
+    padding:9px 12px;border-radius:999px;background:rgba(255,253,248,.95);border:1px solid rgba(184,145,63,.5);
+    font-size:11.5px;font-weight:700;color:#4a3a1e;box-shadow:0 8px 18px -12px rgba(90,64,30,.8);cursor:pointer}
+  .gestureHint{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;
+    margin:0;padding:7px 13px;border-radius:999px;background:rgba(43,36,25,.8);color:#fff8e6;font-size:11px;font-weight:600;
+    white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+  .gestureHint.show{opacity:1}
+  /* ③ 하단 상세 패널: 기본은 접힌 시트, 책·구역을 탭할 때만 올라온다 */
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:40;width:auto;margin:0;max-height:82vh;max-height:82dvh;
+    border:0;border-top:1px solid rgba(184,145,63,.4);border-radius:22px 22px 0 0;
+    transform:translateY(104%);transition:transform .38s cubic-bezier(.3,.9,.2,1);
+    box-shadow:0 -30px 70px -30px rgba(74,52,20,.5)}
+  .panel.open{transform:none}
+  .phClose{display:grid}
+  .panelHead{padding:15px 13px 9px}
+  .panelHead::before{display:block;content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    width:40px;height:4px;border-radius:99px;background:rgba(140,110,60,.3)}
+  .backdrop{display:block}
+  .panelBody{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding:12px 13px}
+  .panelBody.chatMode{height:min(56dvh,460px);min-height:280px;overflow:hidden}
+  .panelFoot{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body>
@@ -1282,7 +1358,13 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
         <button id="zoomFit" type="button" aria-label="전체 보기" title="전체 보기">
           <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
         </button>
+        <button id="fullBtn" type="button" aria-label="전체화면" title="전체화면" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M20 15v5h-5M4 15v5h5"/></svg>
+        </button>
       </div>
+      <span class="zoomBadge" id="zoomBadge" aria-hidden="true">100%</span>
+      <button class="stageInfo" id="stageInfo" type="button" aria-label="이 층 안내 열기">☰ 안내</button>
+      <p class="gestureHint" id="gestureHint" aria-hidden="true">두 손가락으로 벌려 확대 · 끌어서 이동</p>
       <div class="chipsRail" id="chipsRail" role="tablist" aria-label="부서 이동"></div>
     </section>
 
@@ -4637,35 +4719,70 @@ var Room = (function(){
   function WY(x,y,z){ return (x+y)*0.5-(z||0) - VB.y; }
 
   /* ── 화면(카메라) ─────────────────────────── */
-  var view = { z:0.5, x:0, y:0, min:0.12, max:2.4 };
-  function stageBox(){ var r = stage.getBoundingClientRect(); return { w:r.width, h:r.height - 34 }; }
+  var view = { z:0.5, x:0, y:0 };
+  /* viewMode: "fill"(폰 기본·화면 꽉 채움) · "fit"(맞춤·전체 보기) · "free"(손으로 조절) */
+  var viewMode = "fit";
+  var MIN_FIT = 0.4, MAX_FIT = 6.0;   /* 맞춤 배율의 0.4배까지 축소 · 6배까지 확대 */
+  function stageBox(){
+    var r = stage.getBoundingClientRect();
+    /* 폰은 위의 층 버튼 자리(46px)를 비우고, 넓은 화면은 아래 여백(34px)만 비운다 */
+    if(isPhone()) return { w:r.width, h:Math.max(120, r.height - 46), oy:46 };
+    return { w:r.width, h:Math.max(120, r.height - 34), oy:0 };
+  }
   function fitZoom(){ var s = stageBox(); return Math.min(s.w/BB.w, s.h/BB.h); }
+  function fillZoom(){ var s = stageBox(); return Math.max(s.w/BB.w, s.h/BB.h); }
+  function minZoom(){ return fitZoom()*MIN_FIT; }
+  function maxZoom(){ return Math.max(fitZoom()*MAX_FIT, 1.2); }
 
   function clampPan(){
-    var s = stageBox(), w = VB.w*view.z, h = VB.h*view.z;
-    if(w <= s.w) view.x = (s.w-w)/2; else view.x = Math.min(0, Math.max(s.w-w, view.x));
-    if(h <= s.h) view.y = (s.h-h)/2; else view.y = Math.min(0, Math.max(s.h-h, view.y));
+    var s = stageBox(), z = view.z;
+    var bx = (BB.x - VB.x)*z, by = (BB.y - VB.y)*z, bw = BB.w*z, bh = BB.h*z;
+    if(bw <= s.w) view.x = (s.w - bw)/2 - bx;
+    else view.x = Math.min(-bx, Math.max(s.w - bx - bw, view.x));
+    if(bh <= s.h) view.y = s.oy + (s.h - bh)/2 - by;
+    else view.y = Math.min(s.oy - by, Math.max(s.oy + s.h - by - bh, view.y));
   }
   function applyView(){
     world.style.transform = "translate("+view.x.toFixed(2)+"px,"+view.y.toFixed(2)+"px) scale("+view.z+")";
     world.style.setProperty("--inv", Math.max(0.75, Math.min(4.6, 1/view.z)).toFixed(3));
     layoutLabels();
     updateWorkChips();
+    var zb = $("zoomBadge");
+    if(zb){ var fz = fitZoom(); zb.textContent = Math.max(1, Math.round(view.z / fz * 100)) + "%"; }
   }
-  /* 전체 보기: 방 그림 전체(벽·창·모든 방)가 잘림 없이 한 화면에 꼭 맞게 */
+  /* 전체 보기(맞춤): 방 그림 전체(벽·창·모든 방)가 잘림 없이 한 화면에 꼭 맞게 */
   function fitView(){
     var s = stageBox();
-    view.z = Math.min(s.w/BB.w, s.h/BB.h) * 0.965;
+    viewMode = "fit";
+    view.z = fitZoom() * 0.965;
     view.x = (s.w - BB.w*view.z)/2 - (BB.x - VB.x)*view.z;
-    view.y = (s.h - BB.h*view.z)/2 - (BB.y - VB.y)*view.z;
+    view.y = s.oy + (s.h - BB.h*view.z)/2 - (BB.y - VB.y)*view.z;
     applyView();
+  }
+  /* 폰 기본 화면: 층 그림이 세로 화면을 꽉 채우도록(가로는 잘라 내고 끌어서 이동) */
+  function phoneFillView(){
+    if(!isPhone()){ fitView(); return; }
+    var s = stageBox();
+    viewMode = "fill";
+    view.z = fillZoom() * 1.002;
+    var p = Room.PLACE[state.zone] || Room.PLACE[ORDER[0]];
+    if(p){
+      view.x = s.w*0.5 - WX(p.x, p.y)*view.z;
+      view.y = s.oy + s.h*0.5 - WY(p.x, p.y, 50)*view.z;
+    }else{
+      view.x = s.w/2 - ((BB.x - VB.x) + BB.w/2)*view.z;
+      view.y = s.oy + s.h/2 - ((BB.y - VB.y) + BB.h/2)*view.z;
+    }
+    clampPan(); applyView();
   }
   function focusZone(id){
     if(!isMobile() || !Room.PLACE[id]) return;
     var p = Room.PLACE[id] || Room.PLACE[ORDER[0]] || { x:660, y:510 }, s = stageBox();
     var z = Math.max(view.z, fitZoom()*1.55);
+    z = Math.min(z, maxZoom());
     var tx = s.w/2 - WX(p.x,p.y)*z;
-    var ty = s.h*0.44 - WY(p.x,p.y,60)*z;
+    var ty = s.oy + s.h*0.44 - WY(p.x,p.y,60)*z;
+    viewMode = "free";
     animateView(z, tx, ty, 620);
   }
   var animId = null;
@@ -4686,12 +4803,14 @@ var Room = (function(){
   function zoomAt(factor, cx, cy){
     var s = stageBox();
     cx = (cx === undefined) ? s.w/2 : cx;
-    cy = (cy === undefined) ? s.h/2 : cy;
-    var z = Math.max(view.min, Math.min(view.max, view.z*factor));
+    cy = (cy === undefined) ? s.oy + s.h/2 : cy;
+    var z = Math.max(minZoom(), Math.min(maxZoom(), view.z*factor));
+    if(z === view.z){ clampPan(); applyView(); return; }
     var k = z/view.z;
     view.x = cx - (cx - view.x)*k;
     view.y = cy - (cy - view.y)*k;
     view.z = z;
+    viewMode = "free";
     clampPan(); applyView();
   }
 
@@ -4713,16 +4832,27 @@ var Room = (function(){
     });
   }
   function layoutLabels(){
-    var pin = stageBox().w < 720;
+    var s = stageBox();
+    var pin = s.w < 720;
+    /* 확대 중에는 화면 밖 이름표를 가장자리에 붙여 쌓지 않고 숨긴다 */
+    var zoomed = view.z > fitZoom()*1.12;
     Room.LABELS.forEach(function(L){
       var el = labelEls[L.id]; if(!el) return;
       el.setAttribute("data-pin", pin ? "1" : "0");
-      var sw = stageBox().w;
       var lx = view.x + WX(L.x,L.y)*view.z;
       var ly = view.y + WY(L.x,L.y,L.z)*view.z;
-      lx = Math.max(pin ? 24 : 74, Math.min(sw - (pin ? 24 : 74), lx));
+      var off = false;
+      var tiny = view.z < fitZoom()*0.82;
+      if(tiny){ off = true; }
+      else if(zoomed){
+        var mx = pin ? 34 : 84;
+        if(lx < mx || lx > s.w - mx || ly < s.oy + 14 || ly > s.oy + s.h + 6) off = true;
+      }else{
+        lx = Math.max(pin ? 24 : 74, Math.min(s.w - (pin ? 24 : 74), lx));
+      }
       el.style.left = lx.toFixed(1)+"px";
       el.style.top  = ly.toFixed(1)+"px";
+      el.classList.toggle("lblOff", off);
     });
     measureLabels();
     if(actors && actors.length){
@@ -4738,7 +4868,7 @@ var Room = (function(){
     var st = stage.getBoundingClientRect();
     labelBoxes = [];
     Room.LABELS.forEach(function(L){
-      var el = labelEls[L.id]; if(!el) return;
+      var el = labelEls[L.id]; if(!el || el.classList.contains("lblOff")) return;
       var r = el.getBoundingClientRect();
       if(!r.width || !r.height) return;
       labelBoxes.push({ x:r.left-st.left+r.width/2, y:r.top-st.top, w:r.width, h:r.height });
@@ -6587,7 +6717,8 @@ var Room = (function(){
     renderPanel(first);
     if(fid === "1F" && window.OfficeVoice) window.OfficeVoice.room(first);
 
-    fitView();
+    if(isPhone()) phoneFillView(); else fitView();
+    if(isPhone()) showGestureHint();
   }
 
   /* 층을 바꾸면 그 층에 있는 직원만 세우고, 없으면 숨긴다 */
@@ -6626,58 +6757,85 @@ var Room = (function(){
   }
 
   /* ── 카메라 조작 ───────────────────────────── */
-  var pointers = {}, dragging = false, dragMoved = 0, lastPt = null, pinchDist = 0;
+  var pointers = {}, dragging = false, dragMoved = 0, lastPt = null, pinch = null;
+  function uiHit(t){ return !!(t && t.closest && t.closest(".lbl,.hudCtl,.chipsRail,.floorBar,.stageInfo")); }
+  function beginPinch(){
+    var ids = Object.keys(pointers); if(ids.length < 2){ pinch = null; return; }
+    var a = pointers[ids[0]], b = pointers[ids[1]];
+    pinch = { d: Math.hypot(a.x-b.x, a.y-b.y) || 1, cx:(a.x+b.x)/2, cy:(a.y+b.y)/2 };
+  }
   stage.addEventListener("pointerdown", function(e){
-    if(e.target.closest(".lbl") || e.target.closest(".hudCtl") || e.target.closest(".chipsRail") || e.target.closest(".floorBar")) return;
+    if(uiHit(e.target)) return;
     pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
     stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
-    if(Object.keys(pointers).length === 1){
+    var n = Object.keys(pointers).length;
+    if(n === 1){
       dragging = true; dragMoved = 0; lastPt = { x:e.clientX, y:e.clientY };
       stage.classList.add("dragging");
-    }else if(Object.keys(pointers).length === 2){
-      var ids = Object.keys(pointers);
-      pinchDist = Math.hypot(pointers[ids[0]].x-pointers[ids[1]].x, pointers[ids[0]].y-pointers[ids[1]].y);
+    }else if(n === 2){
+      dragging = false; dragMoved = 99;
+      beginPinch();
     }
   });
   stage.addEventListener("pointermove", function(e){
     if(!pointers[e.pointerId]) return;
     pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
     var ids = Object.keys(pointers);
-    if(ids.length === 2 && pinchDist){
-      var d = Math.hypot(pointers[ids[0]].x-pointers[ids[1]].x, pointers[ids[0]].y-pointers[ids[1]].y);
+    if(ids.length >= 2 && pinch){
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x-b.x, a.y-b.y);
+      var mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
       var r = stage.getBoundingClientRect();
-      var mx = (pointers[ids[0]].x + pointers[ids[1]].x)/2 - r.left;
-      var my = (pointers[ids[0]].y + pointers[ids[1]].y)/2 - r.top;
-      if(Math.abs(d - pinchDist) > 2){ zoomAt(d/pinchDist, mx, my); pinchDist = d; }
+      if(d > 0 && pinch.d > 0){
+        /* 두 손가락 가운데가 움직인 만큼 화면도 따라 움직이고, 벌린 비율만큼 확대 */
+        view.x += mx - pinch.cx; view.y += my - pinch.cy;
+        var k = d / pinch.d;
+        if(Math.abs(k - 1) > 0.001) zoomAt(k, mx - r.left, my - r.top);
+        else { clampPan(); applyView(); }
+      }
+      pinch = { d: d || 1, cx:mx, cy:my };
+      dragMoved = 99;
       return;
     }
     if(dragging && lastPt){
       var dx = e.clientX - lastPt.x, dy = e.clientY - lastPt.y;
       dragMoved += Math.abs(dx)+Math.abs(dy);
       view.x += dx; view.y += dy; lastPt = { x:e.clientX, y:e.clientY };
+      viewMode = "free";
       clampPan(); applyView();
     }
   });
   function endPointer(e){
+    if(!pointers[e.pointerId]) return;
     delete pointers[e.pointerId];
-    if(Object.keys(pointers).length < 2) pinchDist = 0;
-    if(Object.keys(pointers).length === 0){
-      dragging = false; stage.classList.remove("dragging");
-      if(dragMoved < 6){
-        /* 2F 서점 — 3D 표지·앱을 누르면 안내 패널에서 상세를 연다 */
-        var under = document.elementFromPoint(e.clientX, e.clientY);
-        var hit = (under && under.closest) ? under.closest("[data-book],[data-open]") : null;
-        if(hit && floor === "2F" && window.OfficeShop){
-          if(hit.hasAttribute("data-book")) window.OfficeShop.openBook(hit.getAttribute("data-book"));
-          else window.OfficeShop.openZone(hit.getAttribute("data-open"));
-          return;
-        }
-        if(e.target === stage) closeSheet();
+    var ids = Object.keys(pointers);
+    if(ids.length === 1){
+      /* 핀치에서 손가락 하나를 떼면 남은 손가락으로 바로 이어서 끌 수 있게 */
+      var p = pointers[ids[0]];
+      lastPt = { x:p.x, y:p.y }; pinch = null; dragging = true; dragMoved = 99;
+      return;
+    }
+    if(ids.length >= 2){ beginPinch(); return; }
+    pinch = null;
+    dragging = false; stage.classList.remove("dragging");
+    if(dragMoved < 6){
+      /* 2F 서점 — 3D 표지·앱을 누르면 안내 패널에서 상세를 연다 */
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var hit = (under && under.closest) ? under.closest("[data-book],[data-open]") : null;
+      if(hit && floor === "2F" && window.OfficeShop){
+        if(hit.hasAttribute("data-book")) window.OfficeShop.openBook(hit.getAttribute("data-book"));
+        else window.OfficeShop.openZone(hit.getAttribute("data-open"));
+        return;
       }
+      if(e.target === stage) closeSheet();
     }
   }
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
+  /* 사파리 기본 제스처(페이지 전체 확대)와 겹치지 않게 */
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){
+    stage.addEventListener(t, function(e){ e.preventDefault(); }, { passive:false });
+  });
 
   stage.addEventListener("wheel", function(e){
     e.preventDefault();
@@ -6686,14 +6844,38 @@ var Room = (function(){
   }, { passive:false });
 
   stage.addEventListener("dblclick", function(e){
-    if(e.target.closest(".lbl") || e.target.closest(".hudCtl") || e.target.closest(".floorBar")) return;
+    if(uiHit(e.target)) return;
     var r = stage.getBoundingClientRect();
     zoomAt(1.5, e.clientX-r.left, e.clientY-r.top);
   });
 
-  $("zoomIn").addEventListener("click", function(){ zoomAt(1.28); });
-  $("zoomOut").addEventListener("click", function(){ zoomAt(0.78); });
+  $("zoomIn").addEventListener("click", function(){ zoomAt(1.5); });
+  $("zoomOut").addEventListener("click", function(){ zoomAt(0.67); });
   $("zoomFit").addEventListener("click", function(){ fitView(); });
+  $("fullBtn").addEventListener("click", function(){
+    var on = !document.body.classList.contains("stageFull");
+    document.body.classList.toggle("stageFull", on);
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    this.setAttribute("aria-label", on ? "전체화면 닫기" : "전체화면");
+    this.title = on ? "전체화면 닫기" : "전체화면";
+    if(viewMode === "fill") phoneFillView();
+    else if(viewMode === "fit") fitView();
+    else { clampPan(); applyView(); }
+  });
+  $("stageInfo").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(panel.classList.contains("open")) closeSheet(); else openZone(state.zone, true);
+  });
+  /* 폰에서 처음 한 번만 손짓 안내를 보여 준다 */
+  var hintTimer = null, hintShown = false;
+  function showGestureHint(){
+    if(!isPhone() || hintShown) return;
+    hintShown = true;
+    var h = $("gestureHint"); if(!h) return;
+    h.classList.add("show");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ h.classList.remove("show"); }, 5200);
+  }
 
   /* ── 움직임 토글 ───────────────────────────── */
   function applyMotion(){
@@ -6721,7 +6903,8 @@ var Room = (function(){
     var map = { ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right" };
     if(map[e.key]){ e.preventDefault(); moveDir(map[e.key]); }
     if(e.key === "Escape"){
-      if(!intro.hidden && !intro.classList.contains("gone")){ enter(true); }
+      if(document.body.classList.contains("stageFull")){ $("fullBtn").click(); }
+      else if(!intro.hidden && !intro.classList.contains("gone")){ enter(true); }
       else closeSheet();
     }
     if(e.key === "Enter" && !panel.classList.contains("open") && isMobile()){ openZone(state.zone, true); }
@@ -6781,9 +6964,10 @@ var Room = (function(){
   backdrop.addEventListener("click", closeSheet);
 
   window.addEventListener("resize", function(){
-    /* 전체 보기 상태에서 화면이 바뀌면(회전·주소창) 다시 꼭 맞춤 */
-    if(view.z <= fitZoom()*1.02) fitView();
-    else { clampPan(); applyView(); }
+    /* 화면이 바뀌면(회전·주소창·전체화면): 맞춤/꽉 채움 상태는 다시 계산한다 */
+    if(viewMode === "fill" && isPhone()) phoneFillView();
+    else if(viewMode === "fit") fitView();
+    else { view.z = Math.max(minZoom(), Math.min(maxZoom(), view.z)); clampPan(); applyView(); }
     layoutLabels();
   });
 
@@ -6861,9 +7045,12 @@ var Room = (function(){
     renderPanel("desk");
     applyMotion();
 
-    /* 카메라: 폰은 처음부터 전체 보기, 넓은 화면은 살짝 당겨 들어갔다가 전체 보기로 */
+    /* 카메라: 폰은 화면을 꽉 채우는 기본 보기, 넓은 화면은 살짝 당겨 들어갔다가 전체 보기로 */
     fitView();
-    if(!isPhone()){
+    if(isPhone()){
+      phoneFillView();
+      setTimeout(showGestureHint, 700);
+    }else{
       var s = stageBox(), desk = Room.PLACE.desk;
       var z0 = fitZoom()*1.42;
       view.z = z0;
