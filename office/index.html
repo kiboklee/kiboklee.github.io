@@ -1168,7 +1168,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 .shopCard:hover{transform:translateY(-1px);border-color:rgba(184,145,63,.55);background:linear-gradient(160deg,#fffdf6,#fbf1dd)}
 .shopCard:active{transform:scale(.985)}
 .shopCard .sbCover{flex:0 0 52px;width:52px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:radial-gradient(80% 72% at 50% 38%,#fffdf7,#f1e7d4);box-shadow:inset 0 0 0 1px rgba(120,90,50,.18)}
-.shopCard .sbCover img{max-width:46px;max-height:66px;width:auto;height:auto;display:block;box-shadow:0 2px 5px -2px rgba(30,18,4,.5)}
+.shopCard .sbCover img{max-width:45px;max-height:65px;width:auto;height:auto;display:block;border-radius:1.5px 2.5px 2.5px 1.5px;border-right:2.5px solid #efe3c7;box-shadow:2px 2px 5px -1px rgba(30,18,4,.5),0 0 0 1px rgba(60,36,14,.18)}
 .shopCard .sbTx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .shopCard .sbTitle{font-family:var(--serif);font-size:13.5px;font-weight:700;line-height:1.32;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 .shopCard .sbEn{font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:0}
@@ -1179,8 +1179,12 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 .shopLinks{margin-top:12px}
 .shopLinks .btn{margin-bottom:7px}
 .shopDetail .sdTop{display:flex;gap:13px;align-items:flex-start;margin-bottom:11px}
-.shopDetail .sdCover{flex:0 0 108px;width:108px;display:flex;align-items:center;justify-content:center;padding:9px 6px;border-radius:12px;background:radial-gradient(80% 72% at 50% 38%,#fffdf7,#f2e8d6);box-shadow:inset 0 0 0 1px rgba(120,90,50,.18)}
-.shopDetail .sdCover img{max-width:96px;max-height:140px;width:auto;height:auto;display:block;box-shadow:0 5px 10px -4px rgba(24,12,2,.5)}
+.shopDetail .sdCover{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:12px 12px 13px 15px;border-radius:12px;background:radial-gradient(80% 72% at 50% 38%,#fffdf7,#f2e8d6);box-shadow:inset 0 0 0 1px rgba(120,90,50,.18)}
+.shopDetail .sdBook{position:relative;display:inline-block;padding:0 6px 0 10px;filter:drop-shadow(0 8px 7px rgba(24,12,2,.34))}
+.shopDetail .sdBook::before{content:"";position:absolute;left:0;top:2.5px;bottom:2.2px;width:11px;border-radius:5px 1px 1px 5px;background:linear-gradient(90deg,#2a1b0d 0%,#6b4a2a 34%,#8d6539 58%,#4a3018 100%);box-shadow:inset -1.5px 0 0 rgba(0,0,0,.32),inset 1.5px 0 0 rgba(255,255,255,.2)}
+.shopDetail .sdBook::after{content:"";position:absolute;right:0;top:1.8px;bottom:1.2px;width:7px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(90deg,#fffdf4 0 1px,#e2d4b2 1px 2px,#f8f1dc 2px 3.5px);box-shadow:1.5px 0 0 rgba(72,46,20,.42),2.5px 1px 0 rgba(72,46,20,.18)}
+.shopDetail .sdBook img{position:relative;z-index:2;display:block;max-width:96px;max-height:140px;width:auto;height:auto;border-radius:2px 1px 1px 2px;box-shadow:0 0 0 1px rgba(60,36,14,.28)}
+.shopDetail .sdBook i{position:absolute;z-index:3;left:10px;right:6px;top:0;bottom:0;pointer-events:none;border-radius:2px 1px 1px 2px;background:linear-gradient(100deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 9%,rgba(255,255,255,0) 30%,rgba(0,0,0,0) 82%,rgba(0,0,0,.18) 100%)}
 .shopDetail .sdInfo{flex:1 1 auto;min-width:0}
 .sdTitle{margin:6px 0 0;font:700 16px/1.32 var(--serif);color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 .sdTitle.en{font-family:Georgia,'Times New Roman',serif;font-size:15px;letter-spacing:0}
@@ -1218,8 +1222,12 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 @media (max-width:480px){
   .shopApp{flex-wrap:wrap}
   .shopApp .saOpen{flex:1 1 100%;margin-top:2px}
-  .shopDetail .sdCover{flex:0 0 92px;width:92px}
-  .shopDetail .sdCover img{max-width:82px;max-height:120px}
+  .shopDetail .sdCover{padding:10px 8px 11px 12px}
+  .shopDetail .sdBook{padding:0 5px 0 9px}
+  .shopDetail .sdBook::before{width:10px}
+  .shopDetail .sdBook::after{width:6px}
+  .shopDetail .sdBook i{left:9px;right:5px}
+  .shopDetail .sdBook img{max-width:78px;max-height:116px}
 }
 /* 3D 서점 표지·앱 클릭 커서 */
 #world [data-book],#world [data-open]{cursor:pointer}
@@ -1523,6 +1531,10 @@ body.stageFull .backdrop{z-index:65}
   <linearGradient id="gFloorSport" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset=".5" stop-color="#f4e4c8"/><stop offset="1" stop-color="#e8d2ad"/></linearGradient>
   <linearGradient id="gWallSport" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf8"/><stop offset=".55" stop-color="#e2f3ec"/><stop offset="1" stop-color="#cfe9df"/></linearGradient>
   <linearGradient id="gMirror" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".55" stop-color="#d3ebf6"/><stop offset="1" stop-color="#b9dcec"/></linearGradient>
+  <!-- ── 2F 도톰한 입체 책(종이 블록·윗면·표지 광택) ── -->
+  <linearGradient id="gBookPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e3"/><stop offset=".55" stop-color="#efdcb6"/><stop offset="1" stop-color="#d5bf93"/></linearGradient>
+  <linearGradient id="gBookTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e6d5b2"/></linearGradient>
+  <linearGradient id="gBookSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".07" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".32" stop-color="#ffffff" stop-opacity="0"/><stop offset=".86" stop-color="#2a1606" stop-opacity="0"/><stop offset="1" stop-color="#2a1606" stop-opacity=".20"/></linearGradient>
 </defs></svg>
 
 <script>
@@ -3283,18 +3295,69 @@ var Room = (function(){
   };
   /* 출간 예정 3권 — 표지 위에 금빛 "출간 예정" 배지 */
   var SHOP_SOON_KEYS = { "jjw-slowclock":1, "zwc-ledger":1, "jjc-twokeys":1 };
+  /* 책 두께 — 쪽수에 따라 자연스럽게 차등 (228쪽 실전서가 가장 두껍고, 52쪽 수필집도 입체감이 분명하도록)
+     기준 높이 170에서 52쪽 ≈ 14.9 · 72쪽 ≈ 15.8 · 84쪽 ≈ 16.4 · 114쪽 ≈ 18.0 · 146쪽 ≈ 19.7 · 228쪽 ≈ 24.0 */
+  var SHOP_PAGES = { coloring:114, garden:114, snow:56, eunsol:56, xmas:114, agent2:228, agent1:146, auto:108,
+    "en-heart":116, "en-garden":114, "en-xmas":114, "en-cafe":104, "en-agent":228,
+    "jjw-slowclock":52, "zwc-ledger":84, "jjc-twokeys":72 };
+  function shopThick(key, h){
+    var pg = SHOP_PAGES[key] || 110;
+    return (12.0 + 12.0*(pg/228)) * (h/170);
+  }
   function shopRowWidth(h, keys, gap){
     var t = 0, i;
-    for(i=0;i<keys.length;i++) t += h*(SHOP_COVER[keys[i]]||.70);
+    for(i=0;i<keys.length;i++) t += h*(SHOP_COVER[keys[i]]||.70) + shopThick(keys[i], h);
     return t + gap*Math.max(0, keys.length-1);
   }
+  function shopPoly(pts, fill, extra){
+    var s = [], i;
+    for(i=0;i<pts.length;i++) s.push(f(pts[i][0])+","+f(pts[i][1]));
+    return '<polygon points="'+s.join(" ")+'" fill="'+fill+'"'+(extra?" "+extra:"")+'/>';
+  }
+  function shopSeg(a, b, extra){
+    return '<path d="M'+f(a[0])+" "+f(a[1])+" L"+f(b[0])+" "+f(b[1])+'" fill="none" '+(extra||"")+'/>';
+  }
+  function shopMix(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+  /* 도톰한 입체 책 (벽면 진열용 · 부크크 스타일)
+     · 앞표지 (u,v,w,h), 벽에 닿은 뒤판은 두께 d만큼 안쪽(뒷벽: 오른쪽 위 / 왼쪽 벽: 왼쪽 위로 두께가 보임)
+     · 옆면 = 종이 블록(크림색 + 가는 세로 종이 결 + 표지 보드 테두리), 윗면 = 위쪽 종이 결
+     · 벽에 드리우는 부드러운 3겹 그림자 + 선반 접촉 그림자 + 앞표지 모서리 하이라이트·광택 */
   function shopCoverArt(u, v, h, key, opt){
     opt = opt || {};
-    var ar = SHOP_COVER[key] || .70, w = h*ar;
+    var left = (opt.wall === "left");
+    var ar = SHOP_COVER[key] || .70, w = h*ar, d = shopThick(key, h);
+    var bu = left ? (u - d) : (u + d), bv = v - d;
+    var FTL=[u,v], FTR=[u+w,v], FBL=[u,v+h], FBR=[u+w,v+h];
+    var BTL=[bu,bv], BTR=[bu+w,bv], BBL=[bu,bv+h], BBR=[bu+w,bv+h];
+    var sTopA = left ? FTL : FTR, sTopB = left ? BTL : BTR;
+    var sBotA = left ? FBL : FBR, sBotB = left ? BBL : BBR;
     var o = '<g data-book="'+key+'" style="cursor:pointer">';
-    o += '<rect x="'+f(u+4)+'" y="'+f(v+5)+'" width="'+f(w)+'" height="'+f(h)+'" fill="rgba(30,16,4,.36)"/>';
-    o += '<rect x="'+f(u-2.4)+'" y="'+f(v-2.4)+'" width="'+f(w+4.8)+'" height="'+f(h+4.8)+'" fill="#fdf8ec" stroke="rgba(120,90,50,.48)" stroke-width="1"/>';
+    /* 1) 벽면 드롭 그림자(3겹) + 선반 접촉 그림자 */
+    var shx = left ? u : (bu - 0), shy = left ? v : bv;
+    var so = left ? [2, 6, 11] : [2, 5, 9], sv = left ? [5, 10, 16] : [4, 8, 13], sa = [".20", ".13", ".08"];
+    for(var si=0; si<3; si++){
+      o += '<rect x="'+f(shx+so[si])+'" y="'+f(shy+sv[si])+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+(3+si*1.5)+'" fill="rgba(52,30,10,'+sa[si]+')"/>';
+    }
+    o += '<rect x="'+f(Math.min(u,bu)-4)+'" y="'+f(v+h-2)+'" width="'+f(w+d+10)+'" height="6" rx="2.4" fill="rgba(56,32,10,.24)"/>';
+    /* 2) 종이 블록 옆면(도톰한 두께) */
+    o += shopPoly([sTopA, sTopB, sBotB, sBotA], "url(#gBookPage)");
+    o += shopPoly([shopMix(sTopB,sTopA,.82), sTopB, sBotB, shopMix(sBotB,sBotA,.82)], "rgba(64,38,14,.42)");
+    o += shopPoly([shopMix(sTopA,sTopB,.02), shopMix(sTopA,sTopB,.13), shopMix(sBotA,sBotB,.13), shopMix(sBotA,sBotB,.02)], "rgba(255,253,244,.72)");
+    var q, fr;
+    for(q=1;q<=5;q++){
+      fr = 0.13 + q*0.115;
+      o += shopSeg(shopMix(sTopA,sTopB,fr), shopMix(sBotA,sBotB,fr), 'stroke="rgba(122,88,44,.30)" stroke-width=".6"');
+    }
+    o += shopSeg(shopMix(sTopA,sTopB,.13), shopMix(sBotA,sBotB,.13), 'stroke="rgba(96,62,26,.42)" stroke-width=".7"');
+    o += shopSeg(shopMix(sTopA,sTopB,.82), shopMix(sBotA,sBotB,.82), 'stroke="rgba(60,34,10,.35)" stroke-width=".7"');
+    /* 3) 윗면(위쪽 종이 결) */
+    o += shopPoly([FTL, FTR, BTR, BTL], "url(#gBookTop)", 'stroke="rgba(120,86,46,.45)" stroke-width=".7"');
+    o += shopSeg(FTL, FTR, 'stroke="rgba(255,255,255,.9)" stroke-width="1.3"');
+    /* 4) 앞표지 — 표지 판 테두리 + 표지 그림 + 모서리 하이라이트·광택 */
+    o += '<rect x="'+f(u-1)+'" y="'+f(v-1)+'" width="'+f(w+2)+'" height="'+f(h+2)+'" rx="1.6" fill="#3d2711" opacity=".34"/>';
     o += '<image href="../books/covers/'+key+'.webp" x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" preserveAspectRatio="xMidYMid meet" data-book="'+key+'"/>';
+    o += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" fill="url(#gBookSheen)" pointer-events="none"/>';
+    o += '<path d="M'+f(u+1.4)+' '+f(v+h-2)+' L'+f(u+1.4)+' '+f(v+1.4)+' L'+f(u+w-2)+' '+f(v+1.4)+'" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round" pointer-events="none"/>';
     if(SHOP_SOON_KEYS[key]){
       var bw = 66, bh = 21, bx = u + w - bw - 5, by = v + 5;
       o += '<rect x="'+f(bx)+'" y="'+f(by)+'" width="'+bw+'" height="'+bh+'" rx="5" fill="#FFF4CC" stroke="#C9971C" stroke-width="1.5"/>';
@@ -3307,11 +3370,12 @@ var Room = (function(){
     o += '</g>';
     return o;
   }
-  function shopCoverRow(x, v, h, keys, gap, tags){
+  function shopCoverRow(x, v, h, keys, gap, tags, wall){
     var o = "", u = x, i;
     for(i=0;i<keys.length;i++){
-      o += shopCoverArt(u, v, h, keys[i], (tags && tags[keys[i]]) ? {tag:tags[keys[i]]} : null);
-      u += h*(SHOP_COVER[keys[i]]||.70) + gap;
+      var opt = (tags && tags[keys[i]]) ? {wall:wall || "back", tag:tags[keys[i]]} : {wall:wall || "back"};
+      o += shopCoverArt(u, v, h, keys[i], opt);
+      u += h*(SHOP_COVER[keys[i]]||.70) + shopThick(keys[i], h) + gap;
     }
     return o;
   }
@@ -3335,12 +3399,12 @@ var Room = (function(){
     g += '<rect x="10" y="12" width="1300" height="274" rx="4" fill="#4a301b" stroke="#c9a45c" stroke-width="1.8"/>';
     g += '<rect x="18" y="20" width="1284" height="258" fill="#fbf2df"/>';
     /* 간판 */
-    g += '<rect x="392" y="24" width="536" height="27" rx="4" fill="#3a2817" stroke="#c9a45c" stroke-width="1.2"/>';
-    g += '<text x="660" y="42.5" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" fill="#f6dfa8" letter-spacing="2.2">이기복 서점 · BOOKSHOP · 2F</text>';
-    g += '<circle cx="414" cy="37.5" r="2.4" fill="#f6dfa8"/><circle cx="906" cy="37.5" r="2.4" fill="#f6dfa8"/>';
+    g += '<rect x="392" y="20" width="536" height="21" rx="4" fill="#3a2817" stroke="#c9a45c" stroke-width="1.2"/>';
+    g += '<text x="660" y="35" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15.5" fill="#f6dfa8" letter-spacing="2.2">이기복 서점 · BOOKSHOP · 2F</text>';
+    g += '<circle cx="414" cy="30.5" r="2.4" fill="#f6dfa8"/><circle cx="906" cy="30.5" r="2.4" fill="#f6dfa8"/>';
 
-    /* 작가별 구역 — 정종운 → 정우철 → 정지철 (표지를 크게) */
-    var h = 170, v = 78, gap = 14, gapSec = 30;
+    /* 작가별 구역 — 정종운 → 정우철 → 정지철 (도톰한 입체 책으로 크게) */
+    var h = 162, v = 88, gap = 12, gapSec = 26; 
     var secs = [
       {name:"정종운 작가", color:"#2f6f5b", soft:"#e4f1e9", key:"jungun",
        keys:["agent2","agent1","auto","jjw-slowclock","en-agent"], tags:{"en-agent":"영문판"},
@@ -3356,12 +3420,12 @@ var Room = (function(){
     var x = (W - total)/2;
     for(i=0;i<secs.length;i++){
       var s = secs[i], w = ws[i], cx = x + w/2;
-      g += '<rect x="'+f(x-12)+'" y="56" width="'+f(w+24)+'" height="220" rx="8" fill="'+s.soft+'" stroke="rgba(184,145,63,.5)" stroke-width="1.1"/>';
-      var pw = Math.max(136, Math.min(270, w*0.42)), ph = 24;
-      g += '<rect x="'+f(cx-pw/2)+'" y="50" width="'+f(pw)+'" height="'+ph+'" rx="12" fill="'+s.color+'" stroke="#e8d2a6" stroke-width="1.2"/>';
-      g += '<text x="'+f(cx)+'" y="'+f(50+ph*0.69)+'" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#fff8e8" letter-spacing="1.2">'+s.name+'</text>';
-      g += shopCoverRow(x, v, h, s.keys, gap, s.tags);
+      g += '<rect x="'+f(x-12)+'" y="49" width="'+f(w+24)+'" height="227" rx="8" fill="'+s.soft+'" stroke="rgba(184,145,63,.5)" stroke-width="1.1"/>';
+      var pw = Math.max(136, Math.min(270, w*0.42)), ph = 20;
+      g += '<rect x="'+f(cx-pw/2)+'" y="46" width="'+f(pw)+'" height="'+ph+'" rx="10" fill="'+s.color+'" stroke="#e8d2a6" stroke-width="1.2"/>';
+      g += '<text x="'+f(cx)+'" y="'+f(46+ph*0.71)+'" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.5" font-weight="700" fill="#fff8e8" letter-spacing="1.2">'+s.name+'</text>';
       g += '<rect x="'+f(x-2)+'" y="250" width="'+f(w+4)+'" height="7" fill="#8a6440"/><rect x="'+f(x-2)+'" y="250" width="'+f(w+4)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
+      g += shopCoverRow(x, v, h, s.keys, gap, s.tags);
       g += '<text x="'+f(cx)+'" y="271" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="'+s.color+'" letter-spacing=".2">'+s.line+'</text>';
       x += w + gapSec;
     }
@@ -3388,17 +3452,18 @@ var Room = (function(){
     g += '<text x="149" y="198" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.8" fill="#d8c49a">무료 앱 5종은 앞쪽 앱 진열대에</text>';
     g += '<text x="149" y="220" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.2" fill="#b9a67e">표지를 누르면 자세히 볼 수 있어요</text>';
 
-    /* 이기복 단독 표지 5권 (크게) */
-    var h = 178, v = 58, gap = 14, gapMid = 24;
+    /* 이기복 단독 표지 5권 — 도톰한 입체 책으로 크게 */
+    var h = 168, v = 70, gap = 8, gapMid = 12;
     var g1 = ["coloring","garden","snow"], g2 = ["eunsol","xmas"];
     var w1 = shopRowWidth(h, g1, gap), w2 = shopRowWidth(h, g2, gap);
     var startX = 284 + (716 - (w1 + gapMid + w2))/2;
-    g += '<text x="'+f(startX + w1/2)+'" y="48" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
-    g += '<text x="'+f(startX + w1 + gapMid + w2/2)+'" y="48" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="#6b4a2e">전자책 · PDF 2권</text>';
-    g += shopCoverRow(startX, v, h, g1, gap);
-    g += shopCoverRow(startX + w1 + gapMid, v, h, g2, gap);
-    /* 선반 + 수납장 */
+    g += '<text x="'+f(startX + w1/2)+'" y="40" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
+    g += '<text x="'+f(startX + w1 + gapMid + w2/2)+'" y="40" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#6b4a2e">전자책 · PDF 2권</text>';
+    /* 선반을 먼저 깔고 그 위에 도톰한 책을 세운다 */
     g += '<rect x="'+f(startX-8)+'" y="238" width="'+f(w1+gapMid+w2+16)+'" height="7" fill="#8a6440"/><rect x="'+f(startX-8)+'" y="238" width="'+f(w1+gapMid+w2+16)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
+    g += shopCoverRow(startX, v, h, g1, gap, null, "left");
+    g += shopCoverRow(startX + w1 + gapMid, v, h, g2, gap, null, "left");
+    /* 수납장 */
     g += shopDrawerBand(280, 246, 728, 32);
     return g;
   }
@@ -3409,14 +3474,44 @@ var Room = (function(){
     o += wallShade();
     return o;
   }
+  /* 평대·테이블 위에 놓인 도톰한 입체 책 (영문판 4권) — 윗표지 + 옆면 종이 결 + 테이블 그림자 */
   function coverFlat(x, y, z, key, w){
-    var ar = SHOP_COVER[key] || .70, h = w/ar;
+    var ar = SHOP_COVER[key] || .70, h = w/ar, t = shopThick(key, 170)*(w/110);
     var e = f(I.SX(x,y)), g0 = f(I.SY(x,y,z));
-    return '<g data-book="'+key+'" style="cursor:pointer"><g transform="matrix(.8660254 .5 -.8660254 .5 '+e+' '+g0+')">' +
-      '<rect x="2" y="3" width="'+f(w)+'" height="'+f(h)+'" rx="1.5" fill="rgba(24,12,2,.30)"/>' +
-      '<rect x="-1.5" y="-1.5" width="'+f(w+3)+'" height="'+f(h+3)+'" rx="1.5" fill="#fdf8ec" stroke="rgba(120,90,50,.42)" stroke-width=".8"/>' +
-      '<image href="../books/covers/'+key+'.webp" x="0" y="0" width="'+f(w)+'" height="'+f(h)+'" preserveAspectRatio="xMidYMid meet" data-book="'+key+'"/>' +
-    '</g></g>';
+    /* +x(오른쪽) 옆면: 밑변 [w, s*h] → 윗변 [w-t, s*h-t] / +y(아래) 옆면: [s*w, h] → [s*w-t, h-t] */
+    function XA(s){ return [w, s*h]; }  function XB(s){ return [w-t, s*h - t]; }
+    function YA(s){ return [s*w, h]; }  function YB(s){ return [s*w - t, h - t]; }
+    var o = '<g data-book="'+key+'" style="cursor:pointer"><g transform="matrix(.8660254 .5 -.8660254 .5 '+e+' '+g0+')">';
+    /* 테이블 위 부드러운 그림자 (3겹) */
+    o += '<rect x="2" y="4" width="'+f(w)+'" height="'+f(h)+'" rx="4" fill="rgba(30,16,4,.26)"/>';
+    o += '<rect x="5" y="8" width="'+f(w)+'" height="'+f(h)+'" rx="6" fill="rgba(30,16,4,.16)"/>';
+    o += '<rect x="9" y="12" width="'+f(w)+'" height="'+f(h)+'" rx="7" fill="rgba(30,16,4,.09)"/>';
+    /* 종이 블록 옆면 두 곳 */
+    o += shopPoly([XA(0), XA(1), XB(1), XB(0)], "url(#gBookPage)");
+    o += shopPoly([YA(0), YA(1), YB(1), YB(0)], "url(#gBookPage)");
+    /* 표지 판(보드) 끝단 — 아래쪽 어두운 판 + 위쪽 밝은 판 */
+    o += shopPoly([XA(0), XA(.12), XB(.12), XB(0)], "rgba(64,38,14,.34)");
+    o += shopPoly([YA(0), YA(.12), YB(.12), YB(0)], "rgba(64,38,14,.34)");
+    o += shopPoly([XA(.86), XA(1), XB(1), XB(.86)], "rgba(255,253,244,.72)");
+    o += shopPoly([YA(.86), YA(1), YB(1), YB(.86)], "rgba(255,253,244,.72)");
+    /* 종이 결 — 가는 줄무늬 */
+    var q, fr;
+    for(q=1;q<=5;q++){
+      fr = 0.12 + q*0.123;
+      o += shopSeg(XA(fr), XB(fr), 'stroke="rgba(122,88,44,.30)" stroke-width=".6"');
+      o += shopSeg(YA(fr), YB(fr), 'stroke="rgba(122,88,44,.30)" stroke-width=".6"');
+    }
+    o += shopSeg(XA(.12), XB(.12), 'stroke="rgba(96,62,26,.42)" stroke-width=".7"');
+    o += shopSeg(YA(.12), YB(.12), 'stroke="rgba(96,62,26,.42)" stroke-width=".7"');
+    o += shopSeg(XA(.86), XB(.86), 'stroke="rgba(60,34,10,.32)" stroke-width=".7"');
+    o += shopSeg(YA(.86), YB(.86), 'stroke="rgba(60,34,10,.32)" stroke-width=".7"');
+    /* 윗표지 — 테두리 + 표지 그림 + 모서리 하이라이트·광택 */
+    o += '<rect x="'+f(-t-1)+'" y="'+f(-t-1)+'" width="'+f(w+2)+'" height="'+f(h+2)+'" rx="2" fill="#3d2711" opacity=".34"/>';
+    o += '<image href="../books/covers/'+key+'.webp" x="'+f(-t)+'" y="'+f(-t)+'" width="'+f(w)+'" height="'+f(h)+'" preserveAspectRatio="xMidYMid meet" data-book="'+key+'"/>';
+    o += '<rect x="'+f(-t)+'" y="'+f(-t)+'" width="'+f(w)+'" height="'+f(h)+'" fill="url(#gBookSheen)" pointer-events="none"/>';
+    o += '<path d="M'+f(-t+1.4)+' '+f(-t+h-2)+' L'+f(-t+1.4)+' '+f(-t+1.4)+' L'+f(-t+w-2)+' '+f(-t+1.4)+'" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round" pointer-events="none"/>';
+    o += '</g></g>';
+    return o;
   }
   function footShadow(x,y,w,d,op){
     return I.quad([[x+7,y+9,0.35],[x+w+7,y+9,0.35],[x+w+7,y+d+9,0.35],[x+7,y+d+9,0.35]], "rgba(84,60,28,"+(op||.12)+")");
@@ -4722,7 +4817,7 @@ var Room = (function(){
   var view = { z:0.5, x:0, y:0 };
   /* viewMode: "fill"(폰 기본·화면 꽉 채움) · "fit"(맞춤·전체 보기) · "free"(손으로 조절) */
   var viewMode = "fit";
-  var MIN_FIT = 0.4, MAX_FIT = 6.0;   /* 맞춤 배율의 0.4배까지 축소 · 6배까지 확대 */
+  var MIN_FIT = 0.4, MAX_FIT = 10.0;   /* 맞춤 배율의 0.4배까지 축소 · 10배(1000%)까지 확대 */
   function stageBox(){
     var r = stage.getBoundingClientRect();
     /* 폰은 위의 층 버튼 자리(46px)를 비우고, 넓은 화면은 아래 여백(34px)만 비운다 */
@@ -6132,7 +6227,7 @@ var Room = (function(){
       '</div>';
     return '<div class="shopDetail">' +
       '<div class="sdTop">' +
-        '<span class="sdCover"><img src="../books/covers/'+b.key+'.webp" alt="'+b.title+' 표지" decoding="async"></span>' +
+        '<span class="sdCover"><span class="sdBook"><img src="../books/covers/'+b.key+'.webp" alt="'+b.title+' 표지" decoding="async"><i aria-hidden="true"></i></span></span>' +
         '<div class="sdInfo">' +
           '<span class="shopBadge '+b.cat+'">'+cat.label+(b.ser?' · '+b.ser:'')+(b.soonBook?' · 출간 예정':'')+'</span>' +
           '<h3 class="sdTitle'+(b.en?' en':'')+'">'+b.title+'</h3>' +
