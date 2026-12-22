@@ -3843,9 +3843,9 @@ var Room = (function(){
     pin += '<text x="'+pxc+'" y="60" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="34" font-weight="700" fill="#0f766e" letter-spacing="1">이기복</text>';
     pin += '<text x="'+pxc+'" y="82" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14" font-weight="700" fill="#b06f14" letter-spacing="3">단독 구역</text>';
     pin += '<path d="M'+(pxc-84)+' 94 H'+(pxc+84)+'" stroke="#d9a441" stroke-width="1.3"/>';
-    pin += '<text x="'+pxc+'" y="113" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12.4" font-weight="700" fill="#6b4a2e">국내 서점 · 부크크 5권</text>';
-    pin += '<text x="'+pxc+'" y="128" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" fill="#8a6a44">종이책 3권 · 전자책 2권</text>';
-    pin += '<text x="'+pxc+'" y="140" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.1" fill="#8a6a44">영문판 4권은 ② 아마존 KDP 구역에</text>';
+    pin += '<text x="'+pxc+'" y="113" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12.4" font-weight="700" fill="#6b4a2e">국내 서점 · 부크크 10권</text>';
+    pin += '<text x="'+pxc+'" y="128" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" fill="#8a6a44">종이책 5권 · 전자책 5권</text>';
+    pin += '<text x="'+pxc+'" y="140" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.1" fill="#8a6a44">영문판 5권은 ② 아마존 KDP 구역에</text>';
     pin += '<text x="'+pxc+'" y="151.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.4" font-weight="700" fill="#96661a">표지를 누르면 구매 링크가 열려요</text>';
     pin += '<rect x="0" y="0" width="'+pw+'" height="'+ph+'" rx="9" fill="url(#gBookSheen)" pointer-events="none"/>';
     g += shopLeanBoard(1000, 42, pw, ph, 35, pin, {attr:'data-lean="plaque"'});
@@ -4438,7 +4438,7 @@ var Room = (function(){
   }
   /* ══ 2F 보따리 아뜨리에 — 실제 등록 디자인 10종 굿즈 부티크 ══
      아치형 월넛+린넨 백월 · 스포트라이트 후광 · 린넨/오크 테이블 · 가격표·구매안내 택 */
-  function goodsArtUrl(key){ return "assets/goods/art-" + key + ".webp"; }
+  function goodsArtUrl(key){ return "assets/goods/art-" + key + ".webp?v=2"; }
   /* ── 3D 굿즈 진열 도구 (2026-12-22 입체 업그레이드) ──────────────────────────
      · goodsTilt(): 바닥 위에 기울여 세운 판(엽서·스티커·가방)의 화면 변환 — 로컬 (0..w, 0..h) → 화면
          cx,yB,zB = 아래 모서리 중심(3D) · deg = 뒤로 기우는 각도 · yaw = 좌우로 도는 각도
@@ -5981,7 +5981,7 @@ var Room = (function(){
 
     { id:"career", keys:["경력","누구","이력","프로필","소개","교수","대표","어떤 분","무슨 일"],
       say:[
-        "<b>이기복</b> — 지우티엔씨 대표 · AI 실전 교육 교수.",
+        "<b>이기복</b> — AI 교수 · 작가 · 크리에이터.",
         "현) 인천시민대학 AI 시민교수 · 고려직업전문학교 교수 · 필리핀 GTCC대학 객원교수 · 재단법인 국제평생교육개발원 교수 · 사단법인 국제유니버시티평생교육원 교수 · 사단법인 국제레크리에이션협회 교수 · 한국전문직업능력개발원 교수.",
         "전) 국제라이온스협회 354-F지구 1지역부총재.",
         "AI 강의와 책·앱을 함께 만들고, 만든 것을 직접 공개해 증명하는 방식으로 일합니다."
@@ -7345,7 +7345,7 @@ var Room = (function(){
       '<p>국내 교수 · 필리핀 GTCC 객원교수로 강단에 서고, 일반인·소상공인·시니어·AI 초보자까지 모든 분들을 대상으로 실전 교육을 합니다.</p></div>' +
       '<div class="blk"><h3>경력</h3><ul>' +
         "<li>인천시민대학 AI 시민교수</li>" +
-        "<li>지우티엔씨 대표</li>" +
+        "<li>(전) ㈜지우티엔씨 대표</li>" +
         "<li>고려직업전문학교 교수</li>" +
         "<li>필리핀 GTCC대학 객원교수</li>" +
         "<li>재단법인 국제평생교육개발원 교수</li>" +
@@ -7556,52 +7556,52 @@ var Room = (function(){
   var SHOP_MP = [
     { key:"mp-mug-slow", ico:"☕", round:"2탄", rb:false, design:"Slow Morning", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26241678", price:"17,500원",
-      art:"assets/goods/art-mp-mug-slow.webp", mock:"assets/goods/mock-mp-mug-slow.webp",
+      art:"assets/goods/art-mp-mug-slow.webp?v=2", mock:"assets/goods/mock-mp-mug-slow.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26241678",
       desc:"햇살 드는 창가의 라떼 한 잔과 갓 구운 크루아상을 수채화로 담은 화이트 머그컵입니다. 마플샵이 주문을 받으면 제작·포장·배송까지 맡아서 보내 드립니다." },
     { key:"mp-bag-flower", ico:"🌸", round:"2탄", rb:false, design:"들꽃 유리병과 린넨 보자기", kind:"크림 에코백",
       spec:"면 100% · 36×42.5cm · 상품 ID 26241700", price:"20,000원",
-      art:"assets/goods/art-mp-bag-flower.webp", mock:"assets/goods/mock-mp-bag-flower.webp",
+      art:"assets/goods/art-mp-bag-flower.webp?v=2", mock:"assets/goods/mock-mp-bag-flower.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26241700",
       desc:"들꽃 유리병과 린넨 보자기를 잔잔한 수채화로 담은 베이직 크림 에코백입니다. 책과 노트, 장바구니를 넉넉히 담을 수 있는 데일리 에코백입니다." },
     { key:"mp-mug-rain", ico:"🍵", round:"2탄", rb:false, design:"비 오는 오후의 찻잔", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26241726", price:"17,500원",
-      art:"assets/goods/art-mp-mug-rain.webp", mock:"assets/goods/mock-mp-mug-rain.webp",
+      art:"assets/goods/art-mp-mug-rain.webp?v=2", mock:"assets/goods/mock-mp-mug-rain.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26241726",
       desc:"비 내리는 창가의 찻주전자와 찻잔을 수채화로 담은 화이트 머그컵입니다. 빗소리 들리는 오후, 따뜻한 차 한 모금으로 잠시 쉬어가 보세요." },
     { key:"mp-post-goodday", ico:"💌", round:"2탄", rb:false, design:"좋은 하루 되세요", kind:"정사각 엽서 + 봉투 세트",
       spec:"13.5×13.5cm · 크래프트 봉투 · 상품 ID 26241750", price:"3,500원",
-      art:"assets/goods/art-mp-post-goodday.webp", mock:"assets/goods/mock-mp-post-goodday.webp",
+      art:"assets/goods/art-mp-post-goodday.webp?v=2", mock:"assets/goods/mock-mp-post-goodday.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26241750",
       desc:"꽃 화환 한가운데 따뜻한 한 잔과 ‘좋은 하루 되세요’ 문구를 담은 정사각 엽서(13.5×13.5cm)와 크래프트 봉투 세트입니다." },
     { key:"mp-sticker-cat", ico:"🐈", round:"2탄", rb:false, design:"잠시 쉬어가요", kind:"조각 스티커",
       spec:"79×79mm · 리무버블 · 상품 ID 26241774", price:"4,050원",
-      art:"assets/goods/art-mp-sticker-cat.webp", mock:"assets/goods/mock-mp-sticker-cat.webp",
+      art:"assets/goods/art-mp-sticker-cat.webp?v=2", mock:"assets/goods/mock-mp-sticker-cat.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26241774",
       desc:"햇살 드는 창가, 쿠션에 엎드린 고양이와 펼쳐진 책을 담은 리무버블 조각 스티커입니다. 노트북·다이어리·폰케이스 어디든 자연스럽게 붙습니다." },
     { key:"mp-mug", ico:"☕", round:"1탄", rb:true, design:"COFFEE & CATS", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26239542", price:"17,500원",
-      art:"assets/goods/art-mp-mug.webp", mock:"assets/goods/mock-mp-mug.webp",
+      art:"assets/goods/art-mp-mug.webp?v=2", mock:"assets/goods/mock-mp-mug.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26239542",
       desc:"고양이와 커피 향이 가득한 화이트 머그컵입니다. 마플샵이 주문을 받으면 제작·포장·배송까지 맡아서 보내 드립니다." },
     { key:"mp-bag", ico:"👜", round:"1탄", rb:true, design:"NEVER GIVE UP", kind:"크림 에코백",
       spec:"면 100% · 36×42.5cm · 상품 ID 26239585", price:"20,000원",
-      art:"assets/goods/art-mp-bag.webp", mock:"assets/goods/mock-mp-bag.webp",
+      art:"assets/goods/art-mp-bag.webp?v=2", mock:"assets/goods/mock-mp-bag.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26239585",
       desc:"Never Give Up 문구와 복싱 글러브 그림을 담은 크림빛 에코백입니다. 가볍게 메기 좋은 면 100% 가방입니다." },
     { key:"mp-sticker", ico:"✨", round:"1탄", rb:true, design:"오늘도 수고했어", kind:"조각 스티커",
       spec:"79×101mm · 리무버블 · 상품 ID 26239620", price:"4,050원",
-      art:"assets/goods/art-mp-sticker.webp", mock:"assets/goods/mock-mp-sticker.webp",
+      art:"assets/goods/art-mp-sticker.webp?v=2", mock:"assets/goods/mock-mp-sticker.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26239620",
       desc:"데이지 한 송이와 ‘오늘도 수고했어’ 문구를 담은 리무버블 조각 스티커입니다. 하루를 다정하게 어루만지는 한 장으로 만나 보세요." },
     { key:"mp-post-happy", ico:"💌", round:"1탄", rb:true, design:"행복한 하루", kind:"정사각 엽서 + 봉투 세트",
       spec:"13.5×13.5cm · 크래프트 봉투 · 상품 ID 26239636", price:"3,500원",
-      art:"assets/goods/art-mp-post-happy.webp", mock:"assets/goods/mock-mp-post-happy.webp",
+      art:"assets/goods/art-mp-post-happy.webp?v=2", mock:"assets/goods/mock-mp-post-happy.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26239636",
       desc:"따뜻한 꽃다발 그림을 담은 정사각 엽서(13.5×13.5cm)와 크래프트 봉투 세트입니다. 짧은 안부를 적어 건네기 좋습니다." },
     { key:"mp-post-snow", ico:"❄️", round:"1탄", rb:true, design:"A Snowy Night", kind:"빅엽서 + 봉투 세트",
       spec:"11.5×17.5cm · 크래프트 봉투 · 상품 ID 26239657", price:"3,500원",
-      art:"assets/goods/art-mp-post-snow.webp", mock:"assets/goods/mock-mp-post-snow.webp",
+      art:"assets/goods/art-mp-post-snow.webp?v=2", mock:"assets/goods/mock-mp-post-snow.webp?v=2",
       url:"https://marpple.shop/kr/bokstudio/products/26239657",
       desc:"눈 내리는 마을과 따뜻한 불빛을 담은 A Snowy Night 빅엽서(11.5×17.5cm)와 크래프트 봉투 세트입니다." }
   ];
