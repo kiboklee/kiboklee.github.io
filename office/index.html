@@ -1306,6 +1306,13 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 /* ── 확대·전체화면 새 도구 (넓은 화면에서는 숨기고 폰에서만 크게 보여 준다) ── */
 #fullBtn{display:none}
 .zoomBadge,.stageInfo,.gestureHint{display:none}
+/* 넓은 화면에서도 확대하면 좌측 아래에 확대 비율(%)을 보여 준다 */
+@media (min-width:641px){
+  body.isZoomed .zoomBadge{display:inline-flex;align-items:center;position:absolute;left:clamp(10px,1.4vw,16px);bottom:38px;z-index:9;
+    padding:4px 11px;border-radius:999px;background:rgba(255,253,248,.97);border:1.5px solid rgba(170,128,48,.6);
+    font-size:12px;font-weight:800;letter-spacing:.01em;color:#6f4e0d;pointer-events:none;
+    box-shadow:0 6px 14px -10px rgba(90,64,30,.75)}
+}
 .lbl.lblOff{opacity:0;visibility:hidden;pointer-events:none}
 /* 전체화면(폰): 3D 오피스를 화면 전체로 */
 body.stageFull .stage{position:fixed;inset:0;z-index:60;width:100vw;height:100dvh;border-radius:0;border:0;box-shadow:none}
@@ -1620,6 +1627,13 @@ body.stageFull .backdrop{z-index:65}
   <linearGradient id="gBookPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e3"/><stop offset=".55" stop-color="#efdcb6"/><stop offset="1" stop-color="#d5bf93"/></linearGradient>
   <linearGradient id="gBookTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e6d5b2"/></linearGradient>
   <linearGradient id="gBookSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".07" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".32" stop-color="#ffffff" stop-opacity="0"/><stop offset=".86" stop-color="#2a1606" stop-opacity="0"/><stop offset="1" stop-color="#2a1606" stop-opacity=".20"/></linearGradient>
+  <!-- ── 2F 보따리 아뜨리에 부티크: 아치 백월 · 스포트라이트 후광 · 린넨 · 오크 ── -->
+  <radialGradient id="gSpotGlow"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".42" stop-color="#ffe9b8" stop-opacity=".42"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gSpotCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".72"/><stop offset=".55" stop-color="#fff0c4" stop-opacity=".24"/><stop offset="1" stop-color="#ffeebd" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gArchLinen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e8"/><stop offset=".5" stop-color="#fbe7d3"/><stop offset="1" stop-color="#f4d3c4"/></linearGradient>
+  <linearGradient id="gLinenT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f0e2ca"/></linearGradient>
+  <linearGradient id="gLinenSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1df"/><stop offset=".55" stop-color="#f1e0c4"/><stop offset="1" stop-color="#e2cba8"/></linearGradient>
+  <linearGradient id="gOakT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd0a4"/><stop offset="1" stop-color="#cda471"/></linearGradient>
 </defs></svg>
 
 <script>
@@ -2086,6 +2100,7 @@ var Iso = (function(){
 var Room = (function(){
   "use strict";
   var I = Iso, P = Iso.P, f = function(v){ return Math.round(v*10)/10; };
+  var f4 = function(v){ return Math.round(v*10000)/10000; };
   var W = 1320, D = 1020, H = 290;
 
   var VB = {x:-935, y:-350, w:2110, h:1550};
@@ -2119,14 +2134,14 @@ var Room = (function(){
     "2F":{ kick:"Bookshop & App Gallery · 2F",
       labels:[
         {id:"bookk", x:300, y:500, z:0, ico:"📚", name:"① 국내 서점 · 부크크"},
-        {id:"amazon", x:1260, y:440, z:0, ico:"🌎", name:"② 아마존 KDP · 영문판"},
+        {id:"amazon", x:1340, y:404, z:0, ico:"🌎", name:"② 아마존 KDP · 영문판"},
         {id:"soon", x:900, y:520, z:0, ico:"✍️", name:"③ 저자별 서가"},
         {id:"apps4", x:430, y:890, z:0, ico:"📱", name:"④ 앱 체험존"},
         {id:"atelier", x:1520, y:1180, z:0, ico:"🎁", name:"보따리 아뜨리에"}
       ],
-      place:{ bookk:{x:300,y:380}, amazon:{x:1250,y:400}, soon:{x:500,y:20}, apps4:{x:450,y:880}, atelier:{x:1520,y:1150} },
+      place:{ bookk:{x:170,y:900}, amazon:{x:1250,y:400}, soon:{x:500,y:20}, apps4:{x:450,y:880}, atelier:{x:1520,y:1150} },
       anchor:{ entry:{x:1560,y:1290}, bookk:{x:340,y:500}, amazon:{x:1250,y:470}, soon:{x:900,y:470}, apps4:{x:450,y:900}, atelier:{x:1490,y:1190} },
-      route:{ nodes:[[330,440],[500,470],[900,470],[1480,470],[480,690],[900,690],[1300,760],[480,900],[950,900],[1480,1210],[1560,1290],[950,1130],[1305,1180]],
+      route:{ nodes:[[330,440],[500,470],[900,470],[1480,470],[480,690],[880,760],[1300,760],[480,900],[950,900],[1480,1210],[1560,1290],[950,1130],[1305,1180]],
               edges:[[0,1],[1,2],[2,3],[1,4],[2,5],[3,6],[4,5],[4,7],[5,6],[5,8],[6,12],[12,9],[7,8],[8,11],[8,9],[9,10],[11,10]],
               anode:{bookk:0,amazon:3,soon:2,apps4:7,atelier:9,entry:10}, entry:10 } },
     "3F":{ kick:"AI Research Lab · 3F",
@@ -3412,68 +3427,105 @@ var Room = (function(){
   function shopFace(x0, y0, zTop){
     return '<g transform="matrix(.8660254 .5 0 1 '+f((x0-y0)*I.C)+' '+f((x0+y0)*0.5-zTop)+')">';
   }
-  /* 도톰한 입체 책 (벽면 진열용 · 부크크 스타일) */
-  function shopCoverArt(u, v, h, key, opt){
+  /* 북스탠드 기울임 — 책이 벽에 기대어 서는 각도(35~45°), 책마다 조금씩 달리해 자연스럽게 */
+  function shopTilt(key, i, wall){
+    var base = (wall === "left") ? 38.5 : 39.5;
+    var off = [0, 2.4, -2.8, 1.4, -1.6, 2.8, -1.0, 0.8];
+    return base + off[((i || 0) + (wall === "left" ? 3 : 0)) % off.length];
+  }
+  /* 한 줄에 기울여 세운 책들의 실제 좌우 범위(로컬 U) — 아래 모서리·두께까지 포함 */
+  function shopRowSpan(x, h, keys, gap, wall){
+    var u = x, x0 = 1e9, x1 = -1e9, i;
+    for(i=0;i<keys.length;i++){
+      var w = h*(SHOP_COVER[keys[i]]||.70), t = shopThick(keys[i], h);
+      var th = shopTilt(keys[i], i, wall)*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
+      var dU = (wall === "left" ? 1 : -1) * h * sn;
+      var bU = (wall === "left" ? -1 : 1) * t * cs;
+      x0 = Math.min(x0, u + Math.min(0, dU, bU, dU + bU));
+      x1 = Math.max(x1, u + w + Math.max(0, dU, bU, dU + bU));
+      u += w + t + gap;
+    }
+    return { l:x0, r:x1 };
+  }
+  /* 벽면 북스탠드에 35~45° 비스듬히 기울여 세운 도톰한 입체 책 (u=위 모서리 왼쪽, vBase=바닥(선반) V) */
+  function shopCoverArt(u, vBase, h, key, opt){
     opt = opt || {};
     var left = (opt.wall === "left");
-    var ar = SHOP_COVER[key] || .70, w = h*ar, d = shopThick(key, h);
-    var bu = left ? (u - d) : (u + d), bv = v - d;
-    var FTL=[u,v], FTR=[u+w,v], FBL=[u,v+h], FBR=[u+w,v+h];
-    var BTL=[bu,bv], BTR=[bu+w,bv], BBL=[bu,bv+h], BBR=[bu+w,bv+h];
-    var sTopA = left ? FTL : FTR, sTopB = left ? BTL : BTR;
-    var sBotA = left ? FBL : FBR, sBotB = left ? BBL : BBR;
+    var ar = SHOP_COVER[key] || .70, w = h*ar, t = shopThick(key, h);
+    var deg = (opt.tilt !== undefined) ? opt.tilt : shopTilt(key, opt.idx || 0, opt.wall || "back");
+    var th = deg*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
+    var k = cs + sn;                          /* 벽(위) → 앞(아래) 로컬 세로 길이 배율 */
+    var sgn = left ? 1 : -1;                  /* 아래 모서리가 기우는 로컬 U 방향 */
+    var dU = sgn * h * sn;                    /* 아래 모서리의 U 이동 */
+    var vT = vBase - h*k;                     /* 위 모서리(벽에 닿는 쪽) V */
+    var bU = (left ? -1 : 1) * t * cs;        /* 뒤표지(두께) U 이동 */
+    var bV = -t * (cs - sn);                  /* 뒤표지 V 이동 */
+    var FTL=[u,vT], FTR=[u+w,vT], FBL=[u+dU,vBase], FBR=[u+dU+w,vBase];
+    var BTL=[u+bU,vT+bV], BTR=[u+w+bU,vT+bV], BBL=[FBL[0]+bU,vBase+bV], BBR=[FBR[0]+bU,vBase+bV];
     var o = '<g data-book="'+key+'" style="cursor:pointer">';
-    /* 1) 벽면 드롭 그림자(3겹) + 선반 접촉 그림자 */
-    var shx = left ? u : (bu - 0), shy = left ? v : bv;
-    var so = left ? [2, 6, 11] : [2, 5, 9], sv = left ? [5, 10, 16] : [4, 8, 13], sa = [".20", ".13", ".08"];
-    for(var si=0; si<3; si++){
-      o += '<rect x="'+f(shx+so[si])+'" y="'+f(shy+sv[si])+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+(3+si*1.5)+'" fill="rgba(52,30,10,'+sa[si]+')"/>';
-    }
-    o += '<rect x="'+f(Math.min(u,bu)-4)+'" y="'+f(v+h-2)+'" width="'+f(w+d+10)+'" height="6" rx="2.4" fill="rgba(56,32,10,.24)"/>';
-    /* 2) 종이 블록 옆면(도톰한 두께) */
-    o += shopPoly([sTopA, sTopB, sBotB, sBotA], "url(#gBookPage)");
-    o += shopPoly([shopMix(sTopB,sTopA,.82), sTopB, sBotB, shopMix(sBotB,sBotA,.82)], "rgba(64,38,14,.42)");
-    o += shopPoly([shopMix(sTopA,sTopB,.02), shopMix(sTopA,sTopB,.13), shopMix(sBotA,sBotB,.13), shopMix(sBotA,sBotB,.02)], "rgba(255,253,244,.72)");
+    /* 1) 벽면 드롭 그림자 — 기운 책 실루엣이 벽에 비스듬히 번진다 */
+    o += '<polygon points="'+f(FTL[0]+6)+','+f(FTL[1]+5)+' '+f(FTR[0]+8)+','+f(FTR[1]+5)+' '+
+         f(FBR[0]+9)+','+f(FBR[1]+3)+' '+f(FBL[0]+7)+','+f(FBL[1]+3)+'" fill="rgba(74,42,14,.34)" filter="url(#soft)"/>';
+    /* 선반에 닿는 접촉 그림자 */
+    o += '<rect x="'+f(FBL[0]-4)+'" y="'+f(vBase-1.5)+'" width="'+f(w+9)+'" height="6" rx="2.6" fill="rgba(56,32,10,.30)"/>';
+    /* 2) 종이 블록 옆면(도톰한 두께) — 보이는 쪽 옆면 + 윗면 */
+    var sA = left ? FTL : FTR, sB = left ? BTL : BTR, bA = left ? FBL : FBR, bB = left ? BBL : BBR;
+    o += shopPoly([sA, sB, bB, bA], "url(#gBookPage)");
+    o += shopPoly([shopMix(sB,sA,.80), sB, bB, shopMix(bB,bA,.80)], "rgba(64,38,14,.42)");
+    o += shopPoly([shopMix(sA,sB,.02), shopMix(sA,sB,.14), shopMix(bA,bB,.14), shopMix(bA,bB,.02)], "rgba(255,253,244,.72)");
     var q, fr;
     for(q=1;q<=5;q++){
-      fr = 0.13 + q*0.115;
-      o += shopSeg(shopMix(sTopA,sTopB,fr), shopMix(sBotA,sBotB,fr), 'stroke="rgba(122,88,44,.30)" stroke-width=".6"');
+      fr = 0.14 + q*0.112;
+      o += shopSeg(shopMix(sA,sB,fr), shopMix(bA,bB,fr), 'stroke="rgba(122,88,44,.30)" stroke-width=".6"');
     }
-    o += shopSeg(shopMix(sTopA,sTopB,.13), shopMix(sBotA,sBotB,.13), 'stroke="rgba(96,62,26,.42)" stroke-width=".7"');
-    o += shopSeg(shopMix(sTopA,sTopB,.82), shopMix(sBotA,sBotB,.82), 'stroke="rgba(60,34,10,.35)" stroke-width=".7"');
-    /* 3) 윗면(위쪽 종이 결) */
+    o += shopSeg(shopMix(sA,sB,.14), shopMix(bA,bB,.14), 'stroke="rgba(96,62,26,.42)" stroke-width=".7"');
+    o += shopSeg(shopMix(sA,sB,.82), shopMix(bA,bB,.82), 'stroke="rgba(60,34,10,.35)" stroke-width=".7"');
+    /* 윗면(위쪽 종이 결) */
     o += shopPoly([FTL, FTR, BTR, BTL], "url(#gBookTop)", 'stroke="rgba(120,86,46,.45)" stroke-width=".7"');
     o += shopSeg(FTL, FTR, 'stroke="rgba(255,255,255,.9)" stroke-width="1.3"');
-    /* 4) 앞표지 — 표지 판 테두리 + 표지 그림 + 모서리 하이라이트·광택 */
-    o += '<rect x="'+f(u-1)+'" y="'+f(v-1)+'" width="'+f(w+2)+'" height="'+f(h+2)+'" rx="1.6" fill="#3d2711" opacity=".34"/>';
-    o += '<image href="../books/covers/'+key+'.webp" x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" preserveAspectRatio="xMidYMid meet" data-book="'+key+'"/>';
-    o += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" fill="url(#gBookSheen)" pointer-events="none"/>';
-    o += '<path d="M'+f(u+1.4)+' '+f(v+h-2)+' L'+f(u+1.4)+' '+f(v+1.4)+' L'+f(u+w-2)+' '+f(v+1.4)+'" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round" pointer-events="none"/>';
+    /* 3) 앞표지 — 표지 판 테두리 + 표지 그림 + 모서리 하이라이트·광택 (기울인 평행사변형) */
+    o += '<g transform="matrix(1 0 '+f4(sgn*sn)+' '+f4(k)+' '+f(u)+' '+f(vT)+')">';
+    o += '<rect x="-1.4" y="-1.4" width="'+f(w+2.8)+'" height="'+f(h+2.8)+'" rx="1.6" fill="#3d2711" opacity=".36"/>';
+    o += '<image href="../books/covers/'+key+'.webp" x="0" y="0" width="'+f(w)+'" height="'+f(h)+'" preserveAspectRatio="xMidYMid meet" data-book="'+key+'"/>';
+    o += '<rect x="0" y="0" width="'+f(w)+'" height="'+f(h)+'" fill="url(#gBookSheen)" pointer-events="none"/>';
+    o += '<path d="M1.4 '+f(h-2)+' L1.4 1.4 L'+f(w-2)+' 1.4" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round" pointer-events="none"/>';
+    o += '</g>';
+    /* 4) 배지 — 표지판에 붙인 스티커처럼 같은 기울기로(세로로 늘이지 않고 비스듬히) */
+    var sk = sgn*sn/k;
+    var bs = Math.max(.74, Math.min(1, w/92));      /* 책 너비에 맞춘 배지 크기 */
+    function badgeAt(a, b, inner){
+      var U0 = u + a + sgn*sn*b, V0 = vT + k*b;
+      return '<g transform="matrix(1 0 '+f4(sk)+' 1 '+f(U0)+' '+f(V0)+')">'+inner+'</g>';
+    }
     if(SHOP_SOON_KEYS[key]){
-      var bw = 58, bh = 20, bx = u + w - bw - 4, by = v + 4;
-      o += '<rect x="'+f(bx)+'" y="'+f(by)+'" width="'+bw+'" height="'+bh+'" rx="5" fill="#FFF4CC" stroke="#C9971C" stroke-width="1.5"/>';
-      o += '<text x="'+f(bx+bw/2)+'" y="'+f(by+bh*0.73)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#7A4B06">출간 예정</text>';
+      var bw = Math.round(58*bs), bh = Math.round(20*bs), ba = w - bw - 4, bb = 5;
+      var inner = '<rect x="0" y="1.3" width="'+bw+'" height="'+bh+'" rx="'+(5*bs)+'" fill="rgba(40,24,8,.30)"/>' +
+        '<rect x="0" y="0" width="'+bw+'" height="'+bh+'" rx="'+(5*bs)+'" fill="#FFF4CC" stroke="#C9971C" stroke-width="'+(1.5*bs)+'"/>' +
+        '<text x="'+(bw/2)+'" y="'+(bh*0.73)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="'+(12*bs)+'" font-weight="700" fill="#7A4B06">출간 예정</text>';
+      o += badgeAt(ba, bb, inner);
     }else if(SHOP_SALE_KEYS[key]){
       /* 판매 중 — 표지 아래 오른쪽 모서리에 작은 초록 배지 (제목·그림을 가리지 않게) */
-      var sw2 = 48, sh2 = 18, sx2 = u + w - sw2 - 4, sy2 = v + h - sh2 - 4;
-      o += '<rect x="'+f(sx2)+'" y="'+f(sy2+1.3)+'" width="'+sw2+'" height="'+sh2+'" rx="9" fill="rgba(16,48,32,.30)"/>';
-      o += '<rect x="'+f(sx2)+'" y="'+f(sy2)+'" width="'+sw2+'" height="'+sh2+'" rx="9" fill="#1d8559" stroke="rgba(255,255,255,.92)" stroke-width="1.1"/>';
-      o += '<circle cx="'+f(sx2+8.4)+'" cy="'+f(sy2+sh2/2)+'" r="2" fill="#B9F5D3"/>';
-      o += '<text x="'+f(sx2+29)+'" y="'+f(sy2+sh2*0.72)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">판매중</text>';
+      var sw2 = Math.round(48*bs), sh2 = Math.round(18*bs), sb = h - (sh2 + 5)/k, sa = w - sw2 - 5;
+      var inner2 = '<rect x="0" y="1.3" width="'+sw2+'" height="'+sh2+'" rx="'+f(sh2/2)+'" fill="rgba(16,48,32,.30)"/>' +
+        '<rect x="0" y="0" width="'+sw2+'" height="'+sh2+'" rx="'+f(sh2/2)+'" fill="#1d8559" stroke="rgba(255,255,255,.92)" stroke-width="1.1"/>' +
+        '<circle cx="'+(8.4*bs)+'" cy="'+(sh2/2)+'" r="'+(2*bs)+'" fill="#B9F5D3"/>' +
+        '<text x="'+(29*bs)+'" y="'+(sh2*0.72)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="'+(10.6*bs)+'" font-weight="700" fill="#FFFFFF">판매중</text>';
+      o += badgeAt(sa, sb, inner2);
     }
     if(opt.tag){
-      var tw = 48, th = 19, tx = u + w - tw - 5, ty = v + 5;
-      o += '<rect x="'+f(tx)+'" y="'+f(ty)+'" width="'+tw+'" height="'+th+'" rx="5" fill="rgba(20,32,52,.84)"/>';
-      o += '<text x="'+f(tx+tw/2)+'" y="'+f(ty+th*0.74)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#F6DFA8">'+opt.tag+'</text>';
+      var tw = Math.round(48*bs), th2 = Math.round(19*bs), ta = w - tw - 5, tb = 5;
+      var inner3 = '<rect x="0" y="0" width="'+tw+'" height="'+th2+'" rx="5" fill="rgba(20,32,52,.84)"/>' +
+        '<text x="'+(tw/2)+'" y="'+(th2*0.74)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="'+(11*bs)+'" font-weight="700" fill="#F6DFA8">'+opt.tag+'</text>';
+      o += badgeAt(ta, tb, inner3);
     }
     o += '</g>';
     return o;
   }
-  function shopCoverRow(x, v, h, keys, gap, tags, wall){
+  function shopCoverRow(x, vBase, h, keys, gap, tags, wall){
     var o = "", u = x, i;
     for(i=0;i<keys.length;i++){
-      var opt = (tags && tags[keys[i]]) ? {wall:wall || "back", tag:tags[keys[i]]} : {wall:wall || "back"};
-      o += shopCoverArt(u, v, h, keys[i], opt);
+      var opt = (tags && tags[keys[i]]) ? {wall:wall || "back", tag:tags[keys[i]], idx:i} : {wall:wall || "back", idx:i};
+      o += shopCoverArt(u, vBase, h, keys[i], opt);
       u += h*(SHOP_COVER[keys[i]]||.70) + shopThick(keys[i], h) + gap;
     }
     return o;
@@ -3501,9 +3553,9 @@ var Room = (function(){
     g += '<text x="'+(W/2)+'" y="34" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15.5" fill="#f6dfa8" letter-spacing="2.2">이기복 서점 · BOOKSHOP · 2F</text>';
     g += '<circle cx="'+(W/2-248)+'" cy="29.5" r="2.4" fill="#f6dfa8"/><circle cx="'+(W/2+248)+'" cy="29.5" r="2.4" fill="#f6dfa8"/>';
 
-    var h = 158, v = 94, gap = 16, i;
-    /* ③ 저자별 서가 — 정종운 4권(공저 3 + 수필집 1) → 정우철 1권 → 정지철 1권, 한 줄에 나란히 */
-    var ah = 132, av = 120, agap = 9, agapA = 28;
+    var i;
+    /* ③ 저자별 서가 — 정종운 4권(공저 3 + 수필집 1) → 정우철 1권 → 정지철 1권, 북스탠드에 35~45° 기울여 한 줄로 */
+    var ah = 112, avBase = 252, agap = 14, agapA = 30;
     var agroups = [
       { badge:"정종운 4권", col:"#2f6f5b", keys:["auto","agent2","agent1","jjw-slowclock"] },
       { badge:"정우철", col:"#55489a", keys:["zwc-ledger"] },
@@ -3514,33 +3566,47 @@ var Room = (function(){
       atot += shopRowWidth(ah, agroups[gi].keys, agap);
       if(gi) atot += agapA;
     }
-    var asw = atot + 48, ax1 = Math.round((18 + 1026 - (atot + 48))/2), acx = ax1 + asw/2, au = ax1 + 24;
-    g += '<rect x="'+f(ax1)+'" y="50" width="'+f(asw)+'" height="230" rx="8" fill="#f6f0fc" stroke="rgba(110,84,168,.5)" stroke-width="1.1"/>';
-    g += '<rect x="'+f(acx-170)+'" y="51" width="340" height="21" rx="10.5" fill="#55489a" stroke="#e8d2a6" stroke-width="1.2"/>';
-    g += '<text x="'+f(acx)+'" y="66.2" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.8" font-weight="700" fill="#fff8e8" letter-spacing="1">③ 저자별 서가 · 정종운·정우철·정지철</text>';
+    /* 가장 크게 기우는 책의 아래 모서리가 패널 안에 들어오도록 왼쪽 여유 */
+    var aSn = 0;
+    for(i=0; i<agroups[0].keys.length; i++) aSn = Math.max(aSn, ah*Math.sin(shopTilt(agroups[0].keys[i], i, "back")*Math.PI/180));
+    aSn = Math.ceil(aSn);
+    var asw = Math.round(atot + 48 + aSn), ax1 = Math.round((18 + 1026 - asw)/2), acx = ax1 + asw/2, au = ax1 + 24 + aSn;
+    g += '<rect x="'+f(ax1)+'" y="48" width="'+f(asw)+'" height="232" rx="8" fill="#f6f0fc" stroke="rgba(110,84,168,.5)" stroke-width="1.1"/>';
+    g += '<rect x="'+f(acx-170)+'" y="50" width="340" height="21" rx="10.5" fill="#55489a" stroke="#e8d2a6" stroke-width="1.2"/>';
+    g += '<text x="'+f(acx)+'" y="65.2" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.8" font-weight="700" fill="#fff8e8" letter-spacing="1">③ 저자별 서가 · 정종운·정우철·정지철</text>';
+    /* 선반 — 기울여 선 책들의 아래 모서리가 닿는 북스탠드 선반 */
+    g += '<rect x="'+f(ax1+10)+'" y="'+avBase+'" width="'+f(asw-20)+'" height="8" rx="2" fill="#8a6440"/>';
+    g += '<rect x="'+f(ax1+10)+'" y="'+avBase+'" width="'+f(asw-20)+'" height="2.2" rx="1" fill="#f0dcae" opacity=".7"/>';
+    g += '<rect x="'+f(ax1+10)+'" y="'+(avBase+8)+'" width="'+f(asw-20)+'" height="2.4" fill="rgba(70,44,20,.22)"/>';
     for(gi=0; gi<agroups.length; gi++){
       ag = agroups[gi]; gw = shopRowWidth(ah, ag.keys, agap);
-      var gcx = au + gw/2, cw = ag.keys.length > 1 ? 96 : 72, ch = 18, cy = 78;
+      var sp = shopRowSpan(au, ah, ag.keys, agap, "back");
+      var gcx = (sp.l + sp.r)/2, cw = ag.keys.length > 1 ? 96 : 72, ch = 18, cy = 72;
       g += '<rect x="'+f(gcx-cw/2)+'" y="'+cy+'" width="'+cw+'" height="'+ch+'" rx="9" fill="'+ag.col+'" stroke="#e8d2a6" stroke-width="1"/>';
       g += '<text x="'+f(gcx)+'" y="'+(cy+13.4)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.4" font-weight="700" fill="#fff8e8">'+ag.badge+'</text>';
-      g += shopCoverRow(au, av, ah, ag.keys, agap, null, "back");
+      g += shopCoverRow(au, avBase, ah, ag.keys, agap, null, "back");
       if(gi < agroups.length-1){
         var dv = au + gw + agapA/2;
-        g += '<path d="M'+f(dv)+' 99 V 250" stroke="rgba(110,84,168,.24)" stroke-width="1" stroke-dasharray="3 3"/>';
+        g += '<path d="M'+f(dv)+' 76 V 258" stroke="rgba(110,84,168,.24)" stroke-width="1" stroke-dasharray="3 3"/>';
       }
       au += gw + agapA;
     }
-    g += '<rect x="'+f(ax1+10)+'" y="252" width="'+f(asw-20)+'" height="7" rx="2" fill="#8a6440"/><rect x="'+f(ax1+10)+'" y="252" width="'+f(asw-20)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
-    g += '<text x="'+f(acx)+'" y="272" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#55489a">정종운 4권 · 정우철 1권 · 정지철 1권 — 표지를 누르면 책 소개가 열려요</text>';
+    g += '<text x="'+f(acx)+'" y="275" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#55489a">정종운 4권 · 정우철 1권 · 정지철 1권 — 표지를 누르면 책 소개가 열려요</text>';
 
-    /* ② Amazon KDP · 영문판 — 컬러링북 영문판 4권 */
-    var k2 = ["en-heart","en-garden","en-xmas"], k2w = shopRowWidth(h, k2, gap), sw2 = k2w + 44, x2 = W - 286 - sw2, cx2 = x2 + sw2/2;
-    g += '<rect x="'+f(x2)+'" y="50" width="'+f(sw2)+'" height="230" rx="8" fill="#eaf0fa" stroke="rgba(60,96,150,.5)" stroke-width="1.1"/>';
-    g += '<rect x="'+f(cx2-158)+'" y="56" width="316" height="23" rx="11.5" fill="#22395c" stroke="#c9d8ec" stroke-width="1.2"/>';
-    g += '<text x="'+f(cx2)+'" y="72" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#fff8e8" letter-spacing="1">② Amazon KDP · 영문판</text>';
-    g += '<rect x="'+f(x2+10)+'" y="252" width="'+f(sw2-20)+'" height="7" rx="2" fill="#8a6440"/><rect x="'+f(x2+10)+'" y="252" width="'+f(sw2-20)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
-    g += shopCoverRow(x2+22, v, h, k2, gap, null, "back");
-    g += '<text x="'+f(cx2)+'" y="273" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#22395c">해외 서점 · English Editions 3권 · 판매중</text>';
+    /* ② Amazon KDP · 영문판 — 컬러링북 영문판 3권 (북스탠드에 기울여) */
+    var k2 = ["en-heart","en-garden","en-xmas"], k2h = 116, k2gap = 16, k2base = 252;
+    var k2w = shopRowWidth(k2h, k2, k2gap), k2Sn = 0;
+    for(i=0; i<k2.length; i++) k2Sn = Math.max(k2Sn, k2h*Math.sin(shopTilt(k2[i], i, "back")*Math.PI/180));
+    k2Sn = Math.ceil(k2Sn);
+    var sw2 = Math.round(k2w + 80 + k2Sn), x2 = W - 286 - sw2, cx2 = x2 + sw2/2;
+    g += '<rect x="'+f(x2)+'" y="48" width="'+f(sw2)+'" height="232" rx="8" fill="#eaf0fa" stroke="rgba(60,96,150,.5)" stroke-width="1.1"/>';
+    g += '<rect x="'+f(cx2-158)+'" y="52" width="316" height="23" rx="11.5" fill="#22395c" stroke="#c9d8ec" stroke-width="1.2"/>';
+    g += '<text x="'+f(cx2)+'" y="68.2" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#fff8e8" letter-spacing="1">② Amazon KDP · 영문판</text>';
+    g += '<rect x="'+f(x2+10)+'" y="'+k2base+'" width="'+f(sw2-20)+'" height="8" rx="2" fill="#8a6440"/>';
+    g += '<rect x="'+f(x2+10)+'" y="'+k2base+'" width="'+f(sw2-20)+'" height="2.2" rx="1" fill="#f0dcae" opacity=".7"/>';
+    g += '<rect x="'+f(x2+10)+'" y="'+(k2base+8)+'" width="'+f(sw2-20)+'" height="2.4" fill="rgba(70,44,20,.22)"/>';
+    g += shopCoverRow(x2 + 40 + k2Sn, k2base, k2h, k2, k2gap, null, "back");
+    g += '<text x="'+f(cx2)+'" y="275" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.6" font-weight="700" fill="#22395c">해외 서점 · English Editions 3권 · 판매중</text>';
     return g;
   }
   /* ── 2F 왼쪽 벽(x=0): ① 국내 서점 · 부크크 — 이기복 단독 5권 ── */
@@ -3549,8 +3615,8 @@ var Room = (function(){
     g += '<rect x="0" y="0" width="'+D+'" height="9" fill="#6b4a2c"/><rect x="0" y="9" width="'+D+'" height="2.6" fill="#c9a45c" opacity=".85"/>';
     g += '<rect x="10" y="12" width="'+(D-20)+'" height="274" rx="4" fill="#4a301b" stroke="#c9a45c" stroke-width="1.8"/>';
     g += '<rect x="18" y="20" width="'+(D-36)+'" height="258" fill="#fbf2df"/>';
-    /* 이기복 단독 구역 명패 */
-    var px0 = 40, py0 = 44, pw = 260, ph = 212, pxc = px0 + pw/2;
+    /* 이기복 단독 구역 명패 — 기운 책자리(아래 모서리가 앞으로 나오는 자리)를 피해 왼쪽에 크게 */
+    var px0 = 1000, py0 = 44, pw = 364, ph = 212, pxc = px0 + pw/2;
     g += '<rect x="'+px0+'" y="'+py0+'" width="'+pw+'" height="'+ph+'" rx="6" fill="#3a2817" stroke="#c9a45c" stroke-width="1.6"/>';
     g += '<rect x="'+(px0+6)+'" y="'+(py0+6)+'" width="'+(pw-12)+'" height="'+(ph-12)+'" rx="3" fill="none" stroke="rgba(246,223,168,.45)" stroke-width=".8"/>';
     g += '<text x="'+pxc+'" y="'+(py0+28)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.8" fill="#c9a45c" letter-spacing="2">AUTHOR · LEE GIBOK</text>';
@@ -3562,26 +3628,31 @@ var Room = (function(){
     g += '<text x="'+pxc+'" y="'+(py0+169)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" fill="#d8c49a">영문판 4권은 ② 아마존 KDP 구역에</text>';
     g += '<text x="'+pxc+'" y="'+(py0+190)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.6" fill="#b9a67e">표지를 누르면 구매 링크가 열려요</text>';
 
-    /* 이기복 단독 5권 — 도톰한 입체 책 */
-    var h = 160, v = 86, gap = 10, gapMid = 12;
+    /* 이기복 단독 5권 — 북스탠드에 35~45° 기울여 세운 도톰한 입체 책
+       ④ 앱 체험존 백보드(화면 왼쪽 아래)에 가리지 않도록 벽 왼쪽(화면 위쪽) 구간 u ≤ 836 안에 세운다 */
+    var h = 110, vBase = 246, gap = 12, gapMid = 16;
     var g1 = ["coloring","garden","snow"], g2 = ["eunsol","xmas"];
     var w1 = shopRowWidth(h, g1, gap), w2 = shopRowWidth(h, g2, gap);
-    var u0 = 356, uMid = u0 + w1 + gapMid, tot = w1 + gapMid + w2;
-    g += '<rect x="'+f(u0 + tot/2 - 150)+'" y="24" width="300" height="23" rx="11.5" fill="#9a5a1c" stroke="#e8d2a6" stroke-width="1.2"/>';
-    g += '<text x="'+f(u0 + tot/2)+'" y="40" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.5" font-weight="700" fill="#fff8e8" letter-spacing=".8">① 국내 서점 · 부크크 · 이기복 단독</text>';
-    g += '<text x="'+f(u0 + w1/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
-    g += '<text x="'+f(uMid + w2/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">그림책 · 전자책 2권</text>';
-    g += '<rect x="'+f(u0-8)+'" y="246" width="'+f(tot+16)+'" height="7" rx="2" fill="#8a6440"/><rect x="'+f(u0-8)+'" y="246" width="'+f(tot+16)+'" height="1.6" fill="#e3c88f" opacity=".6"/>';
-    g += shopCoverRow(u0, v, h, g1, gap, null, "left");
-    g += shopCoverRow(uMid, v, h, g2, gap, null, "left");
-    g += shopDrawerBand(u0-10, 255, tot+20, 23);
-    /* 안내판 — 표지를 누르면 구매 링크 */
-    g += '<rect x="1092" y="92" width="256" height="128" rx="8" fill="#fffaf0" stroke="rgba(184,145,63,.6)" stroke-width="1.2"/>';
-    g += '<text x="1220" y="124" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.5" font-weight="700" fill="#6b4a2e">표지를 눌러 보세요</text>';
-    g += '<text x="1220" y="149" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.2" fill="#8a6a44">책 소개와 구매 링크가</text>';
-    g += '<text x="1220" y="166" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.2" fill="#8a6a44">바로 열립니다</text>';
-    g += '<path d="M1246 196 H1206 M1218 186 L1204 196 L1218 206" fill="none" stroke="#b8913f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    g += '<text x="1220" y="242" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.8" font-weight="700" fill="#8a5a20">왼쪽 서가 5권 · 눌러서 구매 링크</text>';
+    var fp1 = shopRowSpan(0, h, g1, gap, "left").r, fp2 = w1 + gapMid + shopRowSpan(0, h, g2, gap, "left").r;
+    var fp = Math.max(fp1, fp2);
+    var u0 = Math.round(236 + (546 - fp)/2), uMid = u0 + w1 + gapMid;
+    var vc = u0 + fp/2;
+    g += '<rect x="'+f(vc - 150)+'" y="24" width="300" height="23" rx="11.5" fill="#9a5a1c" stroke="#e8d2a6" stroke-width="1.2"/>';
+    g += '<text x="'+f(vc)+'" y="40" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.5" font-weight="700" fill="#fff8e8" letter-spacing=".8">① 국내 서점 · 부크크 · 이기복 단독</text>';
+    g += '<text x="'+f(u0 + fp1/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
+    g += '<text x="'+f(uMid + (fp2 - w1 - gapMid)/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">그림책 · 전자책 2권</text>';
+    g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="8" rx="2" fill="#8a6440"/>';
+    g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="2.2" rx="1" fill="#f0dcae" opacity=".7"/>';
+    g += shopCoverRow(u0, vBase, h, g1, gap, null, "left");
+    g += shopCoverRow(uMid, vBase, h, g2, gap, null, "left");
+    g += shopDrawerBand(u0-10, 255, fp+20, 23);
+    /* 안내판 — 표지를 누르면 구매 링크 (벽 왼쪽 끝, 책 줄 왼쪽) */
+    g += '<rect x="20" y="92" width="212" height="128" rx="8" fill="#fffaf0" stroke="rgba(184,145,63,.6)" stroke-width="1.2"/>';
+    g += '<text x="126" y="124" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.6" font-weight="700" fill="#6b4a2e">표지를 눌러 보세요</text>';
+    g += '<text x="126" y="149" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.8" fill="#8a6a44">책 소개와 구매 링크가</text>';
+    g += '<text x="126" y="165" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.8" fill="#8a6a44">바로 열립니다</text>';
+    g += '<path d="M152 194 H112 M124 184 L110 194 L124 204" fill="none" stroke="#b8913f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+    g += '<text x="126" y="238" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" font-weight="700" fill="#8a5a20">서가 5권 · 눌러서 구매 링크</text>';
     return g;
   }
   function shopFloor(){
@@ -3674,8 +3745,8 @@ var Room = (function(){
     o += I.box(x,y,h-6,w,d,6,"walnut");
     o += I.box(x+4,y+4,h,w-8,d-8,1.5,{t:"#22395c",f:"#1b2e4a",s:"#15243a"});
     o += '<path d="M'+P(x+12,y+12,h+1.8)+' L'+P(x+w-12,y+12,h+1.8)+' L'+P(x+w-12,y+d-12,h+1.8)+' L'+P(x+12,y+d-12,h+1.8)+' Z" fill="none" stroke="rgba(246,223,168,.55)" stroke-width="1.1"/>';
-    o += coverFlat(1104, 190, h+1.6, "en-cafe", 128);
-    o += coverFlat(1254, 190, h+1.6, "en-agent", 120);
+    o += coverFlat(1090, 190, h+1.6, "en-cafe", 124);
+    o += coverFlat(1226, 190, h+1.6, "en-agent", 110);
     /* Amazon KDP · 영문판 간판 */
     var sx0=1398, sy0=250, bz=48, bh=94;
     o += I.box(sx0+82, sy0+9, h+1.5, 24, 8, 8, "brass");
@@ -3921,41 +3992,215 @@ var Room = (function(){
     add(1340, o);
     lightPool(490, 810, 190, .32);
   }
-  /* ══ 2F 보따리 아뜨리에 — 실제 등록 디자인 10종 굿즈 부티크 ══ */
+  /* ══ 2F 독서 라운지 — 벨벳 로즈 3인 소파 + 원형 대리석 티테이블 + 러그 + 플로어 램프 ══
+     책장(뒤벽 ②③) 앞 가운데 광장, 동선(2F route)과 앱 체험존·보따리 아뜨리에를 가리지 않는 자리 */
+  function loungePillowX(cx, cy, cz, a, b, t, deg, fill, edge){
+    var th = deg*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
+    function F(u,v){ return [cx + u, cy - v*sn, cz + v*cs]; }
+    function B(u,v){ return [cx + u, cy - v*sn - t*cs, cz + v*cs - t*sn]; }
+    function pF(u,v){ return P(cx + u, cy - v*sn, cz + v*cs); }
+    var o = "";
+    o += I.quad([F(-a,b), F(a,b), B(a,b), B(-a,b)], edge);
+    o += I.quad([F(a,-b), F(a,b), B(a,b), B(a,-b)], edge);
+    o += '<polygon points="'+[pF(-a,-b),pF(a,-b),pF(a,b),pF(-a,b)].join(" ")+'" fill="'+fill+'" stroke="'+fill+'" stroke-width="4" stroke-linejoin="round"/>';
+    o += '<polygon points="'+[pF(-a,-b),pF(a,-b),pF(a,b),pF(-a,b)].join(" ")+'" fill="none" stroke="rgba(255,250,246,.30)" stroke-width=".8" stroke-linejoin="round"/>';
+    o += '<polygon points="'+[pF(-a+4.2,b-3.2),pF(a-4.2,b-3.2),pF(a-6.6,b-6.6),pF(-a+6.6,b-6.6)].join(" ")+'" fill="rgba(255,255,255,.34)"/>';
+    var bx = I.SX(cx, cy), by = I.SY(cx, cy, cz);
+    o += '<ellipse cx="'+f(bx)+'" cy="'+f(by)+'" rx="4.2" ry="3.4" fill="rgba(105,52,64,.16)"/>';
+    o += '<ellipse cx="'+f(bx)+'" cy="'+f(by)+'" rx="2.5" ry="2.0" fill="rgba(112,58,46,.36)"/>';
+    o += '<ellipse cx="'+f(bx-0.4)+'" cy="'+f(by-0.5)+'" rx="1.7" ry="1.4" fill="#f2d79a"/>';
+    return o;
+  }
+  function lounge2F(){
+    var o = "", i, tr, tc;
+    var x0 = 1004, y0 = 512, L = 250, Dp = 98, aw = 23;
+    var rose  = {t:"#f8d4d8", f:"url(#gRoseF)", s:"url(#gRoseS)"};
+    var roseL = {t:"#fde8ea", f:"url(#gRoseLF)", s:"url(#gRoseLS)"};
+    var roseB = {t:"#fbdde0", f:"url(#gRoseLF)", s:"url(#gRoseBS)"};
+    var wood  = {t:"#bb8c5a", f:"url(#gWalnutF)", s:"#6e4a29"};
+    var cord  = "rgba(253,232,220,.66)", gold = "url(#gBrassF)";
+
+    /* ── 러그: 둥근 모서리 · 블러시 아이보리 + 로즈골드 테두리 ── */
+    var rx = 982, ry = 488, rw = 330, rd = 244, rr = 26;
+    rugs += rrPoly(rx+5, ry+6, rw, rd, rr, 0.9, "rgba(120,74,52,.20)", 'filter="url(#soft)"');
+    rugs += rrPoly(rx, ry, rw, rd, rr, 1.4, "#eec9c6");
+    rugs += rrPoly(rx+8, ry+8, rw-16, rd-16, rr-6, 1.7, "#fdf2e4");
+    rugs += rrPoly(rx+15, ry+15, rw-30, rd-30, rr-11, 1.9, "none", 'stroke="url(#gGoldLine)" stroke-width="1.7" opacity=".85"');
+    rugs += rrPoly(rx+20, ry+20, rw-40, rd-40, rr-14, 2.0, "none", 'stroke="rgba(205,135,148,.45)" stroke-width="1.1" stroke-dasharray="2.2 3"');
+    rugs += '<ellipse cx="' + f(I.SX(rx+rw*0.46, ry+rd*0.42)) + '" cy="' + f(I.SY(rx+rw*0.46, ry+rd*0.42, 2.05)) + '" rx="48" ry="28" fill="rgba(255,255,255,.22)" filter="url(#soft)"/>';
+
+    /* ── 부드러운 바닥 그림자 ── */
+    o += I.shadow(x0-8, y0-4, L+16, Dp+16, .20);
+    o += rrPoly(x0+4, y0+6, L-10, Dp-10, 12, 1.1, "rgba(92,52,34,.20)", 'filter="url(#soft)"');
+
+    /* ── 우드 + 골드 다리 ── */
+    function sleg(lx, ly){
+      return cylS(lx, ly, 2.6, 0, 3.6, {t:"#f4dca0", f:gold, s:"#a5843c"}, 10) +
+             cylS(lx, ly, 3.1, 3.6, 9.4, {t:"#b98b5c", f:"url(#gWalnutF)", s:"#5a3d20"}, 10);
+    }
+    o += sleg(x0+15, y0+Dp-13) + sleg(x0+L/2, y0+Dp-13) + sleg(x0+L-15, y0+Dp-13) + sleg(x0+L-15, y0+13);
+
+    /* ── 월넛 베이스 레일 + 골드 장식선 ── */
+    o += I.box(x0+aw-7, y0+4, 13, L-2*aw+14, Dp-8, 11, wood);
+    o += I.quad([[x0+aw-5, y0+Dp-4.06, 19.2],[x0+L-aw+5, y0+Dp-4.06, 19.2],[x0+L-aw+5, y0+Dp-4.06, 21.3],[x0+aw-5, y0+Dp-4.06, 21.3]], gold, 'opacity=".92"');
+    o += I.quad([[x0+L-aw+7.06, y0+6, 19.2],[x0+L-aw+7.06, y0+Dp-6, 19.2],[x0+L-aw+7.06, y0+Dp-6, 21.3],[x0+L-aw+7.06, y0+6, 21.3]], gold, 'opacity=".92"');
+
+    /* ── 팔걸이 (둥근 패드 상단 + 파이핑) ── */
+    function sarm(xa){
+      var a = "";
+      a += I.box(xa, y0, 13, aw, Dp, 46, rose);
+      a += I.box(xa-1.5, y0-1.5, 57, aw+3, Dp+3, 9, roseL);
+      a += I.quad([[xa-0.5, y0+Dp+1.3, 66.3],[xa+aw+0.5, y0+Dp+1.3, 66.3],[xa+aw+0.5, y0+Dp-2.5, 66.3],[xa-0.5, y0+Dp-2.5, 66.3]], "rgba(255,248,244,.34)");
+      a += '<path d="M' + P(xa+1.5, y0+Dp+0.7, 57.2) + ' L' + P(xa+aw-1.5, y0+Dp+0.7, 57.2) + '" stroke="' + cord + '" stroke-width="1.3"/>';
+      a += '<path d="M' + P(xa+2, y0+Dp+0.4, 15.4) + ' L' + P(xa+aw-2, y0+Dp+0.4, 15.4) + '" stroke="' + cord + '" stroke-width="1.1" opacity=".8"/>';
+      return a;
+    }
+
+    /* ── 왼쪽 팔걸이 → 등받이 → 좌석 → 등받이 쿠션 → 오른쪽 팔걸이 ── */
+    o += sarm(x0);
+    var bh = 78;
+    o += I.box(x0+aw-2, y0, 13, L-2*aw+4, 16, bh-13, rose);
+    o += I.box(x0+aw-1, y0-1, bh-5, L-2*aw+2, 18, 6, roseL);
+    o += '<path d="M' + P(x0+aw, y0+16.4, bh-4.2) + ' L' + P(x0+L-aw, y0+16.4, bh-4.2) + '" stroke="' + cord + '" stroke-width="1.2"/>';
+
+    var ys = y0 + 25, sw = Dp - 27, cw = (L - 2*aw)/3;
+    for(i=0;i<3;i++){
+      var sx = x0 + aw + i*cw + 1.2, sd = cw - 2.4;
+      o += I.box(sx, ys, 24, sd, sw, 24, roseL);
+      o += I.quad([[sx+6, ys+7, 48.3],[sx+sd-6, ys+7, 48.3],[sx+sd-6, ys+sw-7, 48.3],[sx+6, ys+sw-7, 48.3]], "rgba(255,255,255,.18)");
+      o += '<ellipse cx="' + f(I.SX(sx+sd*0.5, ys+sw*0.46)) + '" cy="' + f(I.SY(sx+sd*0.5, ys+sw*0.46, 48.7)) + '" rx="' + f(sd*0.28) + '" ry="' + f(sw*0.26) + '" fill="rgba(255,248,244,.36)" filter="url(#soft)"/>';
+      o += '<path d="M' + P(sx+sd-1.2, ys+2.6, 47.1) + ' L' + P(sx+sd-1.2, ys+sw-2.6, 47.1) + '" stroke="rgba(255,248,242,.62)" stroke-width="1.5"/>';
+      if(i>0) o += '<path d="M' + P(sx-1.2, ys+2, 48.15) + ' L' + P(sx-1.2, ys+sw-2, 48.15) + '" stroke="rgba(150,72,90,.34)" stroke-width="1.2"/>';
+    }
+    var bx0 = y0 + 15, bw = 21;
+    for(i=0;i<3;i++){
+      var bxc = x0 + aw + i*cw + 2.2, bd = cw - 4.4;
+      o += I.box(bxc, bx0, 30, bd, bw, 47, roseB);
+      o += I.quad([[bxc+6, bx0+bw-3, 77.3],[bxc+bd-6, bx0+bw-3, 77.3],[bxc+bd-6, bx0+3, 77.3],[bxc+6, bx0+3, 77.3]], "rgba(255,255,255,.20)");
+      for(tr=0;tr<2;tr++){
+        for(tc=0;tc<2;tc++){
+          var ux = bxc + bd*(tc ? .70 : .30), uz = 47 + tr*13;
+          o += '<ellipse cx="' + f(I.SX(ux, bx0+bw+0.1)) + '" cy="' + f(I.SY(ux, bx0+bw+0.1, uz)) + '" rx="2.3" ry="1.8" fill="rgba(122,48,70,.42)"/>';
+          o += '<ellipse cx="' + f(I.SX(ux, bx0+bw+0.1)-0.5) + '" cy="' + f(I.SY(ux, bx0+bw+0.1, uz)-0.6) + '" rx="1.0" ry=".8" fill="rgba(255,238,232,.40)"/>';
+        }
+      }
+      o += '<path d="M' + P(bxc+2, bx0+bw-0.4, 76.1) + ' L' + P(bxc+bd-2, bx0+bw-0.4, 76.1) + '" stroke="rgba(255,248,242,.55)" stroke-width="1.3"/>';
+      if(i>0) o += '<path d="M' + P(bxc-1.4, bx0+bw+0.2, 30.4) + ' L' + P(bxc-1.4, bx0+bw+0.2, 76.4) + '" stroke="rgba(130,56,74,.34)" stroke-width="1.2"/>';
+    }
+    o += sarm(x0 + L - aw);
+    /* ── 오른쪽 팔걸이에 걸친 크림 담요 (접힌 결 + 술 장식) ── */
+    var txa = x0 + L - aw + 2.5, tyo = y0 - 2.2;
+    o += I.box(txa, tyo, 66.2, 15.5, Dp+5.2, 3.2, {t:"#fff6ec", f:"url(#gThrowF)", s:"#ead2c0"});
+    o += I.quad([[txa+15.5, tyo, 66.2],[txa+15.5, tyo+Dp+5.2, 66.2],[txa+15.5, tyo+Dp+5.2, 37],[txa+15.5, tyo, 37]], "url(#gThrowF)");
+    o += '<path d="M'+P(txa+15.7, tyo+5.2, 66)+' L'+P(txa+15.7, tyo+5.2, 38)+' M'+P(txa+15.7, tyo+10.4, 66)+' L'+P(txa+15.7, tyo+10.4, 38)+'" stroke="rgba(190,150,130,.30)" stroke-width="1.1"/>';
+    o += '<path d="M'+P(txa+15.5, tyo, 66.6)+' L'+P(txa+15.5, tyo+Dp+5.2, 66.6)+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>';
+    for(i=0;i<7;i++){
+      var fy = tyo + 1.4 + i*2.1;
+      o += '<path d="M'+P(txa+15.5, fy, 37)+' L'+P(txa+15.5, fy, 31.5)+'" stroke="#f4e0cf" stroke-width="1.1" stroke-linecap="round"/>';
+    }
+
+    /* ── 포인트 쿠션 2개 (세이지 · 아이보리/골드) ── */
+    o += loungePillowX(x0 + aw + cw*0.5, y0 + 44, 64.0, 19.5, 18.5, 11, 15, "url(#gSageP)", "#98b8a2");
+    o += loungePillowX(x0 + aw + cw*2.5, y0 + 44, 64.0, 19.5, 18.5, 11, 15, "url(#gIvoryP)", "#e2cda6");
+
+    add(1505, o);
+
+    /* ── 원형 티테이블 (대리석 + 골드) · 머그컵 · 책 한 권 · 작은 꽃병 ── */
+    var o2 = "";
+    var tx = 1128, ty = 678, tr = 30, th = 38;
+    o2 += I.shadow(tx-tr-4, ty-tr-4, tr*2+8, tr*2+8, .17);
+    o2 += cylS(tx, ty, tr*0.56, 0, 2.6, {t:"#f4dca0", f:gold, s:"#a5843c"}, 20);
+    o2 += cylS(tx, ty, 2.8, 2.6, th-6.8, {t:"#f4dca0", f:gold, s:"#a5843c"}, 12);
+    o2 += cylS(tx, ty, tr, th-4.2, 4.2, {t:"url(#gMarbleT)", f:"url(#gBrassF)", s:"#a5843c"}, 28);
+    o2 += '<ellipse cx="' + f(I.SX(tx, ty)) + '" cy="' + f(I.SY(tx, ty, th+0.4)) + '" rx="' + f(tr*0.62) + '" ry="' + f(tr*0.3) + '" fill="rgba(255,255,255,.50)" filter="url(#soft)"/>';
+    /* 책 한 권 — 표지를 누르면 《눈 오는 날, 할머니의 따뜻한 보따리》 소개가 열린다 */
+    o2 += coverFlat(tx-26, ty-26, th+0.3, "snow", 25);
+    /* 따뜻한 머그컵 + 받침 + 김 */
+    var mx = tx + 15, my = ty - 12, mz = th;
+    o2 += cylS(mx, my, 9.8, mz, 1.3, {t:"#fff9ee", f:"#efdfc0", s:"#d5c19c"}, 20);
+    o2 += cylS(mx, my, 5.6, mz+1.3, 7.8, {t:"#fff7ea", f:"url(#gMugF)", s:"#d9c6a3"}, 20);
+    var mxs = I.SX(mx, my), mys = I.SY(mx, my, mz+9.1);
+    o2 += '<ellipse cx="' + f(mxs) + '" cy="' + f(mys) + '" rx="4.7" ry="2.4" fill="#8b5a3a"/>';
+    o2 += '<ellipse cx="' + f(mxs-0.8) + '" cy="' + f(mys-0.4) + '" rx="2.5" ry="1" fill="rgba(255,232,206,.40)"/>';
+    o2 += '<ellipse cx="' + f(I.SX(mx, my+6.6)) + '" cy="' + f(I.SY(mx, my+6.6, mz+5.4)) + '" rx="2.7" ry="3.5" fill="none" stroke="#f3e2c6" stroke-width="1.8"/>';
+    o2 += '<g stroke="rgba(255,250,240,.85)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".85">' +
+         '<path d="M' + f(mxs-1.6) + ' ' + f(mys-4.6) + ' q -3.3 -4.6 0 -8.6 q 3.3 -4 0 -7.6"/>' +
+         '<path d="M' + f(mxs+2.3) + ' ' + f(mys-5.6) + ' q 3.1 -4.3 0 -8 q -3.1 -3.7 0 -6.8"/>' +
+         '</g>';
+    /* 작은 꽃병 (라벤더 한 줌) */
+    var vx = tx - 16, vy = ty + 18;
+    o2 += cylS(vx, vy, 4.2, mz, 1.2, {t:"#f4e6d2", f:"#e5d3b8", s:"#c8b393"}, 12);
+    o2 += cylS(vx, vy, 3.2, mz+1.2, 9, {t:"#fbf1e2", f:"#f1e2cb", s:"#d3c0a4"}, 12);
+    o2 += '<path d="M'+P(vx, vy, mz+10)+' L'+P(vx-2.4, vy-1, mz+24)+' M'+P(vx, vy, mz+10)+' L'+P(vx+1.6, vy+1.2, mz+26)+' M'+P(vx, vy, mz+10)+' L'+P(vx+0.4, vy-2.4, mz+23)+'" stroke="#6f8f62" stroke-width="1" fill="none"/>';
+    o2 += '<ellipse cx="'+f(I.SX(vx-2.4, vy-1))+'" cy="'+f(I.SY(vx-2.4, vy-1, mz+25))+'" rx="2.6" ry="2.2" fill="#b79ad6"/>';
+    o2 += '<ellipse cx="'+f(I.SX(vx+1.6, vy+1.2))+'" cy="'+f(I.SY(vx+1.6, vy+1.2, mz+27))+'" rx="2.6" ry="2.2" fill="#c9aae4"/>';
+    o2 += '<ellipse cx="'+f(I.SX(vx+0.4, vy-2.4))+'" cy="'+f(I.SY(vx+0.4, vy-2.4, mz+24))+'" rx="2.4" ry="2" fill="#a98bcc"/>';
+    add(1702, o2);
+
+    /* ── 플로어 램프 (골드 폴 + 크림 갓 + 은은한 불빛) ── */
+    var o3 = "";
+    var lx = 1284, ly = 524;
+    o3 += I.shadow(lx-12, ly-12, 24, 24, .18);
+    o3 += cylS(lx, ly, 10, 0, 2.4, {t:"#f4dca0", f:gold, s:"#a5843c"}, 16);
+    o3 += cylS(lx, ly, 1.8, 2.4, 150, {t:"#f4dca0", f:gold, s:"#a5843c"}, 10);
+    o3 += coneS(lx, ly, 19, 10, 148, 25, {t:"#fff4dc", f:"url(#gThrowF)", s:"#d9be9a"}, 18);
+    o3 += '<ellipse cx="' + f(I.SX(lx, ly)) + '" cy="' + f(I.SY(lx, ly, 149.5)) + '" rx="13" ry="5.5" fill="#fff6d8" opacity=".9" filter="url(#soft)"/>';
+    add(1508, o3);
+
+    /* 작은 화분 + 독서 라운지 입간판 (라운지 포인트) */
+    add(1690, flowerPot(1296, 604, .8, "#f0a83c"));
+    var o4 = "";
+    o4 += I.shadow(984, 694, 58, 36, .14);
+    o4 += I.box(992, 700, 0, 4, 4, 24, "walnut") + I.box(1034, 700, 0, 4, 4, 24, "walnut");
+    o4 += I.box(986, 698, 24, 58, 4, 34, {t:"#fff7e6", f:"#f3e3c4", s:"#dcc8a4"});
+    o4 += shopFace(986, 702, 58);
+    o4 += '<text x="29" y="18" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="8.6" font-weight="700" fill="#6b4a2e">독서 라운지</text>';
+    o4 += '<text x="29" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="4.4" fill="#9a7a4c" letter-spacing=".5">READING LOUNGE</text>';
+    o4 += '</g>';
+    add(1696, o4);
+
+    lightPool(1128, 650, 150, .30);
+  }
+  /* ══ 2F 보따리 아뜨리에 — 실제 등록 디자인 10종 굿즈 부티크 ══
+     아치형 월넛+린넨 백월 · 스포트라이트 후광 · 린넨/오크 테이블 · 가격표·구매안내 택 */
   function goodsArtUrl(key){ return "assets/goods/art-" + key + ".webp"; }
   /* 엽서 — kind: snow(빅엽서) · square(정사각·크림 도안) · clear(정사각·투명 도안) */
   function goodsCard(key, kind, u, v, w, h){
-    var o2 = '<rect x="'+f(u+1.1)+'" y="'+f(v+1.5)+'" width="'+f(w)+'" height="'+f(h)+'" rx="1.4" fill="rgba(70,34,24,.24)"/>';
-    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="1.5" fill="#fffdf8" stroke="rgba(120,90,50,.40)" stroke-width=".45"/>';
+    var o2 = '<rect x="'+f(u+2)+'" y="'+f(v+2.6)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2.2" fill="rgba(74,34,24,.28)"/>';
+    o2 += '<rect x="'+f(u+0.8)+'" y="'+f(v+1.2)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2" fill="rgba(74,34,24,.16)"/>';
+    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2" fill="#fffdf7" stroke="rgba(140,104,58,.5)" stroke-width=".6"/>';
+    o2 += '<rect x="'+f(u+1.5)+'" y="'+f(v+1.5)+'" width="'+f(w-3)+'" height="'+f(h-3)+'" rx="1.1" fill="none" stroke="rgba(210,180,128,.62)" stroke-width=".4"/>';
     var m;
     if(kind === "snow"){
-      var aw = w*0.78, ah = aw*512/427, ax = u + (w-aw)/2, ay = v + h*0.09;
+      var aw = w*0.80, ah = aw*512/427, ax = u + (w-aw)/2, ay = v + (h-ah)/2;
       o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(ax)+'" y="'+f(ay)+'" width="'+f(aw)+'" height="'+f(ah)+'" preserveAspectRatio="xMidYMid meet"/>';
     }else{
-      m = (kind === "square") ? Math.min(w,h)*0.085 : Math.min(w,h)*0.13;
+      m = (kind === "square") ? Math.min(w,h)*0.10 : Math.min(w,h)*0.13;
       o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(u+m)+'" y="'+f(v+m)+'" width="'+f(w-2*m)+'" height="'+f(h-2*m)+'" preserveAspectRatio="xMidYMid meet"/>';
     }
+    o2 += '<path d="M'+f(u+1.8)+' '+f(v+h-5)+' L'+f(u+1.8)+' '+f(v+1.8)+' L'+f(u+w*0.44)+' '+f(v+1.8)+'" fill="none" stroke="rgba(255,255,255,.68)" stroke-width=".8" stroke-linecap="round"/>';
     return o2;
   }
   /* 스티커 — kind: square(크림 도안) · clear(투명 도안) */
   function goodsSticker(key, kind, u, v, w, h){
-    var o2 = '<rect x="'+f(u+1.1)+'" y="'+f(v+1.5)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2.2" fill="rgba(70,34,24,.20)"/>';
-    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2.2" fill="url(#gStickerCard)" stroke="rgba(150,120,180,.5)" stroke-width=".45"/>';
+    var o2 = '<rect x="'+f(u+2)+'" y="'+f(v+2.6)+'" width="'+f(w)+'" height="'+f(h)+'" rx="3" fill="rgba(74,34,24,.24)"/>';
+    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="3.2" fill="url(#gStickerCard)" stroke="rgba(150,120,180,.55)" stroke-width=".55"/>';
+    o2 += '<path d="M'+f(u+3)+' '+f(v+1.6)+' H'+f(u+w-8)+'" stroke="rgba(255,255,255,.9)" stroke-width=".8" stroke-linecap="round"/>';
     var m = (kind === "square") ? Math.min(w,h)*0.085 : Math.min(w,h)*0.11;
     o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(u+m)+'" y="'+f(v+m)+'" width="'+f(w-2*m)+'" height="'+f(h-2*m)+'" preserveAspectRatio="xMidYMid meet"/>';
-    o2 += '<rect x="'+f(u+1.6)+'" y="'+f(v+1.6)+'" width="'+f(w-3.2)+'" height="'+f(h-3.2)+'" rx="1.3" fill="none" stroke="rgba(150,130,175,.6)" stroke-width=".32" stroke-dasharray="1.25 1.05"/>';
-    o2 += '<path d="M'+f(u+w-6.5)+' '+f(v+h)+' L'+f(u+w)+' '+f(v+h-6.5)+' L'+f(u+w)+' '+f(v+h)+' Z" fill="#dbe7f3" stroke="rgba(120,140,170,.55)" stroke-width=".3"/>';
+    o2 += '<rect x="'+f(u+3)+'" y="'+f(v+3)+'" width="'+f(w-6)+'" height="'+f(h-6)+'" rx="2" fill="none" stroke="rgba(150,130,175,.65)" stroke-width=".4" stroke-dasharray="1.6 1.3"/>';
+    o2 += '<path d="M'+f(u+w-8.5)+' '+f(v+h)+' L'+f(u+w)+' '+f(v+h-8.5)+' L'+f(u+w)+' '+f(v+h)+' Z" fill="#dbe7f3" stroke="rgba(120,140,170,.6)" stroke-width=".35"/>';
     return o2;
   }
   /* 머그컵 — 화이트 머그 앞면에 실제 도안 */
   function goodsMug(key, u, v, w, h){
     var bw = w*0.70, cx = u + bw/2;
-    var o2 = '<ellipse cx="'+f(u+w*0.42)+'" cy="'+f(v+h*0.99)+'" rx="'+f(w*0.44)+'" ry="'+f(h*0.05)+'" fill="rgba(70,40,20,.16)"/>';
+    var o2 = '<ellipse cx="'+f(u+w*0.42)+'" cy="'+f(v+h*0.99)+'" rx="'+f(w*0.46)+'" ry="'+f(h*0.075)+'" fill="rgba(70,40,20,.22)"/>';
     /* 손잡이 */
     o2 += '<path d="M'+f(u+bw*0.92)+' '+f(v+h*0.24)+' C '+f(u+w*1.01)+' '+f(v+h*0.26)+', '+f(u+w*1.01)+' '+f(v+h*0.72)+', '+f(u+bw*0.92)+' '+f(v+h*0.74)+'" fill="none" stroke="#e7e0d1" stroke-width="'+f(w*0.085)+'" stroke-linecap="round"/>';
     o2 += '<path d="M'+f(u+bw*0.92)+' '+f(v+h*0.26)+' C '+f(u+w*0.985)+' '+f(v+h*0.29)+', '+f(u+w*0.985)+' '+f(v+h*0.70)+', '+f(u+bw*0.92)+' '+f(v+h*0.72)+'" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="'+f(w*0.03)+'" stroke-linecap="round"/>';
     /* 몸통 */
-    o2 += '<rect x="'+f(u+bw*0.02)+'" y="'+f(v+h*0.10)+'" width="'+f(bw*0.96)+'" height="'+f(h*0.86)+'" rx="'+f(bw*0.17)+'" fill="url(#gMugBody)" stroke="rgba(120,100,80,.38)" stroke-width=".5"/>';
+    o2 += '<rect x="'+f(u+bw*0.02)+'" y="'+f(v+h*0.10)+'" width="'+f(bw*0.96)+'" height="'+f(h*0.86)+'" rx="'+f(bw*0.17)+'" fill="url(#gMugBody)" stroke="rgba(120,100,80,.42)" stroke-width=".55"/>';
     /* 입구(윗면) */
     o2 += '<ellipse cx="'+f(cx)+'" cy="'+f(v+h*0.10)+'" rx="'+f(bw*0.48)+'" ry="'+f(h*0.068)+'" fill="#f6f2e8" stroke="rgba(120,100,80,.42)" stroke-width=".5"/>';
     o2 += '<ellipse cx="'+f(cx)+'" cy="'+f(v+h*0.103)+'" rx="'+f(bw*0.39)+'" ry="'+f(h*0.05)+'" fill="#d8cfbc"/>';
@@ -3964,16 +4209,17 @@ var Room = (function(){
     o2 += '<clipPath id="cg-'+key+'"><rect x="'+f(px0)+'" y="'+f(py0)+'" width="'+f(ps)+'" height="'+f(ps)+'" rx="'+f(ps*0.09)+'"/></clipPath>';
     o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(px0)+'" y="'+f(py0)+'" width="'+f(ps)+'" height="'+f(ps)+'" preserveAspectRatio="xMidYMid meet" clip-path="url(#cg-'+key+')"/>';
     /* 광택 */
-    o2 += '<rect x="'+f(u+bw*0.09)+'" y="'+f(v+h*0.18)+'" width="'+f(bw*0.075)+'" height="'+f(h*0.66)+'" rx="'+f(bw*0.04)+'" fill="rgba(255,255,255,.55)"/>';
+    o2 += '<rect x="'+f(u+bw*0.09)+'" y="'+f(v+h*0.18)+'" width="'+f(bw*0.075)+'" height="'+f(h*0.66)+'" rx="'+f(bw*0.04)+'" fill="rgba(255,255,255,.58)"/>';
     return o2;
   }
   /* 크림 에코백 — 앞면에 실제 도안 */
   function goodsBag(key, u, v, w, h){
     var bx0 = u + w*0.05, bw = w*0.90, top = v + h*0.30, bh = h*0.66;
     var hw = w*0.24;
-    var o2 = '<path d="M'+f(bx0+bw*0.17)+' '+f(top+1)+' C '+f(bx0+bw*0.17)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(top+1)+'" fill="none" stroke="#dfd2b4" stroke-width="'+f(w*0.05)+'" stroke-linecap="round"/>';
+    var o2 = '<ellipse cx="'+f(u+w*0.5)+'" cy="'+f(v+h*0.975)+'" rx="'+f(w*0.5)+'" ry="'+f(h*0.035)+'" fill="rgba(70,40,20,.18)"/>';
+    o2 += '<path d="M'+f(bx0+bw*0.17)+' '+f(top+1)+' C '+f(bx0+bw*0.17)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(top+1)+'" fill="none" stroke="#dfd2b4" stroke-width="'+f(w*0.05)+'" stroke-linecap="round"/>';
     o2 += '<path d="M'+f(bx0+bw*0.56)+' '+f(top+1)+' C '+f(bx0+bw*0.56)+' '+f(v+2)+', '+f(bx0+bw*0.56+hw)+' '+f(v+2)+', '+f(bx0+bw*0.56+hw)+' '+f(top+1)+'" fill="none" stroke="#d2c3a2" stroke-width="'+f(w*0.045)+'" stroke-linecap="round"/>';
-    o2 += '<rect x="'+f(bx0)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(bh)+'" rx="'+f(w*0.05)+'" fill="url(#gBagBody)" stroke="rgba(120,100,60,.38)" stroke-width=".5"/>';
+    o2 += '<rect x="'+f(bx0)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(bh)+'" rx="'+f(w*0.05)+'" fill="url(#gBagBody)" stroke="rgba(120,100,60,.42)" stroke-width=".55"/>';
     o2 += '<rect x="'+f(bx0)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(h*0.05)+'" rx="'+f(w*0.04)+'" fill="rgba(150,130,90,.20)"/>';
     /* 도안 — 가운데 프린트 */
     var isSquare = (key === "mp-bag-flower");
@@ -3986,145 +4232,188 @@ var Room = (function(){
     o2 += '<path d="M'+f(bx0+bw*0.86)+' '+f(top+bh*0.12)+' Q '+f(bx0+bw*0.83)+' '+f(top+bh*0.5)+' '+f(bx0+bw*0.87)+' '+f(top+bh*0.9)+'" fill="none" stroke="rgba(120,100,60,.18)" stroke-width=".5"/>';
     return o2;
   }
-  function shopAtelier(){
+  /* 린넨을 덮은 부티크 테이블 — 오크 상판 + 흘러내리는 린넨(주름·밑단) */
+  function linenTable(x, y, w, d, h){
     var o = "";
-    rugAt(1304, 900, 448, 314, "#fbe0ea", "rgba(214,96,130,.32)");
-    /* ── 뒷판 사인 — 보따리 아뜨리에 · BODARI ATELIER ── */
-    var sx0=1312, sy0=880, sw=446, sBot=62, sTop=192;
-    o += footShadow(sx0, sy0, sw, 12, .12);
-    o += I.box(sx0+6, sy0, 0, 10, 10, sTop, "walnut") + I.box(sx0+sw-16, sy0, 0, 10, 10, sTop, "walnut");
-    o += I.box(sx0, sy0, sBot, sw, 12, sTop-sBot, "walnut");
-    o += I.box(sx0-4, sy0-2, sTop, sw+8, 16, 5, "brass");
-    var fy = sy0+12;
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.quad([[sx0+6, fy, sBot+5],[sx0+sw-6, fy, sBot+5],[sx0+sw-6, fy, sTop-6],[sx0+6, fy, sTop-6]], "#fff5f8", 'stroke="rgba(214,96,130,.45)" stroke-width="1.4"');
-    o += I.faceText(sx0+10, fy+0.6, 150, sw-20, 26, "보따리 아뜨리에", 21, "#8a2f52", "Noto Serif KR, serif", 2.4, "middle");
-    o += I.faceText(sx0+10, fy+0.6, 138, sw-20, 10, "BODARI ATELIER · 2F GOODS", 6.2, "#c07a92", "Noto Sans KR, sans-serif", 1.6, "middle");
-    o += I.faceText(sx0+10, fy+0.6, 121, sw-20, 11, "마플샵 복스튜디오 10종 · 레드버블 kiboklee 5종 · 판매중", 7.8, "#5b4b48", "Noto Sans KR, sans-serif", .2, "middle");
-    o += I.faceText(sx0+10, fy+0.6, 108, sw-20, 9, "실제 올린 디자인을 그대로 진열했습니다 · 상품을 누르면 구매 링크", 5.9, "#8a6a74", "Noto Sans KR, sans-serif", .1, "middle");
+    o += footShadow(x-2, y-2, w+4, d+6, .15);
+    o += I.box(x, y, 0, w, d, h, {t:"url(#gLinenT)", f:"url(#gLinenSide)", s:"url(#gLinenSide)"});
+    o += I.slab(x+3, y+3, h+0.6, w-6, d-6, "url(#gOakT)", 'stroke="rgba(130,88,46,.5)" stroke-width="1"');
+    o += I.quad([[x+3, y+d-3, h+1.4],[x+w-3, y+d-3, h+1.4],[x+w-3, y+d-3, h-1.4],[x+3, y+d-3, h-1.4]], "rgba(120,80,40,.24)");
+    /* 앞면 린넨 주름 + 밑단 */
+    var i, sp = w/10;
+    o += shopFace(x, y+d, h);
+    for(i=1;i<10;i++) o += '<path d="M'+f(i*sp)+' 3 V '+(h-3)+'" stroke="rgba(176,146,104,.30)" stroke-width="1"/>';
+    o += '<path d="M0 '+(h-1.2)+' H'+w+'" stroke="rgba(150,110,70,.5)" stroke-width="1.8"/>';
+    o += '<path d="M0 '+(h-4.6)+' H'+w+'" stroke="rgba(255,255,255,.55)" stroke-width="1.1"/>';
     o += '</g>';
+    return o;
+  }
+  /* 부티크 오크 진열 받침(라이저) — 상품 뒤쪽을 한 단 높인다 */
+  function oakRiser(x, y, z, w, d, h){
+    var o = "";
+    o += I.box(x, y, z, w, d, h, {t:"url(#gOakT)", f:"url(#gOakF)", s:"#a47b4d"});
+    o += I.slab(x+2, y+2, z+h, w-4, d-4, "#f4dfbd", 'stroke="rgba(150,108,62,.4)" stroke-width=".7"');
+    o += I.quad([[x, y+d+0.4, z],[x+w, y+d+0.4, z],[x+w, y+d+0.4, z+2.2],[x, y+d+0.4, z+2.2]], "rgba(70,46,22,.20)");
+    return o;
+  }
+  /* 가격·구매 안내 택 — 테이블 앞면에 붙인 작은 크림 택 */
+  function atTag(x, yFront, h, tx, ty, text1, text2){
+    var o = shopFace(x, yFront, h);
+    o += '<rect x="'+f(tx)+'" y="'+f(ty)+'" width="78" height="26" rx="4" fill="rgba(90,60,30,.18)"/>';
+    o += '<rect x="'+f(tx)+'" y="'+f(ty-1.2)+'" width="78" height="26" rx="4" fill="#fff8e8" stroke="rgba(150,110,60,.55)" stroke-width=".9"/>';
+    o += '<circle cx="'+f(tx+9)+'" cy="'+f(ty+7)+'" r="2.2" fill="#fff8e8" stroke="rgba(150,110,60,.7)" stroke-width=".8"/>';
+    o += '<path d="M'+f(tx+9)+' '+f(ty+7)+' L'+f(tx-7)+' '+f(ty-4)+'" stroke="#b8913f" stroke-width=".9" fill="none"/>';
+    o += '<text x="'+f(tx+45)+'" y="'+f(ty+9.5)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.4" font-weight="700" fill="#6b4a2e">'+text1+'</text>';
+    o += '<text x="'+f(tx+45)+'" y="'+f(ty+19.6)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="6" fill="#93795a">'+text2+'</text>';
+    o += '</g>';
+    return o;
+  }
+  function shopAtelier(){
+    var o = "", i;
 
-    /* ── ① 엽서 · 스티커 진열대 (뒤 높은 칸 z=46 · 앞 낮은 칸 z=8) ── */
-    var px0=1308, py0=928, pw=170, pd=66;
-    o += footShadow(px0, py0, pw, pd, .14);
-    o += I.box(px0, py0, 0, pw, 30, 46, "walnut");
-    o += I.box(px0, py0+30, 0, pw, 36, 16, "walnut");
-    o += I.slab(px0+3, py0+2, 46, pw-6, 25, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
-    o += I.slab(px0+3, py0+32, 16, pw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
-    /* 뒤 칸 — 빅엽서 A Snowy Night + 정사각 엽서 2장 */
+    /* ── 바닥: 블러시 아이보리 라운드 러그 (로즈골드 테두리) ── */
+    var rx = 1318, ry = 880, rw = 468, rd = 344, rr = 30;
+    rugs += rrPoly(rx+5, ry+6, rw, rd, rr, 0.9, "rgba(120,74,52,.18)", 'filter="url(#soft)"');
+    rugs += rrPoly(rx, ry, rw, rd, rr, 1.4, "#eec9c6");
+    rugs += rrPoly(rx+8, ry+8, rw-16, rd-16, rr-7, 1.7, "#fdf2e4");
+    rugs += rrPoly(rx+15, ry+15, rw-30, rd-30, rr-12, 1.9, "none", 'stroke="url(#gGoldLine)" stroke-width="1.7" opacity=".85"');
+    rugs += rrPoly(rx+20, ry+20, rw-40, rd-40, rr-15, 2.0, "none", 'stroke="rgba(205,135,148,.42)" stroke-width="1.1" stroke-dasharray="2.2 3"');
+
+    /* ══ 아치형 백월 — 따뜻한 월넛 프레임 + 린넨 + 스포트라이트 후광 ══ */
+    var ax0 = 1322, ay0 = 884, awd = 448, zPeak = 246, vS = 74, vB = 194;
+    o += '<g data-open="atelier" style="cursor:pointer"><title>보따리 아뜨리에 — 굿즈 부티크 10종</title>';
+    o += footShadow(ax0-6, ay0-4, awd+12, 18, .14);
+    o += shopFace(ax0, ay0, zPeak);
+    /* 바깥 월넛 아치 */
+    o += '<path d="M0 '+vB+' L0 '+vS+' A224 72 0 0 1 '+awd+' '+vS+' L'+awd+' '+vB+' Z" fill="url(#gWalnutF)" stroke="#c9a45c" stroke-width="2.4"/>';
+    o += '<path d="M5 '+vB+' L5 '+(vS+1)+' A219 68 0 0 1 '+(awd-5)+' '+(vS+1)+' L'+(awd-5)+' '+vB+' Z" fill="none" stroke="rgba(246,223,168,.45)" stroke-width="1"/>';
+    /* 안쪽 린넨 아치 */
+    var innerD = "M13 "+vB+" L13 84 A211 60 0 0 1 "+(awd-13)+" 84 L"+(awd-13)+" "+vB+" Z";
+    o += '<path d="'+innerD+'" fill="url(#gArchLinen)" stroke="url(#gGoldLine)" stroke-width="1.8"/>';
+    /* 안쪽 내용(후광·빛줄기·린넨 결)은 아치 모양대로 잘라 그린다 */
+    o += '<clipPath id="archClip2F"><path d="'+innerD+'"/></clipPath><g clip-path="url(#archClip2F)">';
+    o += '<ellipse cx="224" cy="62" rx="196" ry="108" fill="url(#gSpotGlow)"/>';
+    var sl = [116, 224, 332];
+    for(i=0;i<sl.length;i++){
+      o += '<path d="M'+sl[i]+' 18 L'+(sl[i]-62)+' '+vB+' L'+(sl[i]+62)+' '+vB+' Z" fill="url(#gSpotCone)" opacity=".62"/>';
+      o += '<ellipse cx="'+sl[i]+'" cy="150" rx="58" ry="26" fill="url(#gSpotGlow)" opacity=".55"/>';
+    }
+    for(i=24;i<awd-16;i+=22) o += '<path d="M'+i+' 34 V '+vB+'" stroke="rgba(196,150,120,.20)" stroke-width=".8"/>';
+    o += '<rect x="0" y="150" width="'+awd+'" height="44" fill="rgba(226,150,160,.16)"/>';
+    o += '</g>';
+    /* 스포트라이트 기구 3개 (아치 안쪽 상단) */
+    for(i=0;i<sl.length;i++){
+      o += '<rect x="'+(sl[i]-13)+'" y="15" width="26" height="11" rx="4.5" fill="url(#gBrassF)" stroke="rgba(90,60,20,.45)" stroke-width=".7"/>';
+      o += '<ellipse cx="'+sl[i]+'" cy="26.5" rx="9.5" ry="3" fill="#fff7da"/>';
+      o += '<ellipse cx="'+sl[i]+'" cy="26.5" rx="16" ry="6" fill="url(#gSpotGlow)"/>';
+    }
+    /* 타이틀 · 서브 · 장식선 · 안내 */
+    o += '<text x="224" y="93" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="29" font-weight="700" fill="#7d2c4c" letter-spacing="2.6">보따리 아뜨리에</text>';
+    o += '<text x="224" y="109" text-anchor="middle" font-family="Georgia, serif" font-size="8.4" fill="#b46a86" letter-spacing="3.6">BODARI ATELIER</text>';
+    o += '<path d="M96 118 H202 M246 118 H352" stroke="#c9a45c" stroke-width="1"/><path d="M224 114.6 l3.6 3.6 -3.6 3.6 -3.6 -3.6 z" fill="#c9a45c"/>';
+    o += '<text x="224" y="131" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" font-weight="700" fill="#6b4a5a">손그림 굿즈 10종 · 마플샵 복스튜디오 · 판매중</text>';
+    o += '<text x="224" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.2" fill="#96788a">실제 올린 디자인 그대로 · 상품을 누르면 구매 페이지가 열립니다</text>';
+    o += '</g></g>';
+
+    /* ══ ① 엽서 · 스티커 테이블 (왼쪽) ══ */
+    var tA = {x:1330, y:920, w:182, d:94, h:40};
+    o += linenTable(tA.x, tA.y, tA.w, tA.d, tA.h);
+    o += oakRiser(tA.x+8, tA.y+4, tA.h, tA.w-16, 30, 24);
     o += '<g data-goods="mp-post-snow" style="cursor:pointer"><title>A Snowy Night — 빅엽서+봉투</title>';
-    o += shopFace(px0+13, py0+26, 46+46);
-    o += goodsCard("mp-post-snow", "snow", 0, 0, 34, 46);
-    o += '</g></g>';
+    o += shopFace(1344, 936, 64+56); o += goodsCard("mp-post-snow", "snow", 0, 0, 46, 56); o += '</g></g>';
     o += '<g data-goods="mp-post-happy" style="cursor:pointer"><title>행복한 하루 — 정사각 엽서+봉투</title>';
-    o += shopFace(px0+62, py0+26, 46+36);
-    o += goodsCard("mp-post-happy", "clear", 0, 0, 36, 36);
-    o += '</g></g>';
+    o += shopFace(1396, 936, 64+46); o += goodsCard("mp-post-happy", "clear", 0, 0, 46, 46); o += '</g></g>';
     o += '<g data-goods="mp-post-goodday" style="cursor:pointer"><title>좋은 하루 되세요 — 정사각 엽서+봉투</title>';
-    o += shopFace(px0+112, py0+26, 46+36);
-    o += goodsCard("mp-post-goodday", "square", 0, 0, 36, 36);
-    o += '</g></g>';
-    /* 앞 칸 — 조각 스티커 2종 */
+    o += shopFace(1448, 936, 64+46); o += goodsCard("mp-post-goodday", "square", 0, 0, 46, 46); o += '</g></g>';
     o += '<g data-goods="mp-sticker-cat" style="cursor:pointer"><title>잠시 쉬어가요 — 조각 스티커</title>';
-    o += shopFace(px0+28, py0+52, 16+32);
-    o += goodsSticker("mp-sticker-cat", "square", 0, 0, 32, 32);
-    o += '</g></g>';
+    o += shopFace(1368, 986, 40+46); o += goodsSticker("mp-sticker-cat", "square", 0, 0, 46, 46); o += '</g></g>';
     o += '<g data-goods="mp-sticker" style="cursor:pointer"><title>오늘도 수고했어 — 조각 스티커</title>';
-    o += shopFace(px0+100, py0+52, 16+34);
-    o += goodsSticker("mp-sticker", "clear", 0, 0, 34, 34);
-    o += '</g></g>';
-    /* 진열대 이름표 (뒤 칸 앞면 z 10..32) */
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.quad([[px0+8, py0+66.4, 1.6],[px0+pw-8, py0+66.4, 1.6],[px0+pw-8, py0+66.4, 15],[px0+8, py0+66.4, 15]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
-    o += I.faceText(px0+10, py0+66.8, 8.2, pw-20, 6.6, "① 엽서 · 스티커", 5.8, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
-    o += I.faceText(px0+10, py0+66.8, 1.8, pw-20, 6.2, "3,500원 · 4,050원", 4.0, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
-    o += '</g>';
+    o += shopFace(1424, 986, 40+46); o += goodsSticker("mp-sticker", "clear", 0, 0, 46, 46); o += '</g></g>';
+    o += atTag(tA.x, tA.y+tA.d, tA.h, 6, 8, "엽서 3,500원", "스티커 4,050원");
 
-    /* ── ② 머그컵 선반 (뒤 z=34 · 앞 z=12) ── */
-    var mx0=1484, my0=928, mw=134, md=64;
-    o += footShadow(mx0, my0, mw, md, .14);
-    o += I.box(mx0, my0, 0, mw, 28, 34, "walnut");
-    o += I.box(mx0, my0+28, 0, mw, 36, 16, "walnut");
-    o += I.slab(mx0+3, my0+2, 34, mw-6, 23, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
-    o += I.slab(mx0+3, my0+30, 16, mw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    /* ══ ② 머그컵 테이블 (가운데) ══ */
+    var tB = {x:1520, y:920, w:124, d:94, h:40};
+    o += linenTable(tB.x, tB.y, tB.w, tB.d, tB.h);
+    o += oakRiser(tB.x+8, tB.y+4, tB.h, tB.w-16, 30, 24);
     o += '<g data-goods="mp-mug" style="cursor:pointer"><title>COFFEE &amp; CATS — 화이트 머그컵</title>';
-    o += shopFace(mx0+16, my0+22, 34+36);
-    o += goodsMug("mp-mug", 0, 0, 36, 36);
-    o += '</g></g>';
+    o += shopFace(1530, 936, 64+46); o += goodsMug("mp-mug", 0, 0, 46, 46); o += '</g></g>';
     o += '<g data-goods="mp-mug-slow" style="cursor:pointer"><title>Slow Morning — 화이트 머그컵</title>';
-    o += shopFace(mx0+76, my0+22, 34+36);
-    o += goodsMug("mp-mug-slow", 0, 0, 36, 36);
-    o += '</g></g>';
+    o += shopFace(1582, 936, 64+46); o += goodsMug("mp-mug-slow", 0, 0, 46, 46); o += '</g></g>';
     o += '<g data-goods="mp-mug-rain" style="cursor:pointer"><title>비 오는 오후의 찻잔 — 화이트 머그컵</title>';
-    o += shopFace(mx0+49, my0+50, 16+36);
-    o += goodsMug("mp-mug-rain", 0, 0, 36, 36);
-    o += '</g></g>';
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.quad([[mx0+8, my0+64.4, 1.6],[mx0+mw-8, my0+64.4, 1.6],[mx0+mw-8, my0+64.4, 15],[mx0+8, my0+64.4, 15]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
-    o += I.faceText(mx0+10, my0+64.8, 8.2, mw-20, 6.6, "② 머그컵 · MUG", 5.8, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
-    o += I.faceText(mx0+10, my0+64.8, 1.8, mw-20, 6.2, "350ml · 17,500원", 4.0, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
-    o += '</g>';
+    o += shopFace(1559, 986, 40+46); o += goodsMug("mp-mug-rain", 0, 0, 46, 46); o += '</g></g>';
+    o += atTag(tB.x, tB.y+tB.d, tB.h, 30, 10, "머그컵 17,500원", "350ml · 화이트");
 
-    /* ── ③ 에코백 선반 (뒤 z=30 · 앞 z=12) ── */
-    var gx0=1628, gy0=928, gw=136, gd=66;
-    o += footShadow(gx0, gy0, gw, gd, .14);
-    o += I.box(gx0, gy0, 0, gw, 30, 30, "walnut");
-    o += I.box(gx0, gy0+30, 0, gw, 36, 14, "walnut");
-    o += I.slab(gx0+3, gy0+2, 30, gw-6, 25, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
-    o += I.slab(gx0+3, gy0+32, 14, gw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    /* ══ ③ 에코백 테이블 (오른쪽) ══ */
+    var tC = {x:1648, y:920, w:138, d:94, h:40};
+    o += linenTable(tC.x, tC.y, tC.w, tC.d, tC.h);
+    o += oakRiser(tC.x+8, tC.y+4, tC.h, tC.w-16, 30, 24);
     o += '<g data-goods="mp-bag" style="cursor:pointer"><title>NEVER GIVE UP — 크림 에코백</title>';
-    o += shopFace(gx0+14, gy0+26, 30+58);
-    o += goodsBag("mp-bag", 0, 0, 46, 58);
-    o += '</g></g>';
+    o += shopFace(1662, 936, 64+64); o += goodsBag("mp-bag", 0, 0, 50, 64); o += '</g></g>';
     o += '<g data-goods="mp-bag-flower" style="cursor:pointer"><title>들꽃 유리병과 린넨 보자기 — 크림 에코백</title>';
-    o += shopFace(gx0+76, gy0+26, 30+58);
-    o += goodsBag("mp-bag-flower", 0, 0, 46, 58);
-    o += '</g></g>';
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.quad([[gx0+8, gy0+66.4, 1.6],[gx0+gw-8, gy0+66.4, 1.6],[gx0+gw-8, gy0+66.4, 13.4],[gx0+8, gy0+66.4, 13.4]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
-    o += I.faceText(gx0+10, gy0+66.8, 7, gw-20, 6.4, "③ 에코백 · TOTE", 5.6, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
-    o += I.faceText(gx0+10, gy0+66.8, 1.6, gw-20, 5.4, "36×42.5cm · 20,000원", 3.6, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
-    o += '</g>';
+    o += shopFace(1716, 936, 64+64); o += goodsBag("mp-bag-flower", 0, 0, 50, 64); o += '</g></g>';
+    o += atTag(tC.x, tC.y+tC.d, tC.h, 36, 10, "에코백 20,000원", "면 100% · 36×42.5");
 
-    /* ── 스튜디오 작업대 (앞쪽) — 카페 스튜디오 체험 ── */
-    var wx=1388, wy=1042, ww=196, wd=84, wh=56;
+    /* ══ 스튜디오 작업대 (앞쪽) — 보따리 아뜨리에 스튜디오 체험 ══ */
+    var wx=1404, wy=1052, ww=210, wd=88, wh=56;
     o += I.shadow(wx-6,wy-6,ww+12,wd+12,.17);
-    o += I.legs(wx+12,wy+12,ww-24,wd-24,wh-6,"walnut",6);
-    o += I.box(wx,wy,wh-6,ww,wd,6,"walnut");
-    o += I.box(wx+3,wy+3,wh,ww-6,wd-6,1.4,{t:"#7b5634",f:"#634226",s:"#4d331d"});
+    o += I.legs(wx+12,wy+12,ww-24,wd-24,wh-6,"oak",6);
+    o += I.box(wx,wy,wh-6,ww,wd,6,{t:"url(#gOakT)",f:"url(#gOakF)",s:"#966f43"});
+    o += I.box(wx+3,wy+3,wh-0.4,ww-6,wd-6,1.2,{t:"#f6e4c6",f:"#ead3b0",s:"#d5bb90"});
+    o += I.slab(wx+ww*0.32, wy+5, wh+1, ww*0.40, wd-10, "url(#gLinenT)", 'stroke="rgba(176,146,104,.5)" stroke-width=".8"');
     /* 드로잉 태블릿 */
-    o += I.box(wx+18,wy+20,wh+1.4,64,46,2.6,"dark");
-    o += I.quad([[wx+22,wy+24,wh+4],[wx+78,wy+24,wh+4],[wx+78,wy+60,wh+4],[wx+22,wy+60,wh+4]], "#f6ecd9", 'stroke="rgba(150,110,70,.5)" stroke-width=".7"');
-    o += '<g transform="matrix(.8660254 .5 -.8660254 .5 '+f(I.SX(wx+22,wy+24))+' '+f(I.SY(wx+22,wy+24,wh+4))+')">'+
-      '<circle cx="13" cy="13" r="7" fill="#d9a24a" opacity=".85"/><rect x="26" y="7" width="24" height="5" rx="2.5" fill="#a67c52" opacity=".8"/><rect x="26" y="15" width="18" height="4" rx="2" fill="#c9a67e" opacity=".8"/><rect x="6" y="25" width="44" height="5" rx="2.5" fill="#33583a" opacity=".75"/>'+
+    o += I.box(wx+16,wy+18,wh+2.2,72,52,3,"dark");
+    o += I.quad([[wx+20,wy+22,wh+5.4],[wx+84,wy+22,wh+5.4],[wx+84,wy+64,wh+5.4],[wx+20,wy+64,wh+5.4]], "#f7eddb", 'stroke="rgba(150,110,70,.55)" stroke-width=".8"');
+    o += '<g transform="matrix(.8660254 .5 -.8660254 .5 '+f(I.SX(wx+20,wy+22))+' '+f(I.SY(wx+20,wy+22,wh+5.6))+')\">'+
+      '<rect x="3" y="3" width="58" height="36" rx="3" fill="#fff8ec"/>'+
+      '<rect x="6" y="6" width="30" height="30" rx="2" fill="#f8dbe4"/>'+
+      '<circle cx="14" cy="14" r="4" fill="#f2c96a"/>'+
+      '<path d="M6 30 Q 14 22 22 30 T 36 28 L 36 36 L 6 36 Z" fill="#9ac48a"/>'+
+      '<rect x="40" y="8" width="18" height="4" rx="2" fill="#c9a67e"/>'+
+      '<rect x="40" y="15.5" width="14" height="3.4" rx="1.7" fill="#d9bf9a"/>'+
+      '<rect x="40" y="22" width="18" height="6" rx="3" fill="#33583a"/>'+
+      '<rect x="40" y="31" width="10" height="3.4" rx="1.7" fill="#c9a67e"/>'+
       '</g>';
     /* 종이·스티커 시트 */
-    o += I.box(wx+94,wy+22,wh+1.4,4.6,34,1.8,"white");
-    o += I.box(wx+106,wy+18,wh+1.4,44,32,2,"#ffe1a8");
-    o += I.box(wx+110,wy+22,wh+3.4,36,24,1,"#fffaf0");
-    o += I.cyl(wx+168,wy+26,6,wh+1.4,16,"#c9a45c",12);
-    o += I.cyl(wx+165,wy+24,1.2,wh+17,11,"#3a3f45",6) + I.cyl(wx+170,wy+28,1.2,wh+17,10,"#c9705c",6);
+    o += I.box(wx+98,wy+20,wh+2.4,5,36,2,"white");
+    o += I.box(wx+110,wy+16,wh+2.4,46,34,2.2,"#ffe1a8");
+    o += I.box(wx+114,wy+20,wh+4.6,38,26,1,"#fffaf0");
+    /* 붓·펜 꽂이 · 리본 실패 */
+    o += I.cyl(wx+176,wy+24,6.5,wh+2.4,17,"#c9a45c",12);
+    o += I.cyl(wx+173,wy+22,1.2,wh+19,12,"#3a3f45",6) + I.cyl(wx+178,wy+26,1.2,wh+19,11,"#c9705c",6);
+    o += I.cyl(wx+188,wy+62,6.4,wh+2.4,6,"#e8a0b4",12) + I.cyl(wx+188,wy+62,2.2,wh+8.4,1.6,"#b46980",10);
     o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.quad([[wx+8, wy+wd+0.4, 12],[wx+ww-8, wy+wd+0.4, 12],[wx+ww-8, wy+wd+0.4, 44],[wx+8, wy+wd+0.4, 44]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
-    o += I.faceText(wx+10, wy+wd+0.9, 30, ww-20, 12, "보따리 아뜨리에 스튜디오 · 체험대", 7.4, "#8a2f52", "Noto Serif KR, serif", .2, "middle");
-    o += I.faceText(wx+10, wy+wd+0.9, 18, ww-20, 10, "카페 스튜디오 · 1분 카톡 엽서 · 무료 ↗", 5.8, "#5c4a52", "Noto Sans KR, sans-serif", .1, "middle");
+    o += shopFace(wx, wy+wd, wh);
+    o += '<rect x="0" y="20" width="'+ww+'" height="34" rx="4" fill="#fff4f7" stroke="rgba(214,96,130,.5)" stroke-width=".9"/>';
+    o += '<text x="'+(ww/2)+'" y="35" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="12" font-weight="700" fill="#8a2f52">보따리 아뜨리에 스튜디오 · 체험대</text>';
+    o += '<text x="'+(ww/2)+'" y="48" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" fill="#6b4a56">카페 스튜디오 · 1분 카톡 엽서 · 무료 ↗</text>';
+    o += '</g></g>';
+
+    /* ══ 입간판 (왼쪽 앞) ══ */
+    var ex=1330, ey=1120;
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.shadow(ex-2, ey-2, 64, 52, .16);
+    o += I.box(ex+8, ey+4, 0, 4, 4, 30, "oak") + I.box(ex+48, ey+4, 0, 4, 4, 30, "oak");
+    o += I.box(ex, ey, 30, 60, 5, 50, {t:"#fff1f5", f:"#f7dfe8", s:"#e0c2d0"});
+    o += I.faceText(ex+2, ey+5.5, 70, 56, 12, "보따리 아뜨리에", 6.8, "#a34a68", "Noto Serif KR, serif", .2, "middle");
+    o += I.faceText(ex+2, ey+5.5, 58, 56, 10, "카페 스튜디오 · 부티크", 5.4, "#6a4a56", "Noto Sans KR, sans-serif", .1, "middle");
+    o += I.faceText(ex+2, ey+5.5, 47, 56, 9, "1분 카톡 엽서 ↗", 5.4, "#1a6a52", "Noto Sans KR, sans-serif", .1, "middle");
     o += '</g>';
 
-    /* ── 스튜디오 안내 입간판 (왼쪽 앞) ── */
-    var ex=1308, ey=1082;
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.shadow(ex-4, ey-4, 62, 44, .14);
-    o += I.box(ex+8, ey+2, 0, 4, 4, 28, "walnut") + I.box(ex+48, ey+2, 0, 4, 4, 28, "walnut");
-    o += I.box(ex, ey, 28, 60, 5, 48, {t:"#fff1f5", f:"#f7dfe8", s:"#e0c2d0"});
-    o += I.faceText(ex+2, ey+5.5, 65, 56, 12, "보따리 아뜨리에", 6.6, "#a34a68", "Noto Serif KR, serif", .2, "middle");
-    o += I.faceText(ex+2, ey+5.5, 54, 56, 10, "카페 스튜디오", 5.6, "#6a4a56", "Noto Sans KR, sans-serif", .1, "middle");
-    o += I.faceText(ex+2, ey+5.5, 44, 56, 9, "1분 카톡 엽서 ↗", 5.2, "#1a6a52", "Noto Sans KR, sans-serif", .1, "middle");
-    o += '</g>';
+    /* ══ 선물 포장 소품 · 화분 ══ */
+    var gx=1626, gy=1062;
+    o += I.shadow(gx-2, gy-2, 54, 44, .15);
+    o += I.box(gx, gy, 0, 40, 32, 24, {t:"#fbe3ea", f:"#f3cfd9", s:"#dbb0bf"});
+    o += I.box(gx+17, gy-1, 0, 6, 34, 25, {t:"#fff6f8", f:"#f9e6ec", s:"#ecd3db"});
+    o += I.box(gx-1, gy+13, 0, 42, 6, 25, {t:"#fff6f8", f:"#f9e6ec", s:"#ecd3db"});
+    o += I.box(gx+6, gy+8, 24, 26, 22, 14, {t:"#fffaf0", f:"#f6e8cc", s:"#e2cfa9"});
+    o += I.box(gx+17, gy+7, 24, 5, 24, 15, {t:"#e8a0b4", f:"#d98ba3", s:"#b46980"});
+    o += I.box(gx+5, gy+16, 24, 28, 5, 15, {t:"#e8a0b4", f:"#d98ba3", s:"#b46980"});
+    o += flowerPot(1758, 1052, .86, "#e8697d") + flowerPot(1754, 1188, .72, "#f0a83c");
 
-    o += flowerPot(1740, 1076, .86, "#e8697d");
     add(2240, o);
-    lightPool(1500, 1040, 130, .34);
+    lightPool(1400, 1000, 90, .30); lightPool(1552, 1010, 92, .30); lightPool(1706, 1000, 90, .30); lightPool(1500, 1130, 120, .26);
   }
+
   function build2F(){
     var w0 = W, d0 = D;
     W = SHOP_W; D = SHOP_D;
@@ -4137,14 +4426,16 @@ var Room = (function(){
     flat += zoneTint(20,20,1010,300,"#ece4fa",.66);
     flat += zoneTint(1040,20,730,470,"#d3e1f7",.66);
     flat += zoneTint(120,720,740,590,"#cfeae2",.66);
-    flat += zoneTint(1300,860,470,400,"#f9d5e1",.68);
-    flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,720,740,590) + zoneFloor(1300,860,470,400);
-    shopLedge(); shopBookk(); shopAmazon(); shopApps(); shopAtelier(); liftLobby("2F", W-170, D-114);
+    flat += zoneTint(1314,860,474,368,"#f9d5e1",.68);
+    flat += zoneTint(966,476,362,274,"#f7dcd5",.60);
+    flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,720,740,590) + zoneFloor(1314,860,474,368) + zoneFloor(966,476,362,274);
+    shopLedge(); shopBookk(); shopAmazon(); shopApps(); shopAtelier(); lounge2F(); liftLobby("2F", W-170, D-114);
     var col2 = "";
     col2 += colorPendant(300,320,200,26,"#f0c674") + colorPendant(1150,300,200,26,"#6fa8dc");
     col2 += colorPendant(900,720,206,24,"#9a86d6") + colorPendant(450,900,200,24,"#5fbfa8") + colorPendant(1500,1100,200,24,"#e8697d");
+    col2 += colorPendant(1128,640,208,26,"#e8a87c");
     col2 += flowerPot(66,690,.8,"#e8697d") + flowerPot(1748,64,.8,"#f0a83c");
-    col2 += I.bigLeaf(80,1070,1.05) + I.bigLeaf(1764,790,1.0);
+    col2 += I.bigLeaf(122,1230,1.0) + I.bigLeaf(1764,790,1.0);
     col2 += I.tallPlant(1110,1010,.92) + I.plant(64,1340,.8,0);
     add(1680, col2);
     W = w0; D = d0;
@@ -5412,7 +5703,7 @@ var Room = (function(){
   var view = { z:0.5, x:0, y:0 };
   /* viewMode: "fill"(폰 기본·화면 꽉 채움) · "fit"(맞춤·전체 보기) · "free"(손으로 조절) */
   var viewMode = "fit";
-  var MIN_FIT = 0.4, MAX_FIT = 10.0;   /* 맞춤 배율의 0.4배까지 축소 · 10배(1000%)까지 확대 */
+  var MIN_FIT = 0.4, MAX_FIT = 15.0;   /* 맞춤 배율의 0.4배까지 축소 · 15배(1500%)까지 확대 */
   function stageBox(){
     var r = stage.getBoundingClientRect();
     /* 폰은 위의 층 버튼 자리(46px)를 비우고, 넓은 화면은 아래 여백(34px)만 비운다 */
@@ -5439,6 +5730,8 @@ var Room = (function(){
     updateWorkChips();
     var zb = $("zoomBadge");
     if(zb){ var fz = fitZoom(); zb.textContent = Math.max(1, Math.round(view.z / fz * 100)) + "%"; }
+    /* 넓은 화면에서도 확대 중에는 % 배지를 보여 준다 */
+    document.body.classList.toggle("isZoomed", view.z > fitZoom()*1.08);
   }
   /* 전체 보기(맞춤): 방 그림 전체(벽·창·모든 방)가 잘림 없이 한 화면에 꼭 맞게 */
   function fitView(){
