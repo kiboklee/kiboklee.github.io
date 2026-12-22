@@ -3676,23 +3676,26 @@ var Room = (function(){
     pin += '<rect x="0" y="0" width="'+pw+'" height="'+ph+'" rx="9" fill="url(#gBookSheen)" pointer-events="none"/>';
     g += shopLeanBoard(1000, 42, pw, ph, 35, pin, {attr:'data-lean="plaque"'});
 
-    /* 이기복 단독 5권 — 북스탠드에 35~45° 기울여 세운 도톰한 입체 책
-       ④ 앱 체험존 백보드(화면 왼쪽 아래)에 가리지 않도록 벽 왼쪽(화면 위쪽) 구간 u ≤ 836 안에 세운다 */
-    var h = 110, vBase = 246, gap = 12, gapMid = 16;
-    var g1 = ["coloring","garden","snow"], g2 = ["eunsol","xmas"];
-    var w1 = shopRowWidth(h, g1, gap), w2 = shopRowWidth(h, g2, gap);
-    var fp1 = shopRowSpan(0, h, g1, gap, "left").r, fp2 = w1 + gapMid + shopRowSpan(0, h, g2, gap, "left").r;
-    var fp = Math.max(fp1, fp2);
-    var u0 = Math.round(236 + (546 - fp)/2), uMid = u0 + w1 + gapMid;
+    /* ① 국내 서점 · 부크크 — 이기복 단독 5권 + 공동저서 2권(정종운) = 7권을 북스탠드에 35~45° 기울여 한 줄로
+       ④ 앱 체험존 백보드에 가리지 않도록 벽 왼쪽(화면 위쪽) 구간 u 231~986 안에 세운다 */
+    var h = 87, vBase = 246, gap = 10, gapMid = 12;
+    var g1 = ["coloring","garden","snow"], g2 = ["eunsol","xmas"], g3 = ["agent2","agent1"];
+    var w1 = shopRowWidth(h, g1, gap), w2 = shopRowWidth(h, g2, gap), w3 = shopRowWidth(h, g3, gap);
+    var sg1 = shopRowSpan(0, h, g1, gap, "left").r, sg2 = shopRowSpan(0, h, g2, gap, "left").r, sg3 = shopRowSpan(0, h, g3, gap, "left").r;
+    var fp1 = sg1, fp2 = w1 + gapMid + sg2, fp3 = w1 + gapMid + w2 + gapMid + sg3;
+    var fp = Math.max(fp1, fp2, fp3);
+    var u0 = Math.round(230 + (600 - fp)/2), uMid = u0 + w1 + gapMid, uMid2 = uMid + w2 + gapMid;   /* 7권이 앱 체험존 백보드에 가리지 않는 구간(230~830) 안에 */
     var vc = u0 + fp/2;
-    g += '<rect x="'+f(vc - 150)+'" y="24" width="300" height="23" rx="11.5" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.4"/>';
-    g += '<text x="'+f(vc)+'" y="40" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.5" font-weight="700" fill="#fff8e8" letter-spacing=".8">① 국내 서점 · 부크크 · 이기복 단독</text>';
-    g += '<text x="'+f(u0 + fp1/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
-    g += '<text x="'+f(uMid + (fp2 - w1 - gapMid)/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#6b4a2e">그림책 · 전자책 2권</text>';
+    g += '<rect x="'+f(vc - 152)+'" y="24" width="304" height="23" rx="11.5" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.4"/>';
+    g += '<text x="'+f(vc)+'" y="40" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.2" font-weight="700" fill="#fff8e8" letter-spacing=".6">① 국내 서점 · 부크크 · 이기복의 책 7권</text>';
+    g += '<text x="'+f(u0 + sg1/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
+    g += '<text x="'+f(uMid + sg2/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#6b4a2e">그림책 · 전자책 2권</text>';
+    g += '<text x="'+f(uMid2 + sg3/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#7a3d6a">공동저서 · AI 에이전트 2권</text>';
     g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="8" rx="2" fill="#d9b988"/>';
     g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="2.2" rx="1" fill="#fff3da" opacity=".85"/>';
     g += shopCoverRow(u0, vBase, h, g1, gap, null, "left");
     g += shopCoverRow(uMid, vBase, h, g2, gap, null, "left");
+    g += shopCoverRow(uMid2, vBase, h, g3, gap, null, "left");
     g += shopDrawerBand(u0-10, 255, fp+20, 23);
     /* 안내판 — 표지를 누르면 구매 링크 (벽 왼쪽 끝, 책 줄 왼쪽). 책처럼 36° 비스듬히 기울여 세운다 */
     var nw = 150, nh = 112, nxc = nw/2;
@@ -3782,7 +3785,13 @@ var Room = (function(){
     o += I.booksX(tx+16, ty+18, h+1.4, 100, 44, 28, 11);
     o += I.tableLamp(tx+150, ty+32, h+1.4);
     o += I.plaque(tx+166, ty+56, h+1.4, 88, 13);
-    o += I.faceText(tx+168, ty+64.4, h+4, 84, 13, "이기복 단독 5권", 7.6, "#3a2a10", "Noto Serif KR, serif", .2, "middle");
+    o += I.faceText(tx+168, ty+64.4, h+4, 84, 13, "이기복의 책 7권", 7.6, "#3a2a10", "Noto Serif KR, serif", .2, "middle");
+    /* 평대 앞줄 — 납작 누인 책 5권 (컬러링북 1·2권 · 그림동화 · 공동저서 2권) */
+    o += coverFlat(tx+18, ty+70, h+1.4, "coloring", 40);
+    o += coverFlat(tx+66, ty+70, h+1.4, "garden", 40);
+    o += coverFlat(tx+114, ty+70, h+1.4, "snow", 40);
+    o += coverFlat(tx+162, ty+70, h+1.4, "agent2", 40);
+    o += coverFlat(tx+210, ty+70, h+1.4, "agent1", 40);
     add(870, o);
     lightPool(310, 320, 140, .30);
     var p = flowerPot(566, 74, .78, "#e8697d") + I.plant(70, 500, .7, 0);
@@ -3809,6 +3818,10 @@ var Room = (function(){
     o += I.faceText(sx0+4, sy0+6.2, 92, 182, 14, "영문판 · English Editions", 8.8, "#96661a", "Noto Sans KR, sans-serif", .3, "middle");
     o += '<path d="M'+P(sx0+42,sy0+6.3,78)+' Q '+P(sx0+95,sy0+6.3,64)+' '+P(sx0+148,sy0+6.3,78)+'" stroke="#f0a83c" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
     o += '<path d="M'+P(sx0+137,sy0+6.3,80)+' L'+P(sx0+148,sy0+6.3,78)+' L'+P(sx0+141,sy0+6.3,68)+'" stroke="#f0a83c" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    /* 간판 앞 — 영문판 3권 납작 진열 */
+    o += coverFlat(1350, 284, h+1.6, "en-heart", 64);
+    o += coverFlat(1420, 284, h+1.6, "en-garden", 62);
+    o += coverFlat(1488, 284, h+1.6, "en-xmas", 60);
     add(1010, o);
     lightPool(1300, 270, 150, .30);
     add(1040, flowerPot(1648, 252, .8, "#f0a83c"));
@@ -3989,12 +4002,12 @@ var Room = (function(){
     o += '</g>';
     return o;
   }
-  /* 기울여 세운 스마트폰·태블릿 — 벽면 책처럼 35~40° 비스듬히 기울여(관람객 쪽으로 눕혀) 카운터에 세운다.
+  /* 기울여 세운 스마트폰·태블릿 — 카운터에 세워 18~25° 살짝만 뒤로 기울인다(관람객 쪽으로 자연스럽게).
      뒷면 두께(베젤) · 뒤쪽 받침 스탠드(경사 지지대 2개) · 받침 크래들 · 벽면 드롭 그림자 · 바닥 접촉 그림자 포함 */
   function shopTiltDevice(D0, idx, zC){
     var x0 = D0.x, w = D0.w, h = D0.h, yB = 824, zB = zC + 0.4;
-    var deg = 36 + [0, 3, 1, 2, 4][idx % 5] || 36;
-    if(idx === 0) deg = 36; else if(idx === 1) deg = 39; else if(idx === 2) deg = 37; else if(idx === 3) deg = 38; else deg = 40;
+    var deg = 19;
+    if(idx === 0) deg = 19; else if(idx === 1) deg = 22; else if(idx === 2) deg = 20; else if(idx === 3) deg = 24; else deg = 18;   /* 18~25° 살짝만 기울임 */
     var th = deg*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
     var yT = yB - h*sn, zT = zB + h*cs;
     var kk = cs + 0.5*sn;                     /* 로컬 v(아래) 1당 화면 세로 */
@@ -4341,7 +4354,7 @@ var Room = (function(){
     o2 += '<clipPath id="mg-'+key+'"><path d="'+body+'"/></clipPath>';
     o2 += '<path d="'+body+'" fill="url(#gMugCyl)"/>';
     /* 원통 곡면에 감긴 도안 + 곡면 음영 */
-    var aw = rx*1.22, ah = mh*0.66, ax = bx - aw/2, ay = by - mh + mh*0.20;
+    var aw = rx*1.86, ah = mh*0.84, ax = bx - aw/2, ay = by - mh + mh*0.10;
     o2 += '<g clip-path="url(#mg-'+key+')">';
     o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(ax)+'" y="'+f(ay)+'" width="'+f(aw)+'" height="'+f(ah)+'" preserveAspectRatio="xMidYMid meet"/>';
     o2 += '<rect x="'+f(bx-rx-1)+'" y="'+f(by-mh-2)+'" width="'+f(rx*2+2)+'" height="'+f(mh+ry+5)+'" fill="url(#gMugShade)"/>';
@@ -4437,6 +4450,35 @@ var Room = (function(){
     o += '</g>';
     return o;
   }
+
+  /* ── 아뜨리에 소품 — 테이블 위 미니 화분 · 리본 실패 (매대 여백 채움) ── */
+  function tablePot(x, y, z0, s, col){
+    var o = '<ellipse cx="'+f(I.SX(x,y))+'" cy="'+f(I.SY(x,y,z0)+1.2)+'" rx="'+(11*s)+'" ry="'+(5.4*s)+'" fill="rgba(84,52,22,.22)" filter="url(#soft)"/>';
+    o += cylS(x,y,9*s,z0,14*s,{t:"#f6e2cf",f:"#e8cdb4",s:"#cfae92"},12);
+    o += cylS(x,y,10*s,z0+14*s,2*s,"#b8913f",12);
+    o += '<ellipse cx="'+f(I.SX(x,y))+'" cy="'+f(I.SY(x,y,z0+15.4*s))+'" rx="'+(7.6*s)+'" ry="'+(3.4*s)+'" fill="#5a4330"/>';
+    var pts = [[0,0,.9],[-6,3,.8],[6,2,.85],[-3,-4,.7],[4,-5,.75]];
+    for(var i=0;i<pts.length;i++){
+      var px = x + pts[i][0]*s, py = y + pts[i][1]*s, h = z0 + (22+pts[i][2]*14)*s;
+      o += '<path d="M'+P(x,y,z0+15*s)+' Q '+P(px,py,h*0.7)+' '+P(px,py,h)+'" stroke="#4d8a5a" stroke-width="'+(1.4*s)+'" fill="none"/>';
+      o += cylS(px,py,2.1*s,h,1.6*s,"#ffffff",8);
+      for(var k=0;k<5;k++){
+        var a = k/5*Math.PI*2;
+        o += cylS(px+Math.cos(a)*2.6*s, py+Math.sin(a)*2.6*s, 2.1*s, h, 1.2*s, col, 8);
+      }
+      o += cylS(px,py,1.5*s,h+1.2*s,1.2*s,"#f6d25c",8);
+    }
+    return o;
+  }
+  function ribbonSpool(x, y, z0, s, col, dark){
+    var o = '<ellipse cx="'+f(I.SX(x,y))+'" cy="'+f(I.SY(x,y,z0)+1)+'" rx="'+(9*s)+'" ry="'+(4.4*s)+'" fill="rgba(84,52,22,.20)" filter="url(#soft)"/>';
+    o += cylS(x,y,7*s,z0,2.2*s,"#fff4e0",12);
+    o += cylS(x,y,6.2*s,z0+2.2*s,3.4*s,col,12);
+    o += cylS(x,y,7*s,z0+5.6*s,2.2*s,"#fff4e0",12);
+    o += cylS(x,y,2.8*s,z0+7.8*s,0.8*s,dark,10);
+    o += '<path d="M'+P(x+4*s,y+2*s,z0+4*s)+' Q '+P(x+11*s,y+5*s,z0+1.6*s)+' '+P(x+16*s,y+4*s,z0+0.4*s)+'" stroke="'+col+'" stroke-width="'+(2.4*s)+'" fill="none" stroke-linecap="round"/>';
+    return o;
+  }
   function shopAtelier(){
     var o = "", i;
 
@@ -4493,6 +4535,8 @@ var Room = (function(){
     o += goodsOnEasel("mp-post-goodday", {cx:1479, yB:942, zB:64, w:46, h:46, deg:43, yaw:11,  style:"card",    easel:"oak",     title:"좋은 하루 되세요 — 정사각 엽서+봉투"});
     o += goodsOnEasel("mp-sticker",      {cx:1392, yB:986, zB:40.6, w:40, h:40, deg:41, yaw:6, style:"sticker", easel:"acrylic", title:"오늘도 수고했어 — 조각 스티커"});
     o += goodsOnEasel("mp-sticker-cat",  {cx:1452, yB:988, zB:40.6, w:40, h:40, deg:43, yaw:-5, style:"sticker", easel:"acrylic", title:"잠시 쉬어가요 — 조각 스티커"});
+    o += ribbonSpool(1342, 1001, tA.h+0.6, 0.95, "#f3bf5e", "#c98a2e");
+    o += tablePot(1502, 998, tA.h+0.6, 0.68, "#e8909a");
     o += atTag(tA.x, tA.y+tA.d, tA.h, 4, 2, "엽서 3,500원", "스티커 4,050원");
 
     /* ══ ② 머그컵 테이블 (가운데) — 계단식 2단 오크 받침대 위 입체 세라믹 머그 3개 ══ */
@@ -4503,6 +4547,8 @@ var Room = (function(){
     o += goodsMug3D("mp-mug", "COFFEE & CATS — 화이트 머그컵", 1549, 937, 74, 13, 23);
     o += goodsMug3D("mp-mug-slow", "Slow Morning — 화이트 머그컵", 1607, 937, 74, 13, 23);
     o += goodsMug3D("mp-mug-rain", "비 오는 오후의 찻잔 — 화이트 머그컵", 1598, 964, 58, 13, 23);
+    o += tablePot(1548, 998, tB.h+0.6, 0.70, "#f0c24a");
+    o += ribbonSpool(1622, 1002, tB.h+0.6, 0.95, "#e8a0b4", "#b46980");
     o += atTag(tB.x, tB.y+tB.d, tB.h, 30, 10, "머그컵 17,500원", "350ml · 화이트");
 
     /* ══ ③ 에코백 테이블 (오른쪽) — 황동 레일에 걸려 살짝 기운 입체 캔버스 토트백 2개 ══ */
@@ -4515,6 +4561,9 @@ var Room = (function(){
     o += '<ellipse cx="'+f(I.SX(1773,939))+'" cy="'+f(I.SY(1773,939,tC.h+0.6))+'" rx="7.5" ry="3.2" fill="rgba(84,52,22,.20)"/>';
     o += goodsBagHang("mp-bag",        {cx:1690, y:940, zB:108, w:54, h:60, yaw:-5, roll:2.2,  title:"NEVER GIVE UP — 크림 에코백"});
     o += goodsBagHang("mp-bag-flower", {cx:1746, y:940, zB:108, w:54, h:60, yaw:5,  roll:-1.8, title:"들꽃 유리병과 린넨 보자기 — 크림 에코백"});
+    o += ribbonSpool(1668, 1002, tC.h+0.6, 1.0, "#cfe0ea", "#8fb0c4");
+    o += ribbonSpool(1700, 1008, tC.h+0.6, 0.85, "#f3bf5e", "#c98a2e");
+    o += tablePot(1766, 996, tC.h+0.6, 0.8, "#e8697d");
     o += atTag(tC.x, tC.y+tC.d, tC.h, 36, 10, "에코백 20,000원", "면 100% · 36×42.5");
 
     /* ══ 스튜디오 작업대 (앞쪽) — 보따리 아뜨리에 스튜디오 체험 ══ */
@@ -5608,7 +5657,7 @@ var Room = (function(){
       ico:"🏛", bubble:"", sx:.5},
 
     /* ── 2F · 이기복 서점 · 앱 체험존 (4구역 + 보따리 아뜨리에) ── */
-    bookk:{area:"bookk", name:"① 국내 서점 · 부크크", kick:"2F · Bookshop", sub:"이기복 단독 5권 · 표지를 누르면 구매 링크", short:"국내 서점",
+    bookk:{area:"bookk", name:"① 국내 서점 · 부크크", kick:"2F · Bookshop", sub:"이기복 단독 5권 + 공동저서 2권 · 표지를 누르면 구매 링크", short:"국내 서점",
       ico:"📚", bubble:"", sx:.6},
     amazon:{area:"amazon", name:"② 아마존 KDP · 영문판", kick:"2F · Amazon KDP", sub:"해외 서점 영문판 5권 · 표지를 누르면 구매 링크", short:"아마존 KDP",
       ico:"🌎", bubble:"", sx:.6},
@@ -7152,7 +7201,7 @@ var Room = (function(){
   /* ── 2F · 이기복 서점 · 앱 진열관 — 저자별 구역 (공개 13권 + 출간 예정 3권) ── */
   var BOOKS_ALL = "https://kiboklee.github.io/books/";
   var SHOP_CAT = {
-    bookk:{ico:"📚", label:"① 국내 서점 · 부크크", notice:"5권", line:"국내에서 지금 구매할 수 있는 이기복 단독 5권(종이책 3 · 전자책 2)입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
+    bookk:{ico:"📚", label:"① 국내 서점 · 부크크", notice:"5권", line:"국내에서 지금 구매할 수 있는 이기복 단독 5권(종이책 3 · 전자책 2)입니다. 서가와 평대에는 공동저서 《AI 에이전트, 배우지 말고 부려라》·《AI 에이전트 만들기》도 함께 진열되어 있습니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
     amazon:{ico:"🌎", label:"② 아마존 KDP · 영문판", notice:"5권", line:"해외 서점 아마존 KDP에서 판매 중인 영문판 5권 — 컬러링북 영문판 4권과 《AI 에이전트, 배우지 말고 부려라》 영문판(정종운 공저) 1권입니다. 표지를 누르면 책 소개와 구매 버튼이 열립니다."},
     soon:{ico:"✍️", label:"③ 저자별 서가", notice:"6권", line:"정종운 4권(공저 3권 + 수필집 《느린 시계가 알려준 것들》) → 정우철 《값없는 것들의 장부》 → 정지철 《열쇠가 두 개인 저녁》. 세 작가의 책 6권을 한 줄에 나란히 진열했습니다. 판매 중인 3권은 표지를 누르면 구매 버튼이 열리고, 출간 예정 3권은 책 소개만 열립니다."}
   };
