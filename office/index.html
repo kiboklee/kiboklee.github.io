@@ -1275,6 +1275,21 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 .shopApp .saDesc{font-size:11.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
 .shopApp .saMeta{font-size:10px;line-height:1.4;color:var(--dim-2);word-break:keep-all}
 .shopApp .saOpen{flex:0 0 auto;padding:8px 10px;font-size:11px;white-space:nowrap}
+.shopApp{background:linear-gradient(160deg,#ffffff,var(--at,#fdf7ec));border-color:rgba(184,145,63,.28)}
+.shopApp .saMain{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.shopApp .saMain:active{transform:scale(.99)}
+.shopApp .saIco{background:var(--at,#fdefd6);border-color:var(--ac,#b8913f);color:var(--ac,#7a4a1f)}
+.shopApp .saTag{color:var(--ac,#2b7a61);border-color:var(--ac,#2b7a61)}
+.shopGood .sgThumb{flex:0 0 40px;width:40px;height:40px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#fff;border:1px solid #dfd2ee}
+.shopGood .sgThumb img{width:100%;height:100%;object-fit:contain;display:block}
+.shopGood .sgRound{font-size:10px;font-weight:700;color:#7a63b3;letter-spacing:-.01em}
+.shopDetail .sdCover.app{width:86px;height:86px;padding:0;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(120,90,50,.18)}
+.shopDetail .sdCover.app .sdAppIco{display:block;font-size:44px;line-height:1;text-align:center}
+.shopDetail .sdCover.mp .sdProd{display:block;width:96px;height:96px;object-fit:cover;border-radius:10px}
+.sdArt{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(160deg,#fdfbff,#f1eafc);border:1px solid #d9cbee}
+.sdArt .sdArtLbl{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#5a3a9e;line-height:1.35}
+.sdArt img{flex:0 0 auto;width:74px;height:74px;object-fit:contain;display:block;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(120,90,50,.18)}
+.shopBuy.rb{background:linear-gradient(180deg,#c94a3e,#a1342c)}
 @media (max-width:480px){
   .shopApp{flex-wrap:wrap}
   .shopApp .saOpen{flex:1 1 100%;margin-top:2px}
@@ -1286,7 +1301,7 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
   .shopDetail .sdBook img{max-width:78px;max-height:116px}
 }
 /* 3D 서점 표지·앱 클릭 커서 */
-#world [data-book],#world [data-open],#world [data-goods]{cursor:pointer}
+#world [data-book],#world [data-open],#world [data-goods],#world [data-app]{cursor:pointer}
 
 /* ── 확대·전체화면 새 도구 (넓은 화면에서는 숨기고 폰에서만 크게 보여 준다) ── */
 #fullBtn{display:none}
@@ -1528,6 +1543,9 @@ body.stageFull .backdrop{z-index:65}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="isoDefs">
   <filter id="soft" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="5"/></filter>
+  <linearGradient id="gMugBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eee8db"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".6" stop-color="#fcf9f2"/><stop offset="1" stop-color="#e2dac8"/></linearGradient>
+  <linearGradient id="gBagBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dfc8"/><stop offset=".2" stop-color="#fbf7ec"/><stop offset=".78" stop-color="#f3ecda"/><stop offset="1" stop-color="#ddd1b5"/></linearGradient>
+  <linearGradient id="gStickerCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f0fb"/></linearGradient>
 
   <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#2c72b4"/><stop offset=".26" stop-color="#4f92cc"/>
@@ -3671,350 +3689,441 @@ var Room = (function(){
     lightPool(1300, 270, 150, .30);
     add(1040, flowerPot(1648, 252, .8, "#f0a83c"));
   }
-  /* 카운터 앞 이름표 (앱 체험존) */
-  function shopPlate(px, py, z, pw, ph, fill, txt, size, col){
-    var o = I.quad([[px,py,z],[px+pw,py,z],[px+pw,py,z+ph],[px,py,z+ph]], fill, 'stroke="rgba(255,255,255,.8)" stroke-width=".9"');
-    o += I.faceText(px, py+0.3, z, pw, ph, txt, size, col, "Noto Sans KR, sans-serif", 0, "middle");
-    return o;
-  }
-  /* 스마트폰·태블릿 화면 아트 (로컬 u:0..w, v:0..h) */
+  /* ── 스마트폰·태블릿 화면 아트 — 실제 공개 앱 5종의 느낌·색·화면을 반영 (로컬 u:0..100) ── */
   function shopDeviceArt(kind, w, h){
-    var tab = (w > 80), o = "";
-    var rx = tab ? 12 : 10, sx = tab ? 4.4 : 3.4, sy = tab ? 4.4 : 3.4, sw = w - sx*2, sh = h - sy*2;
-    var bg = { studio:"#fff3f7", color:"#fff9ef", qr:"#f0f7fd", livefit:"#f6f3ff", procure:"#f1f8f4" }[kind];
-    o += '<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="#151c26"/>';
-    o += '<rect x="0.9" y="0.9" width="'+(w-1.8)+'" height="'+(h-1.8)+'" rx="'+(rx-0.8)+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>';
-    o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" rx="'+(tab?7.6:7)+'" fill="'+bg+'"/>';
+    var tab = (w > 100);
+    var LW = 100, LH = tab ? 138 : 200;
+    var o = '<g transform="scale('+(Math.round(w/LW*1000)/1000)+' '+(Math.round(h/LH*1000)/1000)+')">';
+    var rx = tab ? 7 : 11;
+    var sx = tab ? 4 : 3.6, sy = tab ? 4 : 3.6, sw = LW - sx*2, sh = LH - sy*2;
+    var bg = { livefit:"#fbf6ea", color:"#fff7ea", qr:"#f2f8f5", cafe:"#f8eddd", procure:"#f2f6f9" }[kind] || "#fbf6ea";
+    o += '<rect x="0" y="0" width="100" height="'+LH+'" rx="'+rx+'" fill="#111823"/>';
+    o += '<rect x=".8" y=".8" width="98.4" height="'+(LH-1.6)+'" rx="'+(rx-.8)+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>';
+    o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" rx="'+(tab?5:7.6)+'" fill="'+bg+'"/>';
+    /* 상태바 · 노치(다이내믹 아일랜드) */
     if(tab){
-      o += '<circle cx="'+(w/2)+'" cy="8.6" r="1.4" fill="#0d1218"/>';
-      o += '<text x="12" y="19.5" font-family="Noto Sans KR, sans-serif" font-size="5" font-weight="700" fill="#3a4250">9:41</text>';
-      o += '<rect x="'+(w-20)+'" y="15" width="8" height="3.8" rx="1.2" fill="#3a4250" opacity=".65"/><circle cx="'+(w-24)+'" cy="16.9" r="1.3" fill="#3a4250" opacity=".5"/>';
-      o += '<rect x="'+(w/2-15)+'" y="'+(h-9.6)+'" width="30" height="2.6" rx="1.3" fill="rgba(30,40,60,.30)"/>';
+      o += '<circle cx="50" cy="6.8" r="1.05" fill="#0a0f16"/>';
+      o += '<text x="8" y="14" font-family="Noto Sans KR, sans-serif" font-size="4.1" font-weight="700" fill="#39424f">9:41</text>';
+      o += '<rect x="76" y="9.4" width="9" height="3.4" rx="1" fill="none" stroke="#39424f" stroke-width=".65"/><rect x="76.9" y="10.2" width="6.4" height="1.8" rx=".5" fill="#39424f"/><rect x="86" y="10.3" width="1" height="1.6" fill="#39424f"/>';
+      o += '<path d="M64.6 10.6 Q66.6 8.6 68.6 10.6 M65.8 11.9 Q66.7 10.9 67.6 11.9" fill="none" stroke="#39424f" stroke-width=".7" stroke-linecap="round"/><circle cx="66.7" cy="13" r=".55" fill="#39424f"/>';
     }else{
-      o += '<rect x="'+(w/2-10)+'" y="5.2" width="20" height="4.4" rx="2.2" fill="#0d1218"/>';
-      o += '<text x="8.6" y="16.8" font-family="Noto Sans KR, sans-serif" font-size="4.3" font-weight="700" fill="#3a4250">9:41</text>';
-      o += '<rect x="46" y="12.8" width="6.4" height="3" rx="1" fill="#3a4250" opacity=".65"/><circle cx="42.4" cy="14.3" r="1.1" fill="#3a4250" opacity=".5"/>';
-      o += '<rect x="19" y="'+(h-8.6)+'" width="22" height="2.2" rx="1.1" fill="rgba(30,40,60,.30)"/>';
+      o += '<rect x="37" y="6.3" width="26" height="6.2" rx="3.1" fill="#0a0f16"/>';
+      o += '<text x="9" y="18.3" font-family="Noto Sans KR, sans-serif" font-size="4.7" font-weight="700" fill="#39424f">9:41</text>';
+      o += '<rect x="74" y="12.7" width="10" height="3.9" rx="1.1" fill="none" stroke="#39424f" stroke-width=".65"/><rect x="75" y="13.6" width="6.9" height="2.1" rx=".55" fill="#39424f"/><rect x="85" y="13.8" width="1" height="1.7" fill="#39424f"/>';
+      o += '<path d="M61.6 14.4 Q64 11.8 66.4 14.4 M63 15.8 Q64 14.7 65 15.8" fill="none" stroke="#39424f" stroke-width=".75" stroke-linecap="round"/><circle cx="64" cy="17.1" r=".6" fill="#39424f"/>';
     }
-    if(kind === "studio"){
-      o += '<rect x="'+sx+'" y="10" width="'+sw+'" height="20" fill="#e0607e"/>';
-      o += '<text x="'+(w/2)+'" y="22.8" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5.8" font-weight="700" fill="#ffffff">보따리 아뜨리에</text>';
-      o += '<rect x="8" y="33" width="44" height="41" rx="4.5" fill="#ffffff" stroke="#f3b8c8" stroke-width=".9"/>';
-      o += '<rect x="11" y="36" width="38" height="24" rx="2.6" fill="#fde3ea"/>';
-      o += '<path d="M30 52.4 C30 47.2 22.6 47.2 22.6 52.6 C22.6 57.2 30 61.4 30 63 C30 61.4 37.4 57.2 37.4 52.6 C37.4 47.2 30 47.2 30 52.4 Z" fill="#e0607e"/>';
-      o += '<circle cx="16" cy="41.6" r="2.4" fill="#ffd166"/><circle cx="43" cy="40" r="1.7" fill="#b9e3d1"/><circle cx="44" cy="55.6" r="1.4" fill="#c9b3ee"/>';
-      o += '<rect x="13.5" y="64" width="20" height="2.4" rx="1.2" fill="#c98a9e"/><rect x="13.5" y="68.4" width="13" height="2" rx="1" fill="#e8bfca"/>';
-      o += '<rect x="8" y="78.5" width="44" height="13" rx="6.5" fill="#e0607e"/>';
-      o += '<text x="30" y="87.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5.2" font-weight="700" fill="#ffffff">1분 엽서 만들기</text>';
-      o += '<circle cx="16" cy="97" r="1.4" fill="#e0607e"/><circle cx="30" cy="97" r="1.4" fill="#f3b8c8"/><circle cx="44" cy="97" r="1.4" fill="#f3b8c8"/>';
-    }else if(kind === "qr"){
-      o += '<rect x="'+sx+'" y="10" width="'+sw+'" height="19.5" fill="#2f7fbf"/>';
-      o += '<text x="'+(w/2)+'" y="22.6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5.4" font-weight="700" fill="#ffffff">QR · 단축 URL</text>';
-      o += '<rect x="11" y="33" width="38" height="38" rx="4" fill="#ffffff" stroke="#b9d5ee" stroke-width=".9"/>';
-      var qm = 3.1, qx = 15.9, qy = 38.3;
-      function qfind(gx, gy){
-        return '<rect x="'+(qx+gx*qm)+'" y="'+(qy+gy*qm)+'" width="'+(qm*3)+'" height="'+(qm*3)+'" fill="#16222e"/>' +
-               '<rect x="'+(qx+(gx+0.6)*qm)+'" y="'+(qy+(gy+0.6)*qm)+'" width="'+(qm*1.8)+'" height="'+(qm*1.8)+'" fill="#ffffff"/>' +
-               '<rect x="'+(qx+(gx+1.1)*qm)+'" y="'+(qy+(gy+1.1)*qm)+'" width="'+(qm*0.8)+'" height="'+(qm*0.8)+'" fill="#16222e"/>';
+    if(kind === "livefit"){
+      /* 라이브핏 AI — 딥틸 헤더 · 크림 지면 · 하나뿐인 CTA */
+      o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="26" fill="#0F4A5C"/>';
+      o += '<rect x="8" y="8.6" width="14" height="14" rx="4" fill="#0b3a49"/>';
+      o += '<rect x="11.3" y="12" width="1.6" height="7.2" rx=".8" fill="#f6dfa8"/><rect x="14.2" y="10.3" width="1.6" height="10.6" rx=".8" fill="#ffffff"/><rect x="17.1" y="13.2" width="1.6" height="4.8" rx=".8" fill="#f6dfa8"/>';
+      o += '<text x="26.5" y="15.6" font-family="Noto Sans KR, sans-serif" font-size="6.7" font-weight="700" fill="#ffffff">라이브핏 AI 코칭</text>';
+      o += '<text x="26.5" y="22.6" font-family="Noto Sans KR, sans-serif" font-size="3.9" fill="#f6dfa8">첫 판매 스튜디오</text>';
+      o += '<rect x="7" y="33" width="45" height="8" rx="4" fill="#e2eeec" stroke="#0F4A5C" stroke-width=".5"/>';
+      o += '<circle cx="11.5" cy="37" r="1.6" fill="#d99a2b"/><text x="14.6" y="38.6" font-family="Noto Sans KR, sans-serif" font-size="3.8" font-weight="700" fill="#0F4A5C">매장 스튜디오</text>';
+      o += '<text x="7" y="51.5" font-family="Noto Sans KR, sans-serif" font-size="7.8" font-weight="700" fill="#123c4a">오늘은,</text>';
+      o += '<text x="7" y="61.5" font-family="Noto Sans KR, sans-serif" font-size="7.8" font-weight="700" fill="#123c4a">무엇을 파실까요?</text>';
+      o += '<rect x="7" y="65.5" width="86" height="13" rx="4.5" fill="#0F4A5C"/>';
+      o += '<text x="10.5" y="74.2" font-family="Noto Sans KR, sans-serif" font-size="5" font-weight="700" fill="#ffffff">내 상품으로 대본 받기</text><text x="87" y="74.2" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="5.4" fill="#f6dfa8">→</text>';
+      o += '<rect x="7" y="81" width="86" height="10" rx="4" fill="#fffdf7" stroke="#e0d2b4" stroke-width=".6"/>';
+      o += '<text x="10.5" y="87.6" font-family="Noto Sans KR, sans-serif" font-size="3.9" font-weight="700" fill="#5a4a22">예시 ‘하루가방’으로 체험 →</text>';
+      var lf = ["정보","대본","질문","촬영","기록"];
+      for(var li=0; li<5; li++){
+        o += '<circle cx="'+(14+li*18)+'" cy="97.4" r="2.5" fill="'+(li===0?"#0F4A5C":"#e6eeed")+'" stroke="'+(li===0?"#0F4A5C":"#c5d4d2")+'" stroke-width=".5"/>';
+        o += '<text x="'+(14+li*18)+'" y="101.9" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.8" fill="'+(li===0?"#0F4A5C":"#7a8a88")+'">'+lf[li]+'</text>';
       }
-      o += qfind(0,0) + qfind(6,0) + qfind(0,6);
-      var cells = [[4,0],[3,1],[5,1],[4,2],[0,4],[2,4],[1,5],[3,5],[5,5],[8,4],[6,6],[8,6],[7,7],[4,7],[3,8],[5,8],[7,4]];
-      for(var qi=0; qi<cells.length; qi++) o += '<rect x="'+(qx+cells[qi][0]*qm)+'" y="'+(qy+cells[qi][1]*qm)+'" width="'+qm+'" height="'+qm+'" fill="#16222e"/>';
-      o += '<rect x="8" y="74.5" width="44" height="11" rx="5.5" fill="#e3f0fb" stroke="#b9d5ee" stroke-width=".8"/>';
-      o += '<text x="30" y="82" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.4" fill="#1b4f78">kibok.link/abc</text>';
-      o += '<rect x="8" y="88" width="44" height="12" rx="6" fill="#2f7fbf"/>';
-      o += '<text x="30" y="96.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5" font-weight="700" fill="#ffffff">QR 만들기</text>';
     }else if(kind === "color"){
-      o += '<rect x="'+sx+'" y="11" width="'+sw+'" height="21" fill="#e89a2c"/>';
-      o += '<text x="'+(w/2)+'" y="24.6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="#ffffff">시니어 컬러링북</text>';
-      var tx0 = [9, 54.8], ty0 = [37, 75.2];
-      for(var r0=0; r0<2; r0++) for(var c0=0; c0<2; c0++){
-        o += '<rect x="'+(tx0[c0])+'" y="'+(ty0[r0])+'" width="42.4" height="33.4" rx="4" fill="#ffffff" stroke="#f0c27a" stroke-width=".9"/>';
+      /* 시니어 컬러링북 — 주황→분홍 그라데이션 헤더 · 도안 카드 4장 */
+      o += '<defs><linearGradient id="gDvColor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a63c"/><stop offset="1" stop-color="#ef6f8e"/></linearGradient></defs>';
+      o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="27" fill="url(#gDvColor)"/>';
+      o += '<circle cx="88" cy="12" r="7.5" fill="rgba(255,255,255,.22)"/><circle cx="78" cy="22" r="4" fill="rgba(255,255,255,.16)"/>';
+      o += '<text x="8" y="15.5" font-family="Noto Serif KR, serif" font-size="7.4" font-weight="700" fill="#ffffff">마음을 채우는 컬러링북</text>';
+      o += '<text x="8" y="23.4" font-family="Noto Sans KR, sans-serif" font-size="3.7" fill="#fff2dd">하루 한 장, 색연필로 쉬어가는 시간 · 이기복 지음</text>';
+      o += '<text x="8" y="36.6" font-family="Noto Sans KR, sans-serif" font-size="4.4" font-weight="700" fill="#7a4a22">도안 고르기</text>';
+      o += '<rect x="7" y="39.5" width="20" height="7" rx="3.5" fill="#e8543f"/><text x="17" y="44.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.5" font-weight="700" fill="#ffffff">1권 마음</text>';
+      o += '<rect x="29" y="39.5" width="24" height="7" rx="3.5" fill="#fffdf8" stroke="#e8b39f" stroke-width=".5"/><text x="41" y="44.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.5" font-weight="700" fill="#b0483a">2권 정원</text>';
+      var cardX = [7, 28.5, 50, 71.5], cardW = 20;
+      for(var ci=0; ci<4; ci++) o += '<rect x="'+cardX[ci]+'" y="49.5" width="'+cardW+'" height="33" rx="2.6" fill="#ffffff" stroke="#f0c9a4" stroke-width=".6"/>';
+      /* 1번 카드 — 실제 책 표지 */
+      o += '<clipPath id="cdvCol1"><rect x="'+(cardX[0]+1.2)+'" y="50.7" width="'+(cardW-2.4)+'" height="30.6" rx="1.6"/></clipPath>';
+      o += '<image href="../books/covers/coloring.webp" x="'+(cardX[0]+1.2)+'" y="50.7" width="'+(cardW-2.4)+'" height="30.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#cdvCol1)"/>';
+      /* 2번 카드 — 나비 */
+      var bx1 = cardX[1]+10, by1 = 66;
+      o += '<path d="M'+bx1+' '+by1+' C '+(bx1-9)+' '+(by1-10)+' '+(bx1-9)+' '+(by1+2)+' '+bx1+' '+(by1+3)+' Z" fill="#f6a6bd" stroke="#e0607e" stroke-width=".5"/>';
+      o += '<path d="M'+bx1+' '+by1+' C '+(bx1+9)+' '+(by1-10)+' '+(bx1+9)+' '+(by1+2)+' '+bx1+' '+(by1+3)+' Z" fill="#ffd166" stroke="#e8a020" stroke-width=".5"/>';
+      o += '<path d="M'+bx1+' '+(by1+2)+' C '+(bx1-7)+' '+(by1+4)+' '+(bx1-6)+' '+(by1+12)+' '+bx1+' '+(by1+9)+' Z" fill="#a98de0" stroke="#7b5fc7" stroke-width=".5"/>';
+      o += '<path d="M'+bx1+' '+(by1+2)+' C '+(bx1+7)+' '+(by1+4)+' '+(bx1+6)+' '+(by1+12)+' '+bx1+' '+(by1+9)+' Z" fill="#8ec5ff" stroke="#3f8ad0" stroke-width=".5"/>';
+      o += '<rect x="'+(bx1-.5)+'" y="'+(by1-3)+'" width="1" height="13" rx=".5" fill="#5a4632"/>';
+      /* 3번 카드 — 꽃 */
+      var fx1 = cardX[2]+10, fy1 = 66;
+      for(var fp=0; fp<5; fp++){ var fa = fp/5*Math.PI*2 - Math.PI/2; o += '<circle cx="'+(fx1+Math.cos(fa)*3.6)+'" cy="'+(fy1+Math.sin(fa)*3.6)+'" r="2.5" fill="#f6a6bd" stroke="#e0607e" stroke-width=".35"/>'; }
+      o += '<circle cx="'+fx1+'" cy="'+fy1+'" r="2.1" fill="#ffd166" stroke="#e8a020" stroke-width=".35"/>';
+      o += '<path d="M'+fx1+' '+(fy1+4)+' Q '+(fx1+1)+' '+(fy1+8)+' '+fx1+' '+(fy1+11)+'" stroke="#4f8a5a" stroke-width=".8" fill="none"/>';
+      /* 4번 카드 — 해 */
+      var sxs = cardX[3]+10, sys1 = 66;
+      o += '<circle cx="'+sxs+'" cy="'+sys1+'" r="4.2" fill="#ffd166" stroke="#e8a020" stroke-width=".5"/>';
+      for(var sr=0; sr<8; sr++){ var sa = sr/8*Math.PI*2; o += '<path d="M'+(sxs+Math.cos(sa)*6)+' '+(sys1+Math.sin(sa)*6)+' L'+(sxs+Math.cos(sa)*8.4)+' '+(sys1+Math.sin(sa)*8.4)+'" stroke="#f0a83c" stroke-width="1" stroke-linecap="round"/>'; }
+      o += '<rect x="7" y="86.5" width="40" height="11" rx="5.5" fill="#e8543f"/><text x="27" y="93.9" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.3" font-weight="700" fill="#ffffff">1권 마음을 채우는</text>';
+      o += '<rect x="49" y="86.5" width="44" height="11" rx="5.5" fill="#fffdf8" stroke="#e8543f" stroke-width=".7"/><text x="71" y="93.9" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.2" font-weight="700" fill="#c9402e">2권 할머니의 정원</text>';
+      o += '<text x="50" y="103.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.1" fill="#9a6a44">도안 100종 · 터치로 콕 찍어 칠하기</text>';
+    }else if(kind === "cafe"){
+      /* 카페 스튜디오 — 크림 배경 · 초록/자주 배너 · 실제 카페 표지 그림 */
+      o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="44" fill="#f8eddd"/>';
+      o += '<rect x="8.5" y="25.5" width="15" height="15" rx="4.5" fill="#ecdab8"/>';
+      o += '<path d="M12 31.8 h8 v4.2 a4 4 0 0 1 -8 0 z" fill="#5a4632"/><path d="M20.2 33 q2.6 .3 2.4 1.9 q-.2 1.6 -2.6 1.5" fill="none" stroke="#5a4632" stroke-width="1"/>';
+      o += '<text x="27" y="33.6" font-family="Noto Sans KR, sans-serif" font-size="4.9" font-weight="700" fill="#2d2a20">내가 주인공인 카페 스튜디오</text>';
+      o += '<text x="27" y="40.3" font-family="Noto Sans KR, sans-serif" font-size="3.4" fill="#8a7a58">크리스마스 · 2027 연하장 50선</text>';
+      o += '<rect x="6" y="46" width="88" height="13" rx="3.6" fill="#33583a"/>';
+      o += '<text x="10" y="52.8" font-family="Noto Sans KR, sans-serif" font-size="4.5" font-weight="700" fill="#ffffff">크리스마스 2027 연하장 50선</text>';
+      o += '<text x="10" y="57" font-family="Noto Sans KR, sans-serif" font-size="2.9" fill="#cfe3c0">대량 발행 인사말 + AI 그림 프롬프트 원터치 복사</text>';
+      o += '<rect x="6" y="60.5" width="88" height="9.5" rx="3.4" fill="#6d2a3a"/>';
+      o += '<text x="10" y="66.7" font-family="Noto Sans KR, sans-serif" font-size="3.7" font-weight="700" fill="#ffffff">보따리 아뜨리에 굿즈 매장 · 레드버블 · 판매중</text>';
+      var stp = ["1 배경","2 스티커","3 문구","4 저장","5 연하장"];
+      for(var si=0; si<5; si++){
+        var sx2 = 6 + si*17.8;
+        o += '<rect x="'+sx2+'" y="72" width="16.4" height="8" rx="3" fill="'+(si===0?"#3a3126":"#f1e6d2")+'" stroke="'+(si===0?"#3a3126":"#d9c9ad")+'" stroke-width=".5"/>';
+        o += '<text x="'+(sx2+8.2)+'" y="77.3" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.8" font-weight="'+(si===0?"700":"400")+'" fill="'+(si===0?"#ffffff":"#6a5a40")+'">'+stp[si]+'</text>';
       }
-      /* 꽃 */
-      var cx0 = 30.2, cy0 = 53.6;
-      for(var pt=0; pt<5; pt++){ var a0 = pt/5*Math.PI*2 - Math.PI/2; o += '<circle cx="'+f(cx0+Math.cos(a0)*6.4)+'" cy="'+f(cy0+Math.sin(a0)*6.4)+'" r="4.4" fill="#f6a6bd" stroke="#e0607e" stroke-width=".6"/>'; }
-      o += '<circle cx="'+cx0+'" cy="'+cy0+'" r="3.6" fill="#ffd166" stroke="#e8a020" stroke-width=".6"/>';
-      /* 잎 */
-      o += '<ellipse cx="75.8" cy="53.4" rx="11" ry="5.4" fill="#8fbc8f" stroke="#4f8a5a" stroke-width=".7" transform="rotate(-28 75.8 53.4)"/>';
-      o += '<path d="M67 59 Q76 53 85 48" stroke="#4f8a5a" stroke-width="1" fill="none"/>';
-      /* 하트 */
-      o += '<path d="M30.2 97.6 C30.2 91 19.4 91 19.4 98 C19.4 104 30.2 109.8 30.2 111.6 C30.2 109.8 41 104 41 98 C41 91 30.2 91 30.2 97.6 Z" fill="#f58fa8" stroke="#e0607e" stroke-width=".8"/>';
-      /* 해 */
-      o += '<circle cx="75.8" cy="92.6" r="6.2" fill="#ffd166" stroke="#e8a020" stroke-width=".8"/>';
-      for(var ray=0; ray<8; ray++){ var a1 = ray/8*Math.PI*2; o += '<path d="M'+f(75.8+Math.cos(a1)*8.6)+' '+f(92.6+Math.sin(a1)*8.6)+' L'+f(75.8+Math.cos(a1)*11.4)+' '+f(92.6+Math.sin(a1)*11.4)+'" stroke="#f0a83c" stroke-width="1.4" stroke-linecap="round"/>'; }
-      var pal = ["#e8697d","#f0a83c","#ffd166","#8fbc8f","#7aa7e0","#b18be0"];
-      for(var pd=0; pd<6; pd++) o += '<circle cx="'+(20+pd*13.2)+'" cy="116.4" r="3.4" fill="'+pal[pd]+'" stroke="rgba(255,255,255,.85)" stroke-width=".8"/>';
-    }else if(kind === "livefit"){
-      o += '<rect x="'+sx+'" y="11" width="'+sw+'" height="23" fill="#7b5fc7"/>';
-      o += '<text x="'+(w/2)+'" y="23.6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="#ffffff">라이브핏 AI</text>';
-      o += '<text x="'+(w/2)+'" y="30.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.2" fill="#e6dcff">내 상품 첫 판매</text>';
-      o += '<rect x="9" y="39" width="56" height="44" rx="4" fill="#ffffff" stroke="#d5c9f0" stroke-width=".9"/>';
-      var barH = [12, 18, 15, 25, 33], barC = ["#c9b3ee","#a98de0","#8a6bd0","#7b5fc7","#5f43aa"];
-      for(var b0=0; b0<5; b0++) o += '<rect x="'+(14+b0*10)+'" y="'+f(78-barH[b0])+'" width="7" height="'+barH[b0]+'" rx="1.6" fill="'+barC[b0]+'"/>';
-      o += '<path d="M12 78 H63" stroke="rgba(90,70,140,.35)" stroke-width=".8"/>';
-      o += '<rect x="68" y="39" width="29" height="44" rx="4" fill="#ffffff" stroke="#d5c9f0" stroke-width=".9"/>';
-      o += '<circle cx="82.5" cy="51.6" r="5.6" fill="#7b5fc7"/><path d="M80.6 48.8 L86 51.6 L80.6 54.4 Z" fill="#ffffff"/>';
-      o += '<rect x="72" y="60.4" width="21" height="2.4" rx="1.2" fill="#c9b3ee"/><rect x="72" y="65" width="17" height="2.4" rx="1.2" fill="#d9cdf2"/><rect x="72" y="69.6" width="20" height="2.4" rx="1.2" fill="#d9cdf2"/><rect x="72" y="74.2" width="13" height="2.4" rx="1.2" fill="#e6def7"/>';
-      o += '<rect x="9" y="88" width="88" height="13" rx="6.5" fill="#7b5fc7"/>';
-      o += '<text x="53" y="96.8" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5.8" font-weight="700" fill="#ffffff">대본 만들기</text>';
-      o += '<circle cx="35" cy="108.6" r="1.7" fill="#7b5fc7"/><circle cx="53" cy="108.6" r="1.7" fill="#c9b3ee"/><circle cx="71" cy="108.6" r="1.7" fill="#c9b3ee"/>';
+      o += '<clipPath id="cdvCafe"><rect x="6" y="82" width="88" height="62" rx="4"/></clipPath>';
+      o += '<rect x="6" y="82" width="88" height="62" rx="4" fill="#e8d6bd"/>';
+      o += '<image href="../books/covers/en-cafe.webp" x="6" y="82" width="88" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#cdvCafe)"/>';
+      o += '<rect x="6" y="128" width="88" height="16" fill="rgba(30,20,10,.38)" clip-path="url(#cdvCafe)"/>';
+      o += '<text x="50" y="139.5" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="4.6" fill="#fff8e6">세상에서 제일 예쁜 카페 한 장</text>';
+      o += '<text x="8" y="152.5" font-family="Noto Sans KR, sans-serif" font-size="4.2" font-weight="700" fill="#4a3a22">카페 배경 고르기</text>';
+      o += '<rect x="56" y="147.4" width="38" height="7" rx="3.5" fill="#33583a"/><text x="75" y="152.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.2" font-weight="700" fill="#ffffff">무료 체험 4종</text>';
+      var swx = [8, 31, 54, 77], swc = ["#d9a24a","#c97a5a","#8fae7a","#c4a3c9"];
+      for(var wi=0; wi<4; wi++){
+        o += '<rect x="'+swx[wi]+'" y="156" width="20" height="11" rx="2.4" fill="#e9d8bf" stroke="rgba(120,90,50,.35)" stroke-width=".5"/>';
+        o += '<circle cx="'+(swx[wi]+6)+'" cy="161.5" r="2.6" fill="'+swc[wi]+'"/><rect x="'+(swx[wi]+11)+'" y="159.4" width="7" height="1.6" rx=".8" fill="rgba(90,70,40,.42)"/><rect x="'+(swx[wi]+11)+'" y="162.4" width="5" height="1.4" rx=".7" fill="rgba(90,70,40,.28)"/>';
+      }
+    }else if(kind === "qr"){
+      /* QR · 단축링크 스튜디오 — 초록 테마 · 링크 만들기 카드 */
+      o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="26" fill="#e2f0ea"/>';
+      o += '<rect x="8.5" y="8.8" width="14" height="14" rx="4" fill="#1F6E58"/>';
+      o += '<rect x="11.4" y="11.7" width="4" height="4" rx=".6" fill="none" stroke="#ffffff" stroke-width="1"/><rect x="15.8" y="11.7" width="4" height="4" rx=".6" fill="#ffffff"/><rect x="11.4" y="16.1" width="4" height="4" rx=".6" fill="#ffffff"/><rect x="16.2" y="16.5" width="1.6" height="1.6" fill="#ffffff"/><rect x="18.4" y="18.6" width="1.6" height="1.6" fill="#ffffff"/>';
+      o += '<text x="26.5" y="15.8" font-family="Noto Sans KR, sans-serif" font-size="5.1" font-weight="700" fill="#123f33">이기복 · 단축 URL</text>';
+      o += '<text x="26.5" y="22.6" font-family="Noto Sans KR, sans-serif" font-size="3.5" fill="#4a7a6a">&amp; QR STUDIO</text>';
+      o += '<text x="7.5" y="37" font-family="Noto Sans KR, sans-serif" font-size="7.6" font-weight="700" fill="#123f33">긴 주소는 짧게,</text>';
+      o += '<text x="7.5" y="47" font-family="Noto Sans KR, sans-serif" font-size="7.6" font-weight="700" fill="#123f33">연결은 3초 만에.</text>';
+      var chk = ["1024px 고해상도 QR", "단축 링크 · 바로가기 링크 4종", "만료일 · 비밀번호 설정"];
+      for(var qi2=0; qi2<3; qi2++){
+        o += '<circle cx="10" cy="'+(54.5+qi2*7)+'" r="2.2" fill="#d9ede5"/><path d="M8.8 '+(54.5+qi2*7)+' l1 1 l1.6 -1.8" fill="none" stroke="#1F6E58" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>';
+        o += '<text x="14" y="'+(56+qi2*7)+'" font-family="Noto Sans KR, sans-serif" font-size="3.3" fill="#2c4c42">'+chk[qi2]+'</text>';
+      }
+      o += '<rect x="6" y="75" width="88" height="68" rx="4.5" fill="#ffffff" stroke="#cfe3db" stroke-width=".8"/>';
+      o += '<text x="10" y="83.5" font-family="Noto Sans KR, sans-serif" font-size="4.4" font-weight="700" fill="#123f33">링크 만들기</text>';
+      o += '<rect x="72" y="78.4" width="14" height="5.6" rx="2.8" fill="#d9ede5"/><text x="79" y="82.6" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.8" font-weight="700" fill="#1F6E58">FREE</text>';
+      o += '<rect x="9.5" y="87" width="40" height="7.4" rx="2.4" fill="#1F6E58"/><text x="29.5" y="92.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.3" font-weight="700" fill="#ffffff">단일 링크</text>';
+      o += '<rect x="50.5" y="87" width="40" height="7.4" rx="2.4" fill="#f1f7f4" stroke="#cfe3db" stroke-width=".5"/><text x="70.5" y="92.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.3" fill="#4a6a60">묶음 페이지</text>';
+      o += '<rect x="9.5" y="97" width="81" height="10" rx="2.4" fill="#f4f8f6" stroke="#cfe3db" stroke-width=".6"/>';
+      o += '<text x="12.5" y="103.4" font-family="Noto Sans KR, sans-serif" font-size="3.2" fill="#8a9c94">https://example.com/아주-긴-주소</text>';
+      o += '<rect x="9.5" y="110" width="81" height="9" rx="2.4" fill="#f4f8f6" stroke="#cfe3db" stroke-width=".6"/>';
+      o += '<text x="12.5" y="116.2" font-family="Noto Sans KR, sans-serif" font-size="3.2" fill="#41594f">만료일</text><text x="87" y="116.2" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="3.2" fill="#41594f">무기한 ▾</text>';
+      o += '<rect x="9.5" y="122.5" width="81" height="13" rx="4" fill="#1F6E58"/>';
+      o += '<text x="50" y="131" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.2" font-weight="700" fill="#ffffff">QR · 단축 링크 만들기</text>';
+      o += '<text x="50" y="152.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.1" fill="#7a9a90">가입 없음 · 기록은 내 폰에만 저장</text>';
     }else{
-      o += '<rect x="'+sx+'" y="10" width="'+sw+'" height="19" fill="#3f8a63"/>';
-      o += '<text x="'+(w/2)+'" y="22.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5.1" font-weight="700" fill="#ffffff">공공조달 모의고사</text>';
-      o += '<rect x="7" y="32" width="46" height="15" rx="3.5" fill="#ffffff" stroke="#bfe0cd" stroke-width=".9"/>';
-      o += '<text x="10" y="41.4" font-family="Noto Sans KR, sans-serif" font-size="4.3" font-weight="700" fill="#24523a">Q1. 입찰 방법?</text>';
-      var opts = ["① 일반경쟁입찰","② 제한경쟁입찰","③ 지명경쟁입찰","④ 수의계약"];
-      for(var op0=0; op0<4; op0++){
-        var oy = 50.6 + op0*10.4, sel = (op0 === 1);
-        o += '<rect x="7" y="'+f(oy)+'" width="46" height="8.6" rx="2.6" fill="'+(sel?"#3f8a63":"#ffffff")+'" stroke="'+(sel?"#2f6f4e":"#cfe3d6")+'" stroke-width=".8"/>';
-        o += '<text x="10" y="'+(oy+5.8)+'" font-family="Noto Sans KR, sans-serif" font-size="4.1" font-weight="'+(sel?"700":"400")+'" fill="'+(sel?"#ffffff":"#33513f")+'">'+opts[op0]+'</text>';
-        if(sel) o += '<path d="M46 '+(oy+4.3)+' L48.4 '+(oy+6.6)+' L52 '+(oy+2.2)+'" stroke="#ffffff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      /* 공공조달관리사 — 네이비 헤더 · 수치 4칸 · 공부 순서 */
+      o += '<defs><linearGradient id="gDvProc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173f5f"/><stop offset="1" stop-color="#276a70"/></linearGradient></defs>';
+      o += '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="30" fill="url(#gDvProc)"/>';
+      o += '<rect x="8.5" y="9.4" width="14" height="14" rx="4" fill="#ffffff" opacity=".16"/>';
+      o += '<text x="15.5" y="19.8" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="7.2" font-weight="700" fill="#ffffff">法</text>';
+      o += '<text x="26.5" y="16.6" font-family="Noto Sans KR, sans-serif" font-size="5.1" font-weight="700" fill="#ffffff">공공조달관리사</text>';
+      o += '<text x="26.5" y="23.4" font-family="Noto Sans KR, sans-serif" font-size="3.3" fill="#bcd6e4">이론 · 암기 · OX · 필기/실기</text>';
+      o += '<rect x="7" y="35" width="48" height="7.4" rx="3.7" fill="#e1efec"/><text x="31" y="40.2" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.3" font-weight="700" fill="#1e5d4a">100% 순수창작 학습앱</text>';
+      o += '<text x="7" y="52.5" font-family="Noto Sans KR, sans-serif" font-size="6.3" font-weight="700" fill="#173f5f">법령 조문으로</text>';
+      o += '<text x="7" y="60.8" font-family="Noto Sans KR, sans-serif" font-size="6.3" font-weight="700" fill="#173f5f">확실하게 붙는</text>';
+      o += '<text x="7" y="69.1" font-family="Noto Sans KR, sans-serif" font-size="6.3" font-weight="700" fill="#173f5f">공공조달관리사</text>';
+      var stn = [["0/5","이론 단원"],["80","필기 문항"],["24","실기 문항"],["60","암기 카드"]];
+      for(var pi=0; pi<4; pi++){
+        var px2 = 7 + pi*21.8;
+        o += '<rect x="'+px2+'" y="74" width="20" height="15" rx="3" fill="#ffffff" stroke="#d5e0e7" stroke-width=".6"/>';
+        o += '<text x="'+(px2+10)+'" y="82.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.6" font-weight="700" fill="#173f5f">'+stn[pi][0]+'</text>';
+        o += '<text x="'+(px2+10)+'" y="87.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.4" fill="#7a8a96">'+stn[pi][1]+'</text>';
       }
-      o += '<rect x="7" y="92.6" width="46" height="10" rx="5" fill="#2f6f4e"/>';
-      o += '<text x="30" y="99.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="4.5" font-weight="700" fill="#ffffff">정답 확인</text>';
+      o += '<text x="7" y="97.5" font-family="Noto Sans KR, sans-serif" font-size="4" font-weight="700" fill="#28424f">공부 순서</text>';
+      var pseq = [["1","이론 핵심정리","1~4단원 · 개념 카드 69개"],["2","필기 모의고사","3과목 80문항 · 120분"],["3","암기카드","핵심 법령 60장 · 조문 숫자"]];
+      for(var pj=0; pj<3; pj++){
+        var py2 = 100 + pj*15.2;
+        o += '<rect x="7" y="'+py2+'" width="86" height="13" rx="3.4" fill="#ffffff" stroke="#d5e0e7" stroke-width=".6"/>';
+        o += '<circle cx="14.5" cy="'+(py2+6.5)+'" r="3.6" fill="'+(pj===0?"#2f6f4e":"#e3efe9")+'"/>';
+        o += '<text x="14.5" y="'+(py2+8)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="3.4" font-weight="700" fill="'+(pj===0?"#ffffff":"#2f6f4e")+'">'+pseq[pj][0]+'</text>';
+        o += '<text x="20.5" y="'+(py2+5.9)+'" font-family="Noto Sans KR, sans-serif" font-size="3.7" font-weight="700" fill="#22394a">'+pseq[pj][1]+'</text>';
+        o += '<text x="20.5" y="'+(py2+10.4)+'" font-family="Noto Sans KR, sans-serif" font-size="2.7" fill="#7a8a96">'+pseq[pj][2]+'</text>';
+        o += '<text x="89" y="'+(py2+8.2)+'" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="4.4" fill="#2f6f4e">›</text>';
+      }
+      o += '<rect x="'+sx+'" y="154" width="'+sw+'" height="14" fill="#eaf1f6"/>';
+      var ptbs = ["홈","이론","암기","OX","모의고사","기록"];
+      for(var pk=0; pk<6; pk++) o += '<text x="'+(13+pk*14.8)+'" y="163.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.8" font-weight="'+(pk===0?"700":"400")+'" fill="'+(pk===0?"#173f5f":"#7a8a96")+'">'+ptbs[pk]+'</text>';
     }
+    /* 열어보기 버튼 · 하단 홈바 */
+    var by = tab ? 108.5 : 172, bh = tab ? 13.5 : 15.5;
+    var bc = { livefit:"#0F4A5C", color:"#e8543f", qr:"#1F6E58", cafe:"#33583a", procure:"#173f5f" }[kind] || "#173f5f";
+    o += '<rect x="8" y="'+by+'" width="84" height="'+bh+'" rx="'+(bh/2)+'" fill="'+bc+'"/>';
+    o += '<text x="50" y="'+f(by+bh*0.69)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="'+(tab?5:5.4)+'" font-weight="700" fill="#ffffff">열어보기 ›</text>';
+    o += '<rect x="34" y="'+(LH-6.8)+'" width="32" height="2.6" rx="1.3" fill="rgba(20,30,45,.32)"/>';
+    o += '</g>';
     return o;
   }
-  /* ④ 앱 체험존 — 백보드 + 카운터 위 스마트폰·태블릿 목업 5종 */
+  /* ④ 앱 체험존 — 백보드 + 카운터 위 스마트폰·태블릿 목업 5종 (공개 앱 5종만) */
   function shopApps(){
     var o = "";
-    var bx=180, bw=620, by=744, bd=14;                 /* 백보드 x 180..800 */
-    var cX=160, cW=660, cY=770, cD=56, cH=56;          /* 카운터 */
-    rugAt(158, 704, 672, 392, "#d9eef0", "rgba(60,130,140,.30)");
+    var bx=180, bw=620, by=744, bd=14, bzt=340;      /* 백보드 x 180..800, 높이 340 */
+    var cX=160, cW=660, cY=770, cD=56, cH=56;        /* 카운터 */
+    rugAt(150, 700, 690, 470, "#d9eef0", "rgba(60,130,140,.30)");
     /* 백보드 · 기둥 */
     o += footShadow(176, 738, 628, 18, .14);
-    o += I.box(bx, by, 0, 14, 12, 260, "walnut");
-    o += I.box(bx+bw-14, by, 0, 14, 12, 260, "walnut");
-    o += I.box(bx, by, 46, bw, bd, 214, {t:"#2c4466", f:"#1b2842", s:"#131c2e"});
-    o += I.box(bx-4, by-2, 260, bw+8, bd+4, 5, "brass");
+    o += I.box(bx, by, 0, 14, 12, bzt, "walnut");
+    o += I.box(bx+bw-14, by, 0, 14, 12, bzt, "walnut");
+    o += I.box(bx, by, 46, bw, bd, bzt-46, {t:"#2c4466", f:"#1b2842", s:"#131c2e"});
+    o += I.box(bx-4, by-2, bzt, bw+8, bd+4, 5, "brass");
     /* 백보드 아트 */
-    var zt = 260;
-    o += shopFace(bx, by+bd, zt);
-    o += '<rect x="4" y="4" width="'+(bw-8)+'" height="'+(zt-46-8)+'" rx="7" fill="none" stroke="rgba(232,210,166,.55)" stroke-width="1.2"/>';
-    o += '<text x="'+(bw/2)+'" y="32" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="18.5" font-weight="700" fill="#f6dfa8" letter-spacing="2">④ 앱 체험존 · APP ZONE</text>';
-    o += '<text x="'+(bw/2)+'" y="50" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9" fill="#b9c7dc" letter-spacing=".6">무료 앱·스튜디오 5종 · 설치 없이 바로 · 휴대폰에서 열려요</text>';
+    o += shopFace(bx, by+bd, bzt);
+    o += '<rect x="4" y="4" width="'+(bw-8)+'" height="'+(bzt-46-8)+'" rx="7" fill="none" stroke="rgba(232,210,166,.55)" stroke-width="1.2"/>';
+    o += '<text x="'+(bw/2)+'" y="36" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="20" font-weight="700" fill="#f6dfa8" letter-spacing="2.2">④ 앱 체험존 · APP ZONE</text>';
+    o += '<text x="'+(bw/2)+'" y="58" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.2" fill="#b9c7dc" letter-spacing=".6">공개 앱 5종 · 설치·로그인 없이 바로 · 휴대폰에서도 열려요</text>';
+    o += '<path d="M'+(bw/2-212)+' 69 H'+(bw/2+212)+'" stroke="rgba(232,210,166,.35)" stroke-width="1"/>';
+    o += '<circle cx="'+(bw/2-224)+'" cy="69" r="2.6" fill="#f6dfa8"/><circle cx="'+(bw/2+224)+'" cy="69" r="2.6" fill="#f6dfa8"/>';
     o += '</g>';
     /* 카운터 */
     o += footShadow(cX, cY, cW, cD, .15);
     o += I.box(cX, cY, 0, cW, cD, cH, "walnut");
     o += I.box(cX-4, cY-4, cH, cW+8, cD+8, 6, "marble");
     o += I.box(cX-4, cY-4, cH+6, cW+8, 2.2, 1.6, "brass");
-    /* 기기 5종 — 스탠드 위 스마트폰 3 · 태블릿 2 */
+    /* 기기 5종 — 라이브핏 AI · 시니어 컬러링북 · 공공조달관리사 · 카페 스튜디오 · QR·단축링크 스튜디오 */
     var dev = [
-      {k:"studio",  x:246, w:60,  h:112, c:"#e0607e", nm:"보따리 아뜨리에", fs:6.2},
-      {k:"color",   x:330, w:106, h:132, c:"#e89a2c", nm:"시니어 컬러링북", fs:6.8},
-      {k:"qr",      x:460, w:60,  h:112, c:"#2f7fbf", nm:"QR·단축 스튜디오", fs:6.0},
-      {k:"livefit", x:544, w:106, h:132, c:"#7b5fc7", nm:"라이브핏 AI", fs:7.0},
-      {k:"procure", x:674, w:60,  h:112, c:"#3f8a63", nm:"공공조달 모의고사", fs:5.6}
+      {app:"livefit", k:"livefit", x:179, w:128, h:176, c:"#0F4A5C", nm:"① 라이브핏 AI",    fs:6.8},
+      {app:"color",   k:"color",   x:337, w:128, h:176, c:"#c9522e", nm:"② 시니어 컬러링북", fs:6.6},
+      {app:"procure", k:"procure", x:495, w:82,  h:164, c:"#173f5f", nm:"③ 공공조달관리사",  fs:5.4},
+      {app:"studio",  k:"cafe",    x:607, w:82,  h:164, c:"#3f5a34", nm:"④ 카페 스튜디오",   fs:5.6},
+      {app:"qr",      k:"qr",      x:719, w:82,  h:164, c:"#1F6E58", nm:"⑤ QR·단축링크",     fs:5.6}
     ];
     var dfY = 800, dbot = 78;
     for(var i=0;i<dev.length;i++){
       var D0 = dev[i], dcx = D0.x + D0.w/2;
-      o += '<g data-open="apps4" style="cursor:pointer">';
-      o += I.box(dcx-16, 780, 62, 32, 20, 10, {t:"#4a525c", f:"#2c333b", s:"#1d2228"});
-      o += I.box(dcx-5, 786, 72, 10, 12, 6, "dark");
+      o += '<g data-app="'+D0.app+'" style="cursor:pointer"><title>'+D0.nm+' — 앱 소개 보기</title>';
+      o += I.box(dcx-18, 780, 62, 36, 20, 10, {t:"#4a525c", f:"#2c333b", s:"#1d2228"});
+      o += I.box(dcx-6, 786, 72, 12, 12, 6, "dark");
       o += I.box(D0.x, dfY-12, dbot, D0.w, 12, D0.h, {t:"#2a323d", f:"#151c26", s:"#0e141c"});
       o += shopFace(D0.x, dfY, dbot + D0.h);
       o += shopDeviceArt(D0.k, D0.w, D0.h);
       o += '</g></g>';
-      var pw = (D0.w > 80 ? 94 : 78), px = dcx - pw/2;
-      o += shopPlate(px, 826.3, 26, pw, 17, D0.c, D0.nm, D0.fs, "#ffffff");
+      /* 카운터 앞 이름표 — 앱 이름 + 열어보기 */
+      var pw = (D0.w > 100 ? 104 : 78), px = dcx - pw/2, py = cY + cD + 0.3;
+      o += '<g data-app="'+D0.app+'" style="cursor:pointer">';
+      o += I.quad([[px,py,24],[px+pw,py,24],[px+pw,py,46],[px,py,46]], D0.c, 'stroke="rgba(255,255,255,.85)" stroke-width=".9"');
+      o += I.faceText(px, py+0.3, 34, pw, 11, D0.nm, D0.fs, "#ffffff", "Noto Sans KR, sans-serif", 0, "middle");
+      o += I.faceText(px, py+0.3, 25.5, pw, 8.5, "열어보기 ›", 4.4, "rgba(255,255,255,.86)", "Noto Sans KR, sans-serif", 0, "middle");
+      o += '</g>';
     }
-    /* 체험 마루의 콩 주머니 의자 2개 (앱 화면을 보며 쉬어 가는 자리) */
+    /* 체험 마루의 콩 주머니 의자 2개 */
     o += beanChair(246, 922, 0, "#57b98a") + beanChair(336, 946, 0, "#5aa9e6");
     add(1340, o);
-    lightPool(490, 800, 170, .32);
+    lightPool(490, 810, 190, .32);
   }
-  /* ── 2F 보따리 아뜨리에 — 마플샵 복스튜디오 꼬마 굿즈숍 (상품 10종 · 판매중) ── */
-  function shopMarpple(){
-    var o = "", x0=1230, y0=628, w=76, d=58;
-    function fq(px, py, pz, pw, ph, fill, extra){
-      return I.quad([[px,py,pz],[px+pw,py,pz],[px+pw,py,pz+ph],[px,py,pz+ph]], fill, extra);
+  /* ══ 2F 보따리 아뜨리에 — 실제 등록 디자인 10종 굿즈 부티크 ══ */
+  function goodsArtUrl(key){ return "assets/goods/art-" + key + ".webp"; }
+  /* 엽서 — kind: snow(빅엽서) · square(정사각·크림 도안) · clear(정사각·투명 도안) */
+  function goodsCard(key, kind, u, v, w, h){
+    var o2 = '<rect x="'+f(u+1.1)+'" y="'+f(v+1.5)+'" width="'+f(w)+'" height="'+f(h)+'" rx="1.4" fill="rgba(70,34,24,.24)"/>';
+    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="1.5" fill="#fffdf8" stroke="rgba(120,90,50,.40)" stroke-width=".45"/>';
+    var m;
+    if(kind === "snow"){
+      var aw = w*0.78, ah = aw*512/427, ax = u + (w-aw)/2, ay = v + h*0.09;
+      o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(ax)+'" y="'+f(ay)+'" width="'+f(aw)+'" height="'+f(ah)+'" preserveAspectRatio="xMidYMid meet"/>';
+    }else{
+      m = (kind === "square") ? Math.min(w,h)*0.085 : Math.min(w,h)*0.13;
+      o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(u+m)+'" y="'+f(v+m)+'" width="'+f(w-2*m)+'" height="'+f(h-2*m)+'" preserveAspectRatio="xMidYMid meet"/>';
     }
-    function dot(px, py, pz, r, fill, op){
-      return '<circle cx="'+f(I.SX(px,py))+'" cy="'+f(I.SY(px,py,pz))+'" r="'+r+'" fill="'+fill+'"'+(op?' opacity="'+op+'"':'')+'/>';
-    }
-    function bagHandle(ax, bx2, by2){
-      var a1=I.SX(ax,by2+3.5), a2=I.SY(ax,by2+3.5,47), b1=I.SX(bx2,by2+3.5), b2=I.SY(bx2,by2+3.5,47);
-      return '<path d="M'+f(a1)+' '+f(a2)+' C'+f(a1)+' '+f(a2-9.5)+' '+f(b1)+' '+f(b2-9.5)+' '+f(b1)+' '+f(b2)+'" stroke="#cdbb96" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-    }
-    o += I.shadow(x0-5, y0-5, w+10, d+10, .15);
-    o += '<g data-open="atelier" style="cursor:pointer">';
-    /* 1) 카운터 장 + 라벤더 앞판 (마플샵 복스튜디오 · 판매중) */
-    o += I.box(x0, y0, 0, w, d, 22, "walnut");
-    o += I.quad([[x0+4,y0+d,3],[x0+w-4,y0+d,3],[x0+w-4,y0+d,20.4],[x0+4,y0+d,20.4]], "#f5effd", 'stroke="rgba(112,80,170,.45)" stroke-width="1"');
-    o += I.quad([[x0+4,y0+d,3],[x0+w-4,y0+d,3],[x0+w-4,y0+d,5.4],[x0+4,y0+d,5.4]], "rgba(112,80,170,.18)");
-    o += I.faceText(x0+4, y0+d+0.5, 11.4, w-8, 9, "마플샵 복스튜디오", 7.4, "#4a2f86", "Noto Serif KR, serif", .2, "middle");
-    o += I.faceText(x0+4, y0+d+0.5, 5.2, w-8, 6, "판매중 · 바로 구매 가능", 4.8, "#1a7a54", "Noto Sans KR, sans-serif", .1, "middle");
-    /* 2) 라벤더 대리석 상판 */
-    o += I.box(x0-2, y0-2, 22, w+4, d+4, 4, {t:"#fdfbff", f:"#eee6fb", s:"#d7c8ee"});
-    o += '<path d="M'+P(x0-2,y0+d+2,26)+' L'+P(x0+w+2,y0+d+2,26)+'" stroke="rgba(255,255,255,.85)" stroke-width="1.2" fill="none" opacity=".7"/>';
-    /* 3) 뒤쪽 단 (엽서·스티커가 서는 곳) */
-    o += I.box(x0+3, y0+3, 26, w-6, 14, 14, {t:"#f8f3ff", f:"#e6dbf7", s:"#cbb9e6"});
-    /* 4) 머리 간판 — 자주색 보드 + 금테 */
-    o += I.box(x0+8, y0+1, 40, w-16, 3, 48, {t:"#7b5fd0", f:"#5a3aa8", s:"#3f2a7d"});
-    o += I.quad([[x0+10,y0+4.58,42],[x0+w-10,y0+4.58,42],[x0+w-10,y0+4.58,86],[x0+10,y0+4.58,86]], "none", 'stroke="rgba(246,223,168,.55)" stroke-width=".8"');
-    o += I.faceText(x0+8, y0+4.65, 76, w-16, 10, "마플샵 굿즈숍", 8.4, "#fff8e8", "Noto Serif KR, serif", .3, "middle");
-    o += I.faceText(x0+8, y0+4.65, 66, w-16, 7, "● 판매중 · 바로 구매", 5.2, "#b9f5d3", "Noto Sans KR, sans-serif", .1, "middle");
-    o += '</g>';
-    /* 5-1) A Snowy Night — 빅엽서 + 봉투 (뒤 단 위) */
-    o += '<g data-goods="mp-post-snow" style="cursor:pointer">';
-    o += fq(1238.6, 645.0, 40.6, 15, 20, "#c9a97c", 'stroke="rgba(90,60,30,.35)" stroke-width=".6"');
-    o += fq(1237, 645.4, 40, 15, 20, "#16224f", 'stroke="#f3e2b8" stroke-width=".8"');
-    o += '<path d="M'+P(1237,645.45,43.6)+' Q '+P(1244.5,645.45,49.2)+' '+P(1252,645.45,42.8)+' L'+P(1252,645.45,40.2)+' L'+P(1237,645.45,40.2)+' Z" fill="#dfe9f6"/>';
-    o += dot(1248.6, 645.45, 55.4, 1.7, "#ffe9a6");
-    o += dot(1240.2,645.45,56.2,.6,"#fff",.9) + dot(1244.6,645.45,57.3,.5,"#fff",.85) + dot(1246.4,645.45,52.6,.55,"#fff",.8) + dot(1239.6,645.45,50.2,.5,"#fff",.8) + dot(1250,645.45,49,.5,"#fff",.75) + dot(1242,645.45,53.4,.45,"#fff",.7);
-    o += fq(1239.2, 645.42, 43.4, 4.4, 3.6, "#f2b05a");
-    o += '<path d="M'+P(1238.8,645.42,47)+' L'+P(1241.4,645.42,49.4)+' L'+P(1244,645.42,47)+' Z" fill="#fff7e6"/>';
-    o += fq(1244.4, 645.42, 42.8, 3.8, 3.0, "#f6cf86");
-    o += '<path d="M'+P(1244,645.42,45.8)+' L'+P(1246.3,645.42,47.8)+' L'+P(1248.6,645.42,45.8)+' Z" fill="#fff7e6"/>';
-    o += fq(1240.4, 645.41, 44.2, 1.2, 1.2, "#8a5a22") + fq(1245.4, 645.41, 43.6, 1.0, 1.0, "#8a5a22");
-    o += '<path d="M'+P(1248.8,645.42,43.2)+' L'+P(1250.3,645.42,48.4)+' L'+P(1251.8,645.42,43.2)+' Z" fill="#2f7a5a"/>';
-    o += fq(1250, 645.41, 40.2, .9, 3.2, "#5a3a22");
-    o += '</g>';
-    /* 5-2) 행복한 하루 — 정사각 엽서 + 봉투 */
-    o += '<g data-goods="mp-post-happy" style="cursor:pointer">';
-    o += fq(1258.6, 645.0, 40.6, 15, 15, "#c9a97c", 'stroke="rgba(90,60,30,.35)" stroke-width=".6"');
-    o += fq(1257, 645.4, 40, 15, 15, "#fffaf0", 'stroke="rgba(190,150,90,.7)" stroke-width=".7"');
-    o += '<path d="M'+P(1264.5,645.46,42.2)+' L'+P(1263.2,645.46,46.4)+' M'+P(1264.5,645.46,42.2)+' L'+P(1264.8,645.46,46.8)+' M'+P(1264.5,645.46,42.2)+' L'+P(1266.2,645.46,46.2)+'" stroke="#7aa27a" stroke-width=".9" fill="none"/>';
-    o += '<ellipse cx="'+f(I.SX(1263.4,645.46))+'" cy="'+f(I.SY(1263.4,645.46,46.6))+'" rx="1.9" ry="1.1" fill="#8fbc8f"/>';
-    o += '<ellipse cx="'+f(I.SX(1265.4,645.46))+'" cy="'+f(I.SY(1265.4,645.46,46.4))+'" rx="1.8" ry="1.0" fill="#a8cfa0"/>';
-    o += dot(1263.6,645.46,49.4,2.0,"#f6a6bd") + dot(1265.6,645.46,51.0,1.8,"#ffe08a") + dot(1264.0,645.46,52.2,1.6,"#c9b3ee") + dot(1266.4,645.46,49.0,1.4,"#ffd0c2") + dot(1262.2,645.46,51.6,1.3,"#f7c1d4");
-    o += dot(1263.6,645.46,49.4,.7,"#fff6d8") + dot(1265.6,645.46,51.0,.6,"#f0a63c") + dot(1264.0,645.46,52.2,.55,"#fff");
-    o += '<path d="M'+P(1259.6,645.46,43.4)+' L'+P(1269.4,645.46,43.4)+'" stroke="rgba(138,90,58,.55)" stroke-width=".8"/>';
-    o += '</g>';
-    /* 5-3) 오늘도 수고했어 — 조각 스티커 */
-    o += '<g data-goods="mp-sticker" style="cursor:pointer">';
-    o += fq(1278, 645.4, 40, 14, 19, "#ffffff", 'stroke="rgba(150,125,175,.65)" stroke-width=".7"');
-    o += fq(1279.2, 645.45, 41.2, 11.6, 16.6, "none", 'stroke="rgba(170,150,200,.45)" stroke-width=".5" stroke-dasharray="1.4 1.2"');
-    var se = I.SX(1278, 645.4), sf0 = I.SY(1278, 645.4, 59);
-    o += '<g transform="matrix(.8660254 .5 0 1 '+f(se)+' '+f(sf0)+')">' +
-      /* 꽃 스티커 */
-      '<circle cx="4.2" cy="3.9" r="1.15" fill="#fff4c9" stroke="#e8c05a" stroke-width=".25"/>' +
-      '<circle cx="5.63" cy="4.94" r="1.15" fill="#fff4c9" stroke="#e8c05a" stroke-width=".25"/>' +
-      '<circle cx="5.08" cy="6.61" r="1.15" fill="#fff4c9" stroke="#e8c05a" stroke-width=".25"/>' +
-      '<circle cx="3.32" cy="6.61" r="1.15" fill="#fff4c9" stroke="#e8c05a" stroke-width=".25"/>' +
-      '<circle cx="2.77" cy="4.94" r="1.15" fill="#fff4c9" stroke="#e8c05a" stroke-width=".25"/>' +
-      '<circle cx="4.2" cy="5.3" r="1.05" fill="#f0a63c"/>' +
-      /* 하트 스티커 */
-      '<path d="M10.3 3.7 C10.3 2.5 8.7 2.5 8.7 3.8 C8.7 4.9 10.3 5.9 10.3 6.1 C10.3 5.9 11.9 4.9 11.9 3.8 C11.9 2.5 10.3 2.5 10.3 3.7 Z" fill="#f58fa8"/>' +
-      /* 화분 스티커 */
-      '<ellipse cx="4.2" cy="10.1" rx="1.5" ry=".75" fill="#8fbc8f"/><circle cx="4.2" cy="9.1" r=".85" fill="#f6a6bd"/>' +
-      '<path d="M3.0 10.7 L5.4 10.7 L5.1 12.6 L3.3 12.6 Z" fill="#c98a5a"/>' +
-      /* 글씨 대신 두 줄 */
-      '<rect x="7.1" y="9.1" width="5.4" height="1.2" rx=".6" fill="#7a5a44"/><rect x="7.9" y="11.0" width="4.6" height="1.2" rx=".6" fill="#9a7a64"/>' +
-      '<circle cx="2.3" cy="15.6" r=".7" fill="#ffd166"/><circle cx="4.3" cy="16.6" r=".55" fill="#8ec5ff"/><circle cx="11.2" cy="15.4" r=".6" fill="#c9b3ee"/>' +
-      '</g>';
-    o += '</g>';
-    /* 5-4) COFFEE & CATS — 화이트 머그컵 (앞 상판) */
-    var mx=1243.5, my=668.5;
-    o += '<g data-goods="mp-mug" style="cursor:pointer">';
-    o += cylS(mx,my,8.4,26,1.4,{t:"#fffdf8", f:"#efe7d9", s:"#d8cfbd"},18);
-    o += cylS(mx,my,6.1,27.4,9.8,{t:"#fffdf8", f:"#f3eee4", s:"#d8d1c1"},18);
-    var mxs = I.SX(mx,my), mys = I.SY(mx,my,37.2);
-    o += '<ellipse cx="'+f(mxs)+'" cy="'+f(mys)+'" rx="4.5" ry="2.05" fill="#eae2d3"/>';
-    o += '<ellipse cx="'+f(mxs)+'" cy="'+f(mys+.15)+'" rx="3.85" ry="1.7" fill="#5e3b22"/>';
-    o += '<ellipse cx="'+f(mxs-1.3)+'" cy="'+f(mys-.45)+'" rx="1.4" ry=".5" fill="rgba(255,220,180,.35)"/>';
-    o += '<path d="M'+P(mx+5.3,my,34.8)+' q 5.6 1.8 5.1 4.7 q -.5 2.8 -5.2 3.4" stroke="#d8d0c0" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
-    var ce = I.SX(mx-3.3, my+4.4), cf0 = I.SY(mx-3.3, my+4.4, 35.2);
-    o += '<g transform="matrix(.8660254 .5 0 1 '+f(ce)+' '+f(cf0)+')">' +
-      '<path d="M1.1 2.6 L1.2 .7 L2.9 1.9 Z M3.7 1.9 L5.4 .7 L5.5 2.6 Z" fill="#5a3a24"/>' +
-      '<ellipse cx="3.3" cy="3.5" rx="2.5" ry="2.2" fill="#5a3a24"/>' +
-      '<circle cx="2.45" cy="3.3" r=".45" fill="#fff8ec"/><circle cx="4.15" cy="3.3" r=".45" fill="#fff8ec"/>' +
-      '<ellipse cx="3.3" cy="4.35" rx=".4" ry=".28" fill="#e8b7a0"/>' +
-      '<path d="M1.2 5.4 H5.4" stroke="#8a5a3a" stroke-width=".5" stroke-linecap="round"/>' +
-      '</g>';
-    o += '</g>';
-    /* 5-5) NEVER GIVE UP — 크림 에코백 (앞 상판 오른쪽) */
-    var bx=1277, by=660, bwd=20, bdp=7;
-    o += '<g data-goods="mp-bag" style="cursor:pointer">';
-    o += bagHandle(bx+3.6, bx+10.2, by) + bagHandle(bx+11.4, bx+18.0, by);
-    o += I.box(bx, by, 26, bwd, bdp, 21, {t:"#fbf6ea", f:"#efe4cf", s:"#d9cbb0"});
-    o += I.quad([[bx+1,by+bdp-0.2,26.4],[bx+bwd-1,by+bdp-0.2,26.4],[bx+bwd-1,by+bdp-0.2,28.2],[bx+1,by+bdp-0.2,28.2]], "rgba(255,255,255,.55)");
-    var be = I.SX(bx+1, by+bdp+0.45), bf0 = I.SY(bx+1, by+bdp+0.45, 45.2);
-    o += '<g transform="matrix(.8660254 .5 0 1 '+f(be)+' '+f(bf0)+')">' +
-      '<path d="M10 4.1 C10 1.9 6.9 1.9 6.9 4.3 C6.9 6.3 10 8 10 8.5 C10 8 13.1 6.3 13.1 4.3 C13.1 1.9 10 1.9 10 4.1 Z" fill="#c8506a"/>' +
-      '<text x="10" y="12.4" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="2.15" font-weight="700" fill="#b2465f" letter-spacing=".02">NEVER GIVE UP</text></g>';
-    o += '</g>';
-    return o;
+    return o2;
+  }
+  /* 스티커 — kind: square(크림 도안) · clear(투명 도안) */
+  function goodsSticker(key, kind, u, v, w, h){
+    var o2 = '<rect x="'+f(u+1.1)+'" y="'+f(v+1.5)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2.2" fill="rgba(70,34,24,.20)"/>';
+    o2 += '<rect x="'+f(u)+'" y="'+f(v)+'" width="'+f(w)+'" height="'+f(h)+'" rx="2.2" fill="url(#gStickerCard)" stroke="rgba(150,120,180,.5)" stroke-width=".45"/>';
+    var m = (kind === "square") ? Math.min(w,h)*0.085 : Math.min(w,h)*0.11;
+    o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(u+m)+'" y="'+f(v+m)+'" width="'+f(w-2*m)+'" height="'+f(h-2*m)+'" preserveAspectRatio="xMidYMid meet"/>';
+    o2 += '<rect x="'+f(u+1.6)+'" y="'+f(v+1.6)+'" width="'+f(w-3.2)+'" height="'+f(h-3.2)+'" rx="1.3" fill="none" stroke="rgba(150,130,175,.6)" stroke-width=".32" stroke-dasharray="1.25 1.05"/>';
+    o2 += '<path d="M'+f(u+w-6.5)+' '+f(v+h)+' L'+f(u+w)+' '+f(v+h-6.5)+' L'+f(u+w)+' '+f(v+h)+' Z" fill="#dbe7f3" stroke="rgba(120,140,170,.55)" stroke-width=".3"/>';
+    return o2;
+  }
+  /* 머그컵 — 화이트 머그 앞면에 실제 도안 */
+  function goodsMug(key, u, v, w, h){
+    var bw = w*0.70, cx = u + bw/2;
+    var o2 = '<ellipse cx="'+f(u+w*0.42)+'" cy="'+f(v+h*0.99)+'" rx="'+f(w*0.44)+'" ry="'+f(h*0.05)+'" fill="rgba(70,40,20,.16)"/>';
+    /* 손잡이 */
+    o2 += '<path d="M'+f(u+bw*0.92)+' '+f(v+h*0.24)+' C '+f(u+w*1.01)+' '+f(v+h*0.26)+', '+f(u+w*1.01)+' '+f(v+h*0.72)+', '+f(u+bw*0.92)+' '+f(v+h*0.74)+'" fill="none" stroke="#e7e0d1" stroke-width="'+f(w*0.085)+'" stroke-linecap="round"/>';
+    o2 += '<path d="M'+f(u+bw*0.92)+' '+f(v+h*0.26)+' C '+f(u+w*0.985)+' '+f(v+h*0.29)+', '+f(u+w*0.985)+' '+f(v+h*0.70)+', '+f(u+bw*0.92)+' '+f(v+h*0.72)+'" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="'+f(w*0.03)+'" stroke-linecap="round"/>';
+    /* 몸통 */
+    o2 += '<rect x="'+f(u+bw*0.02)+'" y="'+f(v+h*0.10)+'" width="'+f(bw*0.96)+'" height="'+f(h*0.86)+'" rx="'+f(bw*0.17)+'" fill="url(#gMugBody)" stroke="rgba(120,100,80,.38)" stroke-width=".5"/>';
+    /* 입구(윗면) */
+    o2 += '<ellipse cx="'+f(cx)+'" cy="'+f(v+h*0.10)+'" rx="'+f(bw*0.48)+'" ry="'+f(h*0.068)+'" fill="#f6f2e8" stroke="rgba(120,100,80,.42)" stroke-width=".5"/>';
+    o2 += '<ellipse cx="'+f(cx)+'" cy="'+f(v+h*0.103)+'" rx="'+f(bw*0.39)+'" ry="'+f(h*0.05)+'" fill="#d8cfbc"/>';
+    /* 도안 — 앞면 네모 패널 */
+    var px0 = u + bw*0.11, py0 = v + h*0.22, ps = bw*0.78;
+    o2 += '<clipPath id="cg-'+key+'"><rect x="'+f(px0)+'" y="'+f(py0)+'" width="'+f(ps)+'" height="'+f(ps)+'" rx="'+f(ps*0.09)+'"/></clipPath>';
+    o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(px0)+'" y="'+f(py0)+'" width="'+f(ps)+'" height="'+f(ps)+'" preserveAspectRatio="xMidYMid meet" clip-path="url(#cg-'+key+')"/>';
+    /* 광택 */
+    o2 += '<rect x="'+f(u+bw*0.09)+'" y="'+f(v+h*0.18)+'" width="'+f(bw*0.075)+'" height="'+f(h*0.66)+'" rx="'+f(bw*0.04)+'" fill="rgba(255,255,255,.55)"/>';
+    return o2;
+  }
+  /* 크림 에코백 — 앞면에 실제 도안 */
+  function goodsBag(key, u, v, w, h){
+    var bx0 = u + w*0.05, bw = w*0.90, top = v + h*0.30, bh = h*0.66;
+    var hw = w*0.24;
+    var o2 = '<path d="M'+f(bx0+bw*0.17)+' '+f(top+1)+' C '+f(bx0+bw*0.17)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(v+2)+', '+f(bx0+bw*0.17+hw)+' '+f(top+1)+'" fill="none" stroke="#dfd2b4" stroke-width="'+f(w*0.05)+'" stroke-linecap="round"/>';
+    o2 += '<path d="M'+f(bx0+bw*0.56)+' '+f(top+1)+' C '+f(bx0+bw*0.56)+' '+f(v+2)+', '+f(bx0+bw*0.56+hw)+' '+f(v+2)+', '+f(bx0+bw*0.56+hw)+' '+f(top+1)+'" fill="none" stroke="#d2c3a2" stroke-width="'+f(w*0.045)+'" stroke-linecap="round"/>';
+    o2 += '<rect x="'+f(bx0)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(bh)+'" rx="'+f(w*0.05)+'" fill="url(#gBagBody)" stroke="rgba(120,100,60,.38)" stroke-width=".5"/>';
+    o2 += '<rect x="'+f(bx0)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(h*0.05)+'" rx="'+f(w*0.04)+'" fill="rgba(150,130,90,.20)"/>';
+    /* 도안 — 가운데 프린트 */
+    var isSquare = (key === "mp-bag-flower");
+    var pw2, ph2, px2, py2;
+    if(isSquare){ pw2 = w*0.60; ph2 = pw2; px2 = bx0 + (bw-pw2)/2; py2 = top + bh*0.17; }
+    else { ph2 = bh*0.70; pw2 = ph2*328/512; px2 = bx0 + (bw-pw2)/2; py2 = top + bh*0.15; }
+    o2 += '<image href="'+goodsArtUrl(key)+'" x="'+f(px2)+'" y="'+f(py2)+'" width="'+f(pw2)+'" height="'+f(ph2)+'" preserveAspectRatio="xMidYMid meet"/>';
+    /* 세로 빛·주름 */
+    o2 += '<rect x="'+f(bx0+bw*0.08)+'" y="'+f(top+h*0.04)+'" width="'+f(bw*0.06)+'" height="'+f(bh*0.9)+'" rx="'+f(w*0.03)+'" fill="rgba(255,255,255,.45)"/>';
+    o2 += '<path d="M'+f(bx0+bw*0.86)+' '+f(top+bh*0.12)+' Q '+f(bx0+bw*0.83)+' '+f(top+bh*0.5)+' '+f(bx0+bw*0.87)+' '+f(top+bh*0.9)+'" fill="none" stroke="rgba(120,100,60,.18)" stroke-width=".5"/>';
+    return o2;
   }
   function shopAtelier(){
     var o = "";
     rugAt(1304, 900, 448, 314, "#fbe0ea", "rgba(214,96,130,.32)");
-    /* 뒷판 사인 — 보따리 아뜨리에 스튜디오 · 레드버블 · 마플샵 복스튜디오 */
-    var sx0=1316, sy0=890, sw=392;
-    o += footShadow(sx0, sy0, sw, 14, .12);
-    o += I.box(sx0, sy0, 0, 8, 12, 54, "walnut") + I.box(sx0+sw-8, sy0, 0, 8, 12, 54, "walnut");
-    o += I.box(sx0-4, sy0-2, 54, sw+8, 14, 96, "walnut");
-    o += I.box(sx0-6, sy0-4, 150, sw+12, 18, 5, "brass");
+    /* ── 뒷판 사인 — 보따리 아뜨리에 · BODARI ATELIER ── */
+    var sx0=1312, sy0=880, sw=446, sBot=62, sTop=192;
+    o += footShadow(sx0, sy0, sw, 12, .12);
+    o += I.box(sx0+6, sy0, 0, 10, 10, sTop, "walnut") + I.box(sx0+sw-16, sy0, 0, 10, 10, sTop, "walnut");
+    o += I.box(sx0, sy0, sBot, sw, 12, sTop-sBot, "walnut");
+    o += I.box(sx0-4, sy0-2, sTop, sw+8, 16, 5, "brass");
     var fy = sy0+12;
-    o += I.quad([[sx0+4, fy, 60],[sx0+sw-4, fy, 60],[sx0+sw-4, fy, 146],[sx0+4, fy, 146]], "#fff4f7", 'stroke="rgba(214,96,130,.45)" stroke-width="1.4"');
-    o += '<g data-open="atelier" style="cursor:pointer">' +
-      I.faceText(sx0+10, fy+0.6, 124, sw-20, 20, "보따리 아뜨리에 스튜디오", 16.2, "#a34a68", "Noto Serif KR, serif", .4, "middle") +
-      I.faceText(sx0+10, fy+0.6, 109, sw-20, 12, "카톡 엽서 · 이모티콘 · 스티커 · 굿즈", 8.4, "#8d5a6e", "Noto Sans KR, sans-serif", .3, "middle") +
-      I.faceText(sx0+8, fy+0.6, 94, sw-16, 12, "레드버블 굿즈숍 kiboklee · 판매중", 8.0, "#8f2d55", "Noto Sans KR, sans-serif", .2, "middle") +
-      I.faceText(sx0+8, fy+0.6, 81, sw-16, 12, "마플샵 복스튜디오 · 판매중", 8.0, "#1a7a54", "Noto Sans KR, sans-serif", .2, "middle") +
-      I.faceText(sx0+10, fy+0.6, 68, sw-20, 10, "BODARI ATELIER STUDIO · 2F", 6.0, "#c98a9e", "Noto Sans KR, sans-serif", 1.2, "middle") +
-      '</g>';
-    /* 엽서·스티커 진열대 (왼쪽) */
-    var rx=1330, ry=952, rw=104, rd=58;
-    var cardCols=["#f6b3c4","#ffe1a8","#b9e3d1","#c9d9f5","#f7c9a6","#e6c9f0"];
-    o += I.shadow(rx-4,ry-4,rw+8,rd+8,.15);
-    o += I.box(rx,ry,0,rw,rd,16,"walnut");
-    for(var r=0;r<3;r++){
-      var ryy = ry+8+r*16, rz=18+r*20;
-      o += I.box(rx+4,ryy,rz-3,rw-8,13,3,"oak");
-      for(var c=0;c<6;c++){
-        var cxp = rx+8+c*15.4;
-        o += I.quad([[cxp,ryy+0.6,rz],[cxp+12,ryy+0.6,rz],[cxp+12,ryy+0.6,rz+16],[cxp,ryy+0.6,rz+16]], cardCols[(r*2+c)%cardCols.length], 'stroke="rgba(255,255,255,.75)" stroke-width=".8"');
-        o += '<circle cx="'+f(I.SX(cxp+6,ryy+0.5))+'" cy="'+f(I.SY(cxp+6,ryy+0.5,rz+10))+'" r="1.9" fill="rgba(255,255,255,.8)"/>';
-      }
-    }
-    o += '<g data-open="atelier" style="cursor:pointer">' + I.faceText(rx+6, ry+rd+0.4, 3, rw-12, 10, "엽서 · 스티커", 7.0, "#f6dfa8", "Noto Sans KR, sans-serif", .3, "middle") + '</g>';
-    /* 굿즈 선반 (가운데) — 레드버블 굿즈 */
-    var gx=1478, gy=926, gw=92, gd=48;
     o += '<g data-open="atelier" style="cursor:pointer">';
-    o += I.shadow(gx-4,gy-4,gw+8,gd+8,.14);
-    o += I.box(gx,gy,0,gw,gd,52,"walnut");
-    o += I.box(gx-3,gy-3,52,gw+6,gd+6,4,"marble");
-    o += I.cyl(gx+20,gy+22,8,56,12,"#f6b3c4",14);
-    o += '<path d="M'+P(gx+28,gy+22,62)+' q 8 0 7 7 q -1 4.5 -7 3.5" stroke="#e88aa4" stroke-width="2.2" fill="none"/>';
-    o += I.box(gx+40,gy+9,56,38,27,2.4,"#ffe1a8");
-    o += I.box(gx+42,gy+11,58.4,34,23,1,"#fffaf0");
-    o += I.cyl(gx+66,gy+34,4.6,56,11,"#b9e3d1",12);
-    o += I.faceText(gx+2, gy+gd+0.5, 36, gw-4, 11, "레드버블 굿즈", 7.4, "#f6dfa8", "Noto Sans KR, sans-serif", .2, "middle");
-    o += I.faceText(gx+2, gy+gd+0.5, 26, gw-4, 9, "redbubble kiboklee", 5.2, "#d8b98a", "Noto Sans KR, sans-serif", .1, "middle");
+    o += I.quad([[sx0+6, fy, sBot+5],[sx0+sw-6, fy, sBot+5],[sx0+sw-6, fy, sTop-6],[sx0+6, fy, sTop-6]], "#fff5f8", 'stroke="rgba(214,96,130,.45)" stroke-width="1.4"');
+    o += I.faceText(sx0+10, fy+0.6, 150, sw-20, 26, "보따리 아뜨리에", 21, "#8a2f52", "Noto Serif KR, serif", 2.4, "middle");
+    o += I.faceText(sx0+10, fy+0.6, 138, sw-20, 10, "BODARI ATELIER · 2F GOODS", 6.2, "#c07a92", "Noto Sans KR, sans-serif", 1.6, "middle");
+    o += I.faceText(sx0+10, fy+0.6, 121, sw-20, 11, "마플샵 복스튜디오 10종 · 레드버블 kiboklee 5종 · 판매중", 7.8, "#5b4b48", "Noto Sans KR, sans-serif", .2, "middle");
+    o += I.faceText(sx0+10, fy+0.6, 108, sw-20, 9, "실제 올린 디자인을 그대로 진열했습니다 · 상품을 누르면 구매 링크", 5.9, "#8a6a74", "Noto Sans KR, sans-serif", .1, "middle");
     o += '</g>';
-    /* 마플샵 복스튜디오 꼬마 굿즈숍 (오른쪽 뒤) — 1.22배로 키워 배치 */
-    o += '<g transform="translate(-55.8 141.6) scale(1.22)">' + shopMarpple() + '</g>';
-    /* 스튜디오 작업대 (앞쪽) */
-    var wx=1392, wy=1036, ww=190, wd=90, wh=58;
+
+    /* ── ① 엽서 · 스티커 진열대 (뒤 높은 칸 z=46 · 앞 낮은 칸 z=8) ── */
+    var px0=1308, py0=928, pw=170, pd=66;
+    o += footShadow(px0, py0, pw, pd, .14);
+    o += I.box(px0, py0, 0, pw, 30, 46, "walnut");
+    o += I.box(px0, py0+30, 0, pw, 36, 16, "walnut");
+    o += I.slab(px0+3, py0+2, 46, pw-6, 25, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    o += I.slab(px0+3, py0+32, 16, pw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    /* 뒤 칸 — 빅엽서 A Snowy Night + 정사각 엽서 2장 */
+    o += '<g data-goods="mp-post-snow" style="cursor:pointer"><title>A Snowy Night — 빅엽서+봉투</title>';
+    o += shopFace(px0+13, py0+26, 46+46);
+    o += goodsCard("mp-post-snow", "snow", 0, 0, 34, 46);
+    o += '</g></g>';
+    o += '<g data-goods="mp-post-happy" style="cursor:pointer"><title>행복한 하루 — 정사각 엽서+봉투</title>';
+    o += shopFace(px0+62, py0+26, 46+36);
+    o += goodsCard("mp-post-happy", "clear", 0, 0, 36, 36);
+    o += '</g></g>';
+    o += '<g data-goods="mp-post-goodday" style="cursor:pointer"><title>좋은 하루 되세요 — 정사각 엽서+봉투</title>';
+    o += shopFace(px0+112, py0+26, 46+36);
+    o += goodsCard("mp-post-goodday", "square", 0, 0, 36, 36);
+    o += '</g></g>';
+    /* 앞 칸 — 조각 스티커 2종 */
+    o += '<g data-goods="mp-sticker-cat" style="cursor:pointer"><title>잠시 쉬어가요 — 조각 스티커</title>';
+    o += shopFace(px0+28, py0+52, 16+32);
+    o += goodsSticker("mp-sticker-cat", "square", 0, 0, 32, 32);
+    o += '</g></g>';
+    o += '<g data-goods="mp-sticker" style="cursor:pointer"><title>오늘도 수고했어 — 조각 스티커</title>';
+    o += shopFace(px0+100, py0+52, 16+34);
+    o += goodsSticker("mp-sticker", "clear", 0, 0, 34, 34);
+    o += '</g></g>';
+    /* 진열대 이름표 (뒤 칸 앞면 z 10..32) */
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.quad([[px0+8, py0+66.4, 1.6],[px0+pw-8, py0+66.4, 1.6],[px0+pw-8, py0+66.4, 15],[px0+8, py0+66.4, 15]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
+    o += I.faceText(px0+10, py0+66.8, 8.2, pw-20, 6.6, "① 엽서 · 스티커", 5.8, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
+    o += I.faceText(px0+10, py0+66.8, 1.8, pw-20, 6.2, "3,500원 · 4,050원", 4.0, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
+
+    /* ── ② 머그컵 선반 (뒤 z=34 · 앞 z=12) ── */
+    var mx0=1484, my0=928, mw=134, md=64;
+    o += footShadow(mx0, my0, mw, md, .14);
+    o += I.box(mx0, my0, 0, mw, 28, 34, "walnut");
+    o += I.box(mx0, my0+28, 0, mw, 36, 16, "walnut");
+    o += I.slab(mx0+3, my0+2, 34, mw-6, 23, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    o += I.slab(mx0+3, my0+30, 16, mw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    o += '<g data-goods="mp-mug" style="cursor:pointer"><title>COFFEE &amp; CATS — 화이트 머그컵</title>';
+    o += shopFace(mx0+16, my0+22, 34+36);
+    o += goodsMug("mp-mug", 0, 0, 36, 36);
+    o += '</g></g>';
+    o += '<g data-goods="mp-mug-slow" style="cursor:pointer"><title>Slow Morning — 화이트 머그컵</title>';
+    o += shopFace(mx0+76, my0+22, 34+36);
+    o += goodsMug("mp-mug-slow", 0, 0, 36, 36);
+    o += '</g></g>';
+    o += '<g data-goods="mp-mug-rain" style="cursor:pointer"><title>비 오는 오후의 찻잔 — 화이트 머그컵</title>';
+    o += shopFace(mx0+49, my0+50, 16+36);
+    o += goodsMug("mp-mug-rain", 0, 0, 36, 36);
+    o += '</g></g>';
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.quad([[mx0+8, my0+64.4, 1.6],[mx0+mw-8, my0+64.4, 1.6],[mx0+mw-8, my0+64.4, 15],[mx0+8, my0+64.4, 15]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
+    o += I.faceText(mx0+10, my0+64.8, 8.2, mw-20, 6.6, "② 머그컵 · MUG", 5.8, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
+    o += I.faceText(mx0+10, my0+64.8, 1.8, mw-20, 6.2, "350ml · 17,500원", 4.0, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
+
+    /* ── ③ 에코백 선반 (뒤 z=30 · 앞 z=12) ── */
+    var gx0=1628, gy0=928, gw=136, gd=66;
+    o += footShadow(gx0, gy0, gw, gd, .14);
+    o += I.box(gx0, gy0, 0, gw, 30, 30, "walnut");
+    o += I.box(gx0, gy0+30, 0, gw, 36, 14, "walnut");
+    o += I.slab(gx0+3, gy0+2, 30, gw-6, 25, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    o += I.slab(gx0+3, gy0+32, 14, gw-6, 31, "url(#gMarbleT)", 'stroke="rgba(184,145,63,.4)" stroke-width=".8"');
+    o += '<g data-goods="mp-bag" style="cursor:pointer"><title>NEVER GIVE UP — 크림 에코백</title>';
+    o += shopFace(gx0+14, gy0+26, 30+58);
+    o += goodsBag("mp-bag", 0, 0, 46, 58);
+    o += '</g></g>';
+    o += '<g data-goods="mp-bag-flower" style="cursor:pointer"><title>들꽃 유리병과 린넨 보자기 — 크림 에코백</title>';
+    o += shopFace(gx0+76, gy0+26, 30+58);
+    o += goodsBag("mp-bag-flower", 0, 0, 46, 58);
+    o += '</g></g>';
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.quad([[gx0+8, gy0+66.4, 1.6],[gx0+gw-8, gy0+66.4, 1.6],[gx0+gw-8, gy0+66.4, 13.4],[gx0+8, gy0+66.4, 13.4]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
+    o += I.faceText(gx0+10, gy0+66.8, 7, gw-20, 6.4, "③ 에코백 · TOTE", 5.6, "#8a2f52", "Noto Serif KR, serif", .3, "middle");
+    o += I.faceText(gx0+10, gy0+66.8, 1.6, gw-20, 5.4, "36×42.5cm · 20,000원", 3.6, "#a06a7c", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
+
+    /* ── 스튜디오 작업대 (앞쪽) — 카페 스튜디오 체험 ── */
+    var wx=1388, wy=1042, ww=196, wd=84, wh=56;
     o += I.shadow(wx-6,wy-6,ww+12,wd+12,.17);
     o += I.legs(wx+12,wy+12,ww-24,wd-24,wh-6,"walnut",6);
     o += I.box(wx,wy,wh-6,ww,wd,6,"walnut");
     o += I.box(wx+3,wy+3,wh,ww-6,wd-6,1.4,{t:"#7b5634",f:"#634226",s:"#4d331d"});
-    /* 태블릿 드로잉 패드 */
-    o += I.box(wx+16,wy+18,wh+1.4,68,48,2.6,"dark");
-    o += I.quad([[wx+20,wy+22,wh+4],[wx+80,wy+22,wh+4],[wx+80,wy+62,wh+4],[wx+20,wy+62,wh+4]], "#f3b8c8", 'stroke="rgba(255,255,255,.7)" stroke-width=".8"');
-    o += '<path d="M'+P(wx+28,wy+32,wh+4.2)+' q 12 -10 26 0 q 10 10 17 -2" stroke="#fff" stroke-width="1.6" fill="none"/>';
-    o += '<circle cx="'+f(I.SX(wx+50,wy+50))+'" cy="'+f(I.SY(wx+50,wy+50,wh+4.2))+'" r="3.8" fill="#fff" opacity=".8"/>';
+    /* 드로잉 태블릿 */
+    o += I.box(wx+18,wy+20,wh+1.4,64,46,2.6,"dark");
+    o += I.quad([[wx+22,wy+24,wh+4],[wx+78,wy+24,wh+4],[wx+78,wy+60,wh+4],[wx+22,wy+60,wh+4]], "#f6ecd9", 'stroke="rgba(150,110,70,.5)" stroke-width=".7"');
+    o += '<g transform="matrix(.8660254 .5 -.8660254 .5 '+f(I.SX(wx+22,wy+24))+' '+f(I.SY(wx+22,wy+24,wh+4))+')">'+
+      '<circle cx="13" cy="13" r="7" fill="#d9a24a" opacity=".85"/><rect x="26" y="7" width="24" height="5" rx="2.5" fill="#a67c52" opacity=".8"/><rect x="26" y="15" width="18" height="4" rx="2" fill="#c9a67e" opacity=".8"/><rect x="6" y="25" width="44" height="5" rx="2.5" fill="#33583a" opacity=".75"/>'+
+      '</g>';
+    /* 종이·스티커 시트 */
     o += I.box(wx+94,wy+22,wh+1.4,4.6,34,1.8,"white");
-    o += I.box(wx+108,wy+18,wh+1.4,44,32,2,"#ffe1a8");
-    o += I.box(wx+112,wy+22,wh+3.4,36,24,1,"#fffaf0");
-    o += I.cyl(wx+170,wy+28,6,wh+1.4,16,"#c9a45c",12);
-    o += I.cyl(wx+167,wy+26,1.2,wh+17,11,"#3a3f45",6) + I.cyl(wx+172,wy+30,1.2,wh+17,10,"#c9705c",6);
-    /* 샘플 엽서 이젤 (왼쪽 앞) */
-    var ex=1312, ey=1082;
-    o += I.shadow(ex-5,ey-5,64,50,.14);
-    o += cylS(ex+10,ey+5,1.9,0,50,"walnut",8) + cylS(ex+48,ey+5,1.9,0,50,"walnut",8) + cylS(ex+29,ey+36,1.9,0,24,"walnut",8);
-    o += I.box(ex,ey,29,58,6,53,"walnut");
-    o += I.box(ex+5,ey+3.6,34,48,4.8,43,"cream");
-    o += '<g data-open="atelier" style="cursor:pointer">' + I.quad([[ex+9,ey+3,37],[ex+49,ey+3,37],[ex+49,ey+3,73],[ex+9,ey+3,73]], "#f9c7d5", 'stroke="rgba(255,255,255,.8)" stroke-width="1"') +
-      '<path d="M'+P(ex+18,ey+2.4,55)+' q 5 -7 11 0 q 6 -7 11 0 q -2.5 10 -11 13.5 q -8.5 -3.5 -11 -13.5 z" fill="#fff"/></g>';
-    o += flowerPot(1730, 1056, .86, "#e8697d");
+    o += I.box(wx+106,wy+18,wh+1.4,44,32,2,"#ffe1a8");
+    o += I.box(wx+110,wy+22,wh+3.4,36,24,1,"#fffaf0");
+    o += I.cyl(wx+168,wy+26,6,wh+1.4,16,"#c9a45c",12);
+    o += I.cyl(wx+165,wy+24,1.2,wh+17,11,"#3a3f45",6) + I.cyl(wx+170,wy+28,1.2,wh+17,10,"#c9705c",6);
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.quad([[wx+8, wy+wd+0.4, 12],[wx+ww-8, wy+wd+0.4, 12],[wx+ww-8, wy+wd+0.4, 44],[wx+8, wy+wd+0.4, 44]], "#fff4f7", 'stroke="rgba(214,96,130,.5)" stroke-width=".8"');
+    o += I.faceText(wx+10, wy+wd+0.9, 30, ww-20, 12, "보따리 아뜨리에 스튜디오 · 체험대", 7.4, "#8a2f52", "Noto Serif KR, serif", .2, "middle");
+    o += I.faceText(wx+10, wy+wd+0.9, 18, ww-20, 10, "카페 스튜디오 · 1분 카톡 엽서 · 무료 ↗", 5.8, "#5c4a52", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
+
+    /* ── 스튜디오 안내 입간판 (왼쪽 앞) ── */
+    var ex=1308, ey=1082;
+    o += '<g data-open="atelier" style="cursor:pointer">';
+    o += I.shadow(ex-4, ey-4, 62, 44, .14);
+    o += I.box(ex+8, ey+2, 0, 4, 4, 28, "walnut") + I.box(ex+48, ey+2, 0, 4, 4, 28, "walnut");
+    o += I.box(ex, ey, 28, 60, 5, 48, {t:"#fff1f5", f:"#f7dfe8", s:"#e0c2d0"});
+    o += I.faceText(ex+2, ey+5.5, 65, 56, 12, "보따리 아뜨리에", 6.6, "#a34a68", "Noto Serif KR, serif", .2, "middle");
+    o += I.faceText(ex+2, ey+5.5, 54, 56, 10, "카페 스튜디오", 5.6, "#6a4a56", "Noto Sans KR, sans-serif", .1, "middle");
+    o += I.faceText(ex+2, ey+5.5, 44, 56, 9, "1분 카톡 엽서 ↗", 5.2, "#1a6a52", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
+
+    o += flowerPot(1740, 1076, .86, "#e8697d");
     add(2240, o);
-    lightPool(1520, 1056, 120, .34);
+    lightPool(1500, 1040, 130, .34);
   }
   function build2F(){
     var w0 = W, d0 = D;
@@ -5044,9 +5153,9 @@ var Room = (function(){
       ico:"🌎", bubble:"", sx:.6},
     soon:{area:"soon", name:"③ 저자별 서가 · 정종운·정우철·정지철", kick:"2F · Authors", sub:"정종운 4권 → 정우철 → 정지철 · 한 줄에 나란히", short:"저자별 서가",
       ico:"✍️", bubble:"", sx:.6},
-    apps4:{area:"apps4", name:"④ 앱 체험존", kick:"2F · App Zone", sub:"무료 앱·스튜디오 5종 · 스마트폰·태블릿으로 바로 체험", short:"앱 체험",
+    apps4:{area:"apps4", name:"④ 앱 체험존", kick:"2F · App Zone", sub:"공개 앱 5종 · 스마트폰·태블릿으로 바로 체험", short:"앱 체험",
       ico:"📱", bubble:"", sx:.6},
-    atelier:{area:"atelier", name:"보따리 아뜨리에 스튜디오", kick:"2F · Goods Corner", sub:"카톡 엽서·이모티콘 스튜디오 · 레드버블·마플샵 굿즈 15종", short:"아뜨리에",
+    atelier:{area:"atelier", name:"보따리 아뜨리에", kick:"2F · Goods Corner", sub:"실제 디자인 10종 굿즈 진열 · 레드버블·마플샵 · 카페 스튜디오", short:"아뜨리에",
       ico:"🎁", bubble:"", sx:.6},
 
     /* ── 3F · AI 연구소 ── */
@@ -6019,7 +6128,7 @@ var Room = (function(){
 
   /* ── 소파 커피 대화 · 파크골프 · 관전 대화 (층마다 다르게) ───────
      같은 장면만 반복하지 않도록 15~25초마다 다른 장면을 골라 세운다. */
-  var CHAT = {"1F":[{"a":"bella","b":"research","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["커피 한 잔 하시면서 기다리실래요?","좋아요. 여기 앉으면 마음이 편해져요."],["새 책 표지는 마음에 드세요?","네, 이번엔 색이 참 따뜻해 보여요."],["이 라운지 참 좋네요.","창밖 보면서 이야기하기 딱이에요."]]},{"a":"marketing","b":"design","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["새 표지 색감 어때요?","이번엔 코랄이 훨씬 화사해 보여요."],["사진도 같이 찍을까요?","네, 소파에서 한 장 찍고 갈게요."],["커피 더 드릴까요?","한 잔만 더 주세요. 기분 좋네요."]]},{"a":"bella","b":"coach","zone":"apps","pose":"stand","at":[[1010,790],[1064,790]],"lines":[["4층 스포츠 라운지 파크골프 오늘도 여세요?","네, 오후에 한 판 하실래요?"],["퍼팅이 자꾸 짧게 가요.","공을 조금 오른쪽에 두고 치면 쭉 가요."]]}],"2F":[{"a":"bella","b":"research","zone":"bookk","pose":"stand","at":[[360,530],[450,530]],"lines":[["2층 서점이 훨씬 넓어졌어요.","표지가 한눈에 보여서 좋네요."],["새로 나온 책도 바로 올라와요?","네, 출간되면 서가에 바로 진열합니다."],["표지를 누르면 구매 링크가 열리나요?","네, 책마다 바로 구매 버튼이 있어요."]]},{"a":"dev","b":"build","zone":"apps4","pose":"stand","at":[[280,920],[390,920]],"lines":[["앱 체험존에 다섯 종 다 올라갔어요?","네, 무료 앱만 골라서 진열했어요."],["QR 스튜디오도 바로 열리나요?","네, 설치 없이 새 창에서 열립니다."],["보따리 코너도 같이 볼까요?","좋아요, 엽서 진열대가 예뻐요."]]},{"a":"design","b":"plan","zone":"atelier","pose":"stand","at":[[1430,1190],[1530,1190]],"lines":[["이 엽서 내 사진으로 만든 거예요.","색감이 정말 따뜻하네요."],["보따리 스튜디오에서 1분이면 돼요.","학생들한테도 알려 줘야겠어요."],["스티커도 같이 나오나요?","네, 카톡 이모티콘으로도 써요."]]}],"3F":[{"a":"bella","b":"plan","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["다음 강의안 목차 잡아 주실래요?","네, 세 개로 나눠서 초안 올렸어요."],["좋아요. 실습을 조금 늘려 주세요.","그럼 4대 6으로 다시 짜 볼게요."],["수강생이 바로 써먹게 해야 해요.","그럼 첫 시간에 하나씩 만들어 보게 하죠."]]},{"a":"dev","b":"research","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["이번 기능은 서버가 필요한가요?","아니요, 브라우저에서 다 돌아가요."],["그럼 설치 없이 바로 열리겠네요.","네, 링크만 누르면 열립니다."]]},{"a":"build","b":"design","zone":"vip","pose":"stand","at":[[900,500],[952,500]],"lines":[["강의 화면에 들어갈 그림 뽑았어요?","네, 네 장 준비했어요."],["글씨가 작지 않을까요?","한 번 더 키워서 다시 올릴게요."]]}],"4F":[{"a":"coach","b":"dev","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["좋아요, 그립 그대로! 한 번만 더 쳐 보세요.","이번엔 조금만 세게 칠게요."],["나이스 샷! 홀 바로 옆이에요.","이제 파크골프 재미 붙였어요."],["다음엔 3미터로 올려 볼까요?","그건 너무 어려워요, 코치님."]]},{"a":"coach","b":"research","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["처음 치시는 분은 이 채가 편해요.","가벼워요. 훨씬 잘 나가요."],["공은 조금 오른쪽에 두세요.","감이 잡혔어요. 한 번 더 해도 돼요?"],["굿! 이 속도면 라운드 나가도 되겠어요.","점심 드시고 한 판 하실래요?"]]},{"a":"build","b":"marketing","zone":"boxing","pose":"stand","at":[[520,700],[574,700]],"lines":[["탁구 한 게임 하실래요?","복싱 쉬고 있는데 좋아요!"],["공이 잘 안 넘어가네요.","라켓을 조금 세워서 쳐 보세요."]]},{"a":"plan","b":"design","zone":"stretch","pose":"stand","at":[[850,470],[912,470]],"lines":[["거울에 자세가 딱 보여서 좋네요.","매트가 푹신해서 편해요."],["운동 전에 5분만 스트레칭해요.","네, 짐볼로 허리부터 펴 볼게요."]]}],"5F":[{"a":"bella","b":"research","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["여기 커피 정말 향이 좋네요.","스카이 카페에서 무료로 타 드려요."],["창밖으로 바다가 보여요.","해 질 무렵이 제일 예뻐요."],["오늘 오후엔 뭐 하세요?","수업 준비하고, 새 영상 하나 만들 거예요."]]},{"a":"design","b":"plan","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["표지 시안 세 개 중에 뭐가 좋아요?","두 번째가 책이랑 제일 잘 어울려요."],["그럼 그걸로 정할까요?","네, 제가 원고 넘길게요."],["고생 많았어요. 커피 한 잔 해요.","고맙습니다. 오늘 진짜 필요했어요."]]},{"a":"build","b":"dev","zone":"resto","pose":"sit","at":[[830,175],[970,180]],"lines":[["새 영상 오늘 올라가요?","네, 저녁에 올려 둘게요."],["점심 메뉴 괜찮네요.","오늘 배식대에 따뜻한 국이 있어요."],["루프탑에서 커피도 마셔요.","좋아요, 이따가 파라솔 아래로 가요."]]},{"a":"plan","b":"marketing","zone":"roof","pose":"sit","cup":true,"at":[[160,645],[222,692]],"lines":[["여기 바람 좋네요.","파라솔 아래 앉으니 시원해요."],["사진 찍어서 올릴게요.","그럼 저도 한 장 받아도 돼요?"]]}]};
+  var CHAT = {"1F":[{"a":"bella","b":"research","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["커피 한 잔 하시면서 기다리실래요?","좋아요. 여기 앉으면 마음이 편해져요."],["새 책 표지는 마음에 드세요?","네, 이번엔 색이 참 따뜻해 보여요."],["이 라운지 참 좋네요.","창밖 보면서 이야기하기 딱이에요."]]},{"a":"marketing","b":"design","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["새 표지 색감 어때요?","이번엔 코랄이 훨씬 화사해 보여요."],["사진도 같이 찍을까요?","네, 소파에서 한 장 찍고 갈게요."],["커피 더 드릴까요?","한 잔만 더 주세요. 기분 좋네요."]]},{"a":"bella","b":"coach","zone":"apps","pose":"stand","at":[[1010,790],[1064,790]],"lines":[["4층 스포츠 라운지 파크골프 오늘도 여세요?","네, 오후에 한 판 하실래요?"],["퍼팅이 자꾸 짧게 가요.","공을 조금 오른쪽에 두고 치면 쭉 가요."]]}],"2F":[{"a":"bella","b":"research","zone":"bookk","pose":"stand","at":[[360,530],[450,530]],"lines":[["2층 서점이 훨씬 넓어졌어요.","표지가 한눈에 보여서 좋네요."],["새로 나온 책도 바로 올라와요?","네, 출간되면 서가에 바로 진열합니다."],["표지를 누르면 구매 링크가 열리나요?","네, 책마다 바로 구매 버튼이 있어요."]]},{"a":"dev","b":"build","zone":"apps4","pose":"stand","at":[[430,1004],[540,1004]],"lines":[["앱 체험존에 다섯 종 다 올라갔어요?","네, 무료 앱만 골라서 진열했어요."],["QR 스튜디오도 바로 열리나요?","네, 설치 없이 새 창에서 열립니다."],["보따리 코너도 같이 볼까요?","좋아요, 엽서 진열대가 예뻐요."]]},{"a":"design","b":"plan","zone":"atelier","pose":"stand","at":[[1430,1190],[1530,1190]],"lines":[["이 엽서 내 사진으로 만든 거예요.","색감이 정말 따뜻하네요."],["보따리 스튜디오에서 1분이면 돼요.","학생들한테도 알려 줘야겠어요."],["스티커도 같이 나오나요?","네, 카톡 이모티콘으로도 써요."]]}],"3F":[{"a":"bella","b":"plan","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["다음 강의안 목차 잡아 주실래요?","네, 세 개로 나눠서 초안 올렸어요."],["좋아요. 실습을 조금 늘려 주세요.","그럼 4대 6으로 다시 짜 볼게요."],["수강생이 바로 써먹게 해야 해요.","그럼 첫 시간에 하나씩 만들어 보게 하죠."]]},{"a":"dev","b":"research","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["이번 기능은 서버가 필요한가요?","아니요, 브라우저에서 다 돌아가요."],["그럼 설치 없이 바로 열리겠네요.","네, 링크만 누르면 열립니다."]]},{"a":"build","b":"design","zone":"vip","pose":"stand","at":[[900,500],[952,500]],"lines":[["강의 화면에 들어갈 그림 뽑았어요?","네, 네 장 준비했어요."],["글씨가 작지 않을까요?","한 번 더 키워서 다시 올릴게요."]]}],"4F":[{"a":"coach","b":"dev","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["좋아요, 그립 그대로! 한 번만 더 쳐 보세요.","이번엔 조금만 세게 칠게요."],["나이스 샷! 홀 바로 옆이에요.","이제 파크골프 재미 붙였어요."],["다음엔 3미터로 올려 볼까요?","그건 너무 어려워요, 코치님."]]},{"a":"coach","b":"research","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["처음 치시는 분은 이 채가 편해요.","가벼워요. 훨씬 잘 나가요."],["공은 조금 오른쪽에 두세요.","감이 잡혔어요. 한 번 더 해도 돼요?"],["굿! 이 속도면 라운드 나가도 되겠어요.","점심 드시고 한 판 하실래요?"]]},{"a":"build","b":"marketing","zone":"boxing","pose":"stand","at":[[520,700],[574,700]],"lines":[["탁구 한 게임 하실래요?","복싱 쉬고 있는데 좋아요!"],["공이 잘 안 넘어가네요.","라켓을 조금 세워서 쳐 보세요."]]},{"a":"plan","b":"design","zone":"stretch","pose":"stand","at":[[850,470],[912,470]],"lines":[["거울에 자세가 딱 보여서 좋네요.","매트가 푹신해서 편해요."],["운동 전에 5분만 스트레칭해요.","네, 짐볼로 허리부터 펴 볼게요."]]}],"5F":[{"a":"bella","b":"research","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["여기 커피 정말 향이 좋네요.","스카이 카페에서 무료로 타 드려요."],["창밖으로 바다가 보여요.","해 질 무렵이 제일 예뻐요."],["오늘 오후엔 뭐 하세요?","수업 준비하고, 새 영상 하나 만들 거예요."]]},{"a":"design","b":"plan","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["표지 시안 세 개 중에 뭐가 좋아요?","두 번째가 책이랑 제일 잘 어울려요."],["그럼 그걸로 정할까요?","네, 제가 원고 넘길게요."],["고생 많았어요. 커피 한 잔 해요.","고맙습니다. 오늘 진짜 필요했어요."]]},{"a":"build","b":"dev","zone":"resto","pose":"sit","at":[[830,175],[970,180]],"lines":[["새 영상 오늘 올라가요?","네, 저녁에 올려 둘게요."],["점심 메뉴 괜찮네요.","오늘 배식대에 따뜻한 국이 있어요."],["루프탑에서 커피도 마셔요.","좋아요, 이따가 파라솔 아래로 가요."]]},{"a":"plan","b":"marketing","zone":"roof","pose":"sit","cup":true,"at":[[160,645],[222,692]],"lines":[["여기 바람 좋네요.","파라솔 아래 앉으니 시원해요."],["사진 찍어서 올릴게요.","그럼 저도 한 장 받아도 돼요?"]]}]};
 
   var vigTimer = null, vigBusy = false;
   function byId(id){
@@ -6639,69 +6748,112 @@ var Room = (function(){
       desc:"정지철 작가의 단편소설집입니다. 72쪽 · 부크크에서 출간을 준비하고 있습니다." }
   ];
 
-  /* ── 2F · 공개 명함(index.html)에 열려 있는 공개 앱·스튜디오 5종만 ── */
+  /* ── 2F · 앱 체험존 — 실제 공개(HTTP 200) 앱 5종만 ── */
   var SHOP_APPS = [
-    { key:"studio", ico:"🎨", name:"보따리 아뜨리에 스튜디오", tag:"무료 스튜디오",
-      desc:"내 사진·스티커로 1분 카톡 엽서·이모티콘 만들기",
-      meta:"무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만", url:LINKS.studio },
-    { key:"qr", ico:"🔗", name:"단축 URL · QR 스튜디오", tag:"도구",
-      desc:"긴 주소를 짧게, QR 코드를 바로 만들기",
-      meta:"무료 · 가입 없음 · 기록은 내 폰에만", url:LINKS.qr },
-    { key:"color", ico:"🎨", name:"시니어 컬러링북", tag:"앱",
-      desc:"도안 100가지를 손끝으로 콕 찍어 칠하기",
-      meta:"무료 · 저장 가능 · 설치 없음", url:LINKS.color },
-    { key:"procure", ico:"📑", name:"공공조달관리사 모의고사", tag:"앱",
-      desc:"필기·실기 모의고사와 암기카드",
-      meta:"무료 · 법령 조문과 출제기준으로 새로 씀", url:LINKS.procure },
-    { key:"livefit", ico:"🚀", name:"라이브핏 AI", tag:"앱",
-      desc:"내 상품 한 편 정하고, 대본과 판매 기록까지",
-      meta:"무료 · 소상공인 첫 판매 준비", url:LINKS.livefit }
+    { key:"livefit", ico:"🚀", name:"라이브핏 AI", tag:"첫 판매 스튜디오", color:"#0F4A5C", tint:"#e4efef",
+      desc:"내 상품 한 편 정하고, 대본과 판매 기록까지 — 방송 스튜디오처럼 쓰는 첫 판매 준비 노트",
+      meta:"무료 · 설치·로그인 없음 · 소상공인 첫 판매 준비",
+      points:[
+        "상품 정보 다섯 칸이면 30초 판매 대본이 완성됩니다.",
+        "정보 → 대본 → 질문 → 촬영 → 기록, 다섯 단계로 이어집니다.",
+        "진행 상황과 판매 기록은 내 휴대폰에만 저장됩니다."
+      ],
+      url:LINKS.livefit },
+    { key:"color", ico:"🎨", name:"시니어 컬러링북", tag:"앱", color:"#c9522e", tint:"#fff0e2",
+      desc:"《마음을 채우는 컬러링북》·《할머니의 비밀 정원》 도안 100종을 손끝으로 콕 찍어 칠하는 무료 컬러링북",
+      meta:"무료 · 저장 가능 · 설치 없음",
+      points:[
+        "도안 100종 — 1권 50장 + 2권 50장을 큰 그림으로.",
+        "색연필·크레파스·수채화 붓, 부분 지우개, 스티커.",
+        "완성한 그림은 내 휴대폰에 저장합니다."
+      ],
+      url:LINKS.color },
+    { key:"procure", ico:"📑", name:"공공조달관리사 모의고사", tag:"학습 앱", color:"#173f5f", tint:"#e8f0f6",
+      desc:"법령 조문과 출제기준만으로 새로 쓴 공공조달관리사 학습 앱 — 이론 핵심정리·암기카드·필기·실기",
+      meta:"무료 · 순수창작 학습앱 · 설치 없음",
+      points:[
+        "필기 모의고사 3과목 80문항 · 실기(필답형) 24문항.",
+        "이론 핵심정리와 암기카드 60장.",
+        "풀이 기록으로 약한 단원을 확인합니다."
+      ],
+      url:LINKS.procure },
+    { key:"studio", ico:"☕", name:"카페 스튜디오", tag:"무료 스튜디오", color:"#3f5a34", tint:"#f6ecd9",
+      desc:"《세상에서 제일 예쁜 카페》 그림 위에 내 사진과 스티커로 카톡 엽서·연하장을 만드는 무료 스튜디오",
+      meta:"무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만",
+      points:[
+        "무료 체험 배경 4종과 빈 도화지로 바로 시작합니다.",
+        "스티커·문구를 얹어 나만의 카페 엽서와 연하장을 완성합니다.",
+        "저장 모양 3가지(기본 그림·예쁜 엽서·카톡 짤) · 사진은 폰 안에서만."
+      ],
+      url:LINKS.studio },
+    { key:"qr", ico:"🔗", name:"QR · 단축링크 스튜디오", tag:"도구", color:"#1F6E58", tint:"#e7f3ee",
+      desc:"긴 주소는 짧게, 연결은 3초 만에 — 단축 링크와 고해상도 QR 코드를 바로 만드는 도구",
+      meta:"무료 · 가입 없음 · 기록은 내 폰에만",
+      points:[
+        "1024px 고해상도 QR — 슬라이드·인쇄물에 또렷하게.",
+        "단축 링크와 바로가기 링크 4종을 한 화면에서.",
+        "만료일·비밀번호 설정, 성과 기록까지."
+      ],
+      url:LINKS.qr }
   ];
   var SHOP_SOON = "📚 《제미나이 왕초보 탈출기》 출간 예정 · 크라운출판사";
   var SHOP_NOTE = "이 층은 글로 안내합니다. 성우 음성 안내는 1층 로비부터 들으실 수 있어요.";
-  /* ── 2F 보따리 아뜨리에 — 마플샵 복스튜디오 굿즈 10종 (판매 승인 완료 · 판매중) ── */
+  /* ── 2F 보따리 아뜨리에 — 마플샵 복스튜디오 굿즈 10종 (판매 승인 완료 · 판매중) ──
+     · 2탄 5종(2026-12-21 등록) = 마플샵 판매중 · 1탄 5종 = 마플샵 + 레드버블 kiboklee 판매중
+     · art  : 실제 올린 디자인 원본(assets/goods/art-*.webp) — 3D 진열대·상세에 그대로 사용
+     · mock : 마플샵 상품 페이지의 실제 상품 사진(assets/goods/mock-*.webp) */
   var SHOP_MP_SHOP = LINKS.marpple;
   var SHOP_MP = [
-    { key:"mp-mug-slow", ico:"☕", design:"Slow Morning", kind:"화이트 머그컵",
+    { key:"mp-mug-slow", ico:"☕", round:"2탄", rb:false, design:"Slow Morning", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26241678", price:"17,500원",
+      art:"assets/goods/art-mp-mug-slow.webp", mock:"assets/goods/mock-mp-mug-slow.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26241678",
       desc:"햇살 드는 창가의 라떼 한 잔과 갓 구운 크루아상을 수채화로 담은 화이트 머그컵입니다. 마플샵이 주문을 받으면 제작·포장·배송까지 맡아서 보내 드립니다." },
-    { key:"mp-bag-flower", ico:"🌸", design:"들꽃 유리병과 린넨 보자기", kind:"크림 에코백",
+    { key:"mp-bag-flower", ico:"🌸", round:"2탄", rb:false, design:"들꽃 유리병과 린넨 보자기", kind:"크림 에코백",
       spec:"면 100% · 36×42.5cm · 상품 ID 26241700", price:"20,000원",
+      art:"assets/goods/art-mp-bag-flower.webp", mock:"assets/goods/mock-mp-bag-flower.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26241700",
       desc:"들꽃 유리병과 린넨 보자기를 잔잔한 수채화로 담은 베이직 크림 에코백입니다. 책과 노트, 장바구니를 넉넉히 담을 수 있는 데일리 에코백입니다." },
-    { key:"mp-mug-rain", ico:"🍵", design:"비 오는 오후의 찻잔", kind:"화이트 머그컵",
+    { key:"mp-mug-rain", ico:"🍵", round:"2탄", rb:false, design:"비 오는 오후의 찻잔", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26241726", price:"17,500원",
+      art:"assets/goods/art-mp-mug-rain.webp", mock:"assets/goods/mock-mp-mug-rain.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26241726",
       desc:"비 내리는 창가의 찻주전자와 찻잔을 수채화로 담은 화이트 머그컵입니다. 빗소리 들리는 오후, 따뜻한 차 한 모금으로 잠시 쉬어가 보세요." },
-    { key:"mp-post-goodday", ico:"💌", design:"좋은 하루 되세요", kind:"정사각 엽서 + 봉투 세트",
+    { key:"mp-post-goodday", ico:"💌", round:"2탄", rb:false, design:"좋은 하루 되세요", kind:"정사각 엽서 + 봉투 세트",
       spec:"13.5×13.5cm · 크래프트 봉투 · 상품 ID 26241750", price:"3,500원",
+      art:"assets/goods/art-mp-post-goodday.webp", mock:"assets/goods/mock-mp-post-goodday.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26241750",
       desc:"꽃 화환 한가운데 따뜻한 한 잔과 ‘좋은 하루 되세요’ 문구를 담은 정사각 엽서(13.5×13.5cm)와 크래프트 봉투 세트입니다." },
-    { key:"mp-sticker-cat", ico:"🐈", design:"잠시 쉬어가요", kind:"조각 스티커",
+    { key:"mp-sticker-cat", ico:"🐈", round:"2탄", rb:false, design:"잠시 쉬어가요", kind:"조각 스티커",
       spec:"79×79mm · 리무버블 · 상품 ID 26241774", price:"4,050원",
+      art:"assets/goods/art-mp-sticker-cat.webp", mock:"assets/goods/mock-mp-sticker-cat.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26241774",
       desc:"햇살 드는 창가, 쿠션에 엎드린 고양이와 펼쳐진 책을 담은 리무버블 조각 스티커입니다. 노트북·다이어리·폰케이스 어디든 자연스럽게 붙습니다." },
-    { key:"mp-mug", ico:"☕", design:"COFFEE & CATS", kind:"화이트 머그컵",
+    { key:"mp-mug", ico:"☕", round:"1탄", rb:true, design:"COFFEE & CATS", kind:"화이트 머그컵",
       spec:"350ml · 상품 ID 26239542", price:"17,500원",
+      art:"assets/goods/art-mp-mug.webp", mock:"assets/goods/mock-mp-mug.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26239542",
       desc:"고양이와 커피 향이 가득한 화이트 머그컵입니다. 마플샵이 주문을 받으면 제작·포장·배송까지 맡아서 보내 드립니다." },
-    { key:"mp-bag", ico:"👜", design:"NEVER GIVE UP", kind:"크림 에코백",
+    { key:"mp-bag", ico:"👜", round:"1탄", rb:true, design:"NEVER GIVE UP", kind:"크림 에코백",
       spec:"면 100% · 36×42.5cm · 상품 ID 26239585", price:"20,000원",
+      art:"assets/goods/art-mp-bag.webp", mock:"assets/goods/mock-mp-bag.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26239585",
-      desc:"Never Give Up 문구와 작은 하트를 담은 크림빛 에코백입니다. 가볍게 메기 좋은 면 100% 가방입니다." },
-    { key:"mp-sticker", ico:"✨", design:"오늘도 수고했어", kind:"조각 스티커",
+      desc:"Never Give Up 문구와 복싱 글러브 그림을 담은 크림빛 에코백입니다. 가볍게 메기 좋은 면 100% 가방입니다." },
+    { key:"mp-sticker", ico:"✨", round:"1탄", rb:true, design:"오늘도 수고했어", kind:"조각 스티커",
       spec:"79×101mm · 리무버블 · 상품 ID 26239620", price:"4,050원",
+      art:"assets/goods/art-mp-sticker.webp", mock:"assets/goods/mock-mp-sticker.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26239620",
-      desc:"도안을 하나씩 오려 붙이는 리무버블 조각 스티커입니다. 하루를 다정하게 어루만지는 한 장으로 만나 보세요." },
-    { key:"mp-post-happy", ico:"💌", design:"행복한 하루", kind:"정사각 엽서 + 봉투 세트",
+      desc:"데이지 한 송이와 ‘오늘도 수고했어’ 문구를 담은 리무버블 조각 스티커입니다. 하루를 다정하게 어루만지는 한 장으로 만나 보세요." },
+    { key:"mp-post-happy", ico:"💌", round:"1탄", rb:true, design:"행복한 하루", kind:"정사각 엽서 + 봉투 세트",
       spec:"13.5×13.5cm · 크래프트 봉투 · 상품 ID 26239636", price:"3,500원",
+      art:"assets/goods/art-mp-post-happy.webp", mock:"assets/goods/mock-mp-post-happy.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26239636",
       desc:"따뜻한 꽃다발 그림을 담은 정사각 엽서(13.5×13.5cm)와 크래프트 봉투 세트입니다. 짧은 안부를 적어 건네기 좋습니다." },
-    { key:"mp-post-snow", ico:"❄️", design:"A Snowy Night", kind:"빅엽서 + 봉투 세트",
+    { key:"mp-post-snow", ico:"❄️", round:"1탄", rb:true, design:"A Snowy Night", kind:"빅엽서 + 봉투 세트",
       spec:"11.5×17.5cm · 크래프트 봉투 · 상품 ID 26239657", price:"3,500원",
+      art:"assets/goods/art-mp-post-snow.webp", mock:"assets/goods/mock-mp-post-snow.webp",
       url:"https://marpple.shop/kr/bokstudio/products/26239657",
-      desc:"눈 내리는 마을과 따뜻한 불밋을 담은 A Snowy Night 빅엽서(11.5×17.5cm)와 크래프트 봉투 세트입니다." }
+      desc:"눈 내리는 마을과 따뜻한 불빛을 담은 A Snowy Night 빅엽서(11.5×17.5cm)와 크래프트 봉투 세트입니다." }
   ];
   function shopGoodByKey(k){
     for(var i=0;i<SHOP_MP.length;i++) if(SHOP_MP[i].key === k) return SHOP_MP[i];
@@ -6709,8 +6861,9 @@ var Room = (function(){
   }
   function shopGoodCard(g){
     return '<button class="shopGood" type="button" data-goods-open="'+g.key+'" aria-label="'+g.design+' 상세 보기">' +
-      '<span class="sgIco" aria-hidden="true">'+g.ico+'</span>' +
-      '<span class="sgTx"><b>'+g.design+'</b><span>'+g.kind+' · '+g.price+'</span></span>' +
+      '<span class="sgThumb"><img src="'+g.art+'" alt="" loading="lazy" decoding="async"></span>' +
+      '<span class="sgTx"><b>'+g.design+'</b><span>'+g.kind+' · '+g.price+'</span>' +
+      '<span class="sgRound">'+(g.round||"1탄")+(g.rb?' · 레드버블 + 마플샵':' · 마플샵 신규')+'</span></span>' +
       '<span class="mpTag sale">판매중</span><span class="sgArrow" aria-hidden="true">›</span></button>';
   }
 
@@ -6820,17 +6973,24 @@ var Room = (function(){
       floorNote(SHOP_NOTE) +
     '</div>';
   }
+  function shopAppByKey(k){
+    for(var i=0;i<SHOP_APPS.length;i++) if(SHOP_APPS[i].key === k) return SHOP_APPS[i];
+    return null;
+  }
   function tplShopApps(){
-    var apps = SHOP_APPS.map(function(a){
-      return '<div class="shopApp">' +
-        '<span class="saIco" aria-hidden="true">'+a.ico+'</span>' +
-        '<span class="saTx"><b>'+a.name+'<span class="saTag">'+a.tag+'</span></b>' +
-        '<span class="saDesc">'+a.desc+'</span><span class="saMeta">'+a.meta+'</span></span>' +
-        '<a class="btn gold saOpen" href="'+a.url+'" target="_blank" rel="noopener" aria-label="'+a.name+' 바로 열기 (새 창)">바로 열기 ↗</a>' +
+    var apps = SHOP_APPS.map(function(a, i){
+      var num = "①②③④⑤".charAt(i);
+      return '<div class="shopApp" style="--ac:'+a.color+';--at:'+a.tint+'">' +
+        '<button class="saMain" type="button" data-app-open="'+a.key+'" aria-label="'+a.name+' 자세히 보기">' +
+          '<span class="saIco" aria-hidden="true">'+a.ico+'</span>' +
+          '<span class="saTx"><b>'+num+' '+a.name+'<span class="saTag">'+a.tag+'</span></b>' +
+          '<span class="saDesc">'+a.desc+'</span><span class="saMeta">'+a.meta+'</span></span>' +
+        '</button>' +
+        '<a class="btn gold saOpen" href="'+a.url+'" target="_blank" rel="noopener" aria-label="'+a.name+' 앱 바로 열기 (새 창)">앱 바로 열기 ↗</a>' +
       '</div>';
     }).join("");
-    return '<div class="libSum"><span>🧪 공개 앱·스튜디오 5종</span><span>무료 · 설치 없음</span></div>' +
-      '<div class="blk"><h3>④ 앱 체험존</h3><p class="shopLead">공개 명함에 열려 있는 <b>무료 앱과 스튜디오 5종</b>입니다. 모두 설치·로그인 없이 브라우저에서 바로 열립니다. 아래 <b>바로 열기 ↗</b>를 누르면 새 창에서 열립니다.</p></div>' +
+    return '<div class="libSum"><span>📱 공개 앱 5종</span><span>무료 · 설치 없음</span><span>2F · 앱 체험존</span></div>' +
+      '<div class="blk"><h3>④ 앱 체험존</h3><p class="shopLead">지금 <b>실제로 열리는 무료 앱 5종</b>만 스마트폰·태블릿 목업으로 진열했습니다. 카드를 누르면 <b>앱 소개</b>가 열리고, <b>앱 바로 열기 ↗</b>를 누르면 새 창에서 앱이 열립니다. 모두 설치·로그인 없이 브라우저에서 바로 씁니다.</p></div>' +
       '<div class="shopApps">'+apps+'</div>' +
       '<div class="blk"><h3>🔗 함께 보기</h3><div class="btnRow">' +
         '<button class="btn gold" type="button" data-shopview="all">📚 책 목록 바로가기</button>' +
@@ -6839,54 +6999,83 @@ var Room = (function(){
       '</div>' +
       floorNote(SHOP_NOTE);
   }
+  function tplShopApp(key){
+    var a = shopAppByKey(key); if(!a) return tplShopApps();
+    return '<div class="shopDetail appDetail">' +
+      '<div class="sdTop">' +
+        '<span class="sdCover app" style="background:'+a.tint+'"><span class="sdAppIco" aria-hidden="true" style="color:'+a.color+'">'+a.ico+'</span></span>' +
+        '<div class="sdInfo">' +
+          '<span class="sbBadges"><span class="shopBadge app" style="color:'+a.color+';background:'+a.tint+';border:1px solid '+a.color+'55">📱 2F · 앱 체험존</span><span class="shopBadge sale">무료</span></span>' +
+          '<h3 class="sdTitle">'+a.name+'</h3>' +
+          '<p class="sdSub">'+a.desc+'</p>' +
+          '<p class="sdMeta">'+a.meta+'</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="blk"><h3>🚀 바로 체험하기</h3>' +
+        '<div class="shopBuys">' +
+          '<a class="shopBuy appOpen" style="background:linear-gradient(180deg,'+a.color+','+a.color+'cc)" href="'+a.url+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">'+a.ico+'</span><span class="sbn">'+a.name+' — 앱 바로 열기</span></span><span class="sbp">무료 <i aria-hidden="true">↗</i></span></a>' +
+        '</div>' +
+        '<p class="shopSoonNote" style="margin-top:8px">설치·로그인 없이 브라우저 새 창에서 열립니다. 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>' +
+      '</div>' +
+      '<div class="blk"><h3>이런 걸 할 수 있어요</h3><ul>' + a.points.map(function(pt){ return '<li>'+pt+'</li>'; }).join("") + '</ul></div>' +
+      '<div class="blk"><div class="btnRow">' +
+        '<button class="btn" type="button" data-go="apps4">← 앱 체험존 목록</button>' +
+        '<button class="btn" type="button" data-go="atelier">🎁 보따리 아뜨리에</button>' +
+      '</div></div>' +
+      floorNote(SHOP_NOTE) +
+    '</div>';
+  }
   function tplAtelier(){
-    var goods = SHOP_MP.map(shopGoodCard).join("");
-    return '<div class="libSum"><span>🎁 보따리 아뜨리에 스튜디오</span><span>✨ 무료 스튜디오</span><span>🛍️ 레드버블 굿즈 5종</span><span>🛍️ 마플샵 복스튜디오 10종</span></div>' +
-      '<div class="blk"><h3>보따리 아뜨리에 스튜디오</h3>' +
-        '<p class="shopLead">내 사진과 스티커로 <b>1분 만에 카톡 엽서·이모티콘</b>을 만드는 무료 스튜디오입니다.</p>' +
-        '<p>2층 서점 한쪽에 엽서·스티커 진열대와 스튜디오 작업대를 차려 두었습니다. 마음에 드는 사진 한 장으로 나만의 엽서를 만들어 보세요.</p>' +
-        '<ul><li>무료 체험 배경 4장과 빈 도화지</li><li>내 사진·스티커로 카톡 엽서·이모티콘 만들기</li><li>사진은 휴대폰 안에서만 처리됩니다</li></ul>' +
+    var g2 = SHOP_MP.filter(function(x){ return x.round === "2탄"; });
+    var g1 = SHOP_MP.filter(function(x){ return x.round === "1탄"; });
+    return '<div class="libSum"><span>🎁 보따리 아뜨리에</span><span>🛍️ 마플샵 복스튜디오 10종</span><span>🛍️ 레드버블 kiboklee 5종</span><span>📱 카페 스튜디오</span></div>' +
+      '<div class="blk"><h3>🎁 보따리 아뜨리에 굿즈 진열대</h3>' +
+        '<p class="shopLead">2층 진열대에 <b>실제로 올린 디자인 10종</b>을 상품 모양 그대로 진열했습니다. 상품을 누르면 실제 상품 사진·가격과 <b>구매하러 가기</b> 버튼이 열립니다.</p>' +
+        '<p class="tiny" style="margin:0;color:rgba(58,48,32,.7);line-height:1.6">마플샵 판매 승인이 끝나 <b>지금 바로 구매</b>할 수 있습니다. 1탄 5종은 레드버블 굿즈숍에서도 판매 중입니다.</p>' +
       '</div>' +
-      '<div class="blk">' +
-        '<a class="btn gold wide" href="'+LINKS.studio+'" target="_blank" rel="noopener">🎁 보따리 아뜨리에 스튜디오 바로 열기 ↗</a>' +
+      '<div class="blk"><h3>🆕 2탄 · 신규 5종 <span class="mpTag sale">마플샵 판매중</span></h3>' +
+        '<div class="shopGoods">'+g2.map(shopGoodCard).join("")+'</div>' +
       '</div>' +
-      '<div class="blk"><h3>🛍️ 보따리 아뜨리에 굿즈 매장 · 레드버블</h3>' +
-        '<p class="shopLead">스티커·머그컵·액자·굿즈 <b>디자인 5종</b>을 레드버블 굿즈 매장에서 판매 중입니다.</p>' +
-        '<a class="btn gold wide" href="'+LINKS.goods+'" target="_blank" rel="noopener">🛍️ 레드버블 굿즈 매장 바로 열기 ↗</a>' +
+      '<div class="blk"><h3>1탄 · 첫 5종 <span class="mpTag sale">마플샵 · 레드버블</span></h3>' +
+        '<div class="shopGoods">'+g1.map(shopGoodCard).join("")+'</div>' +
+        '<a class="btn mp wide" href="'+SHOP_MP_SHOP+'" target="_blank" rel="noopener">🛍️ 마플샵 복스튜디오 샵 열기 ↗</a>' +
+        '<a class="btn wide" href="'+LINKS.goods+'" target="_blank" rel="noopener" style="margin-top:7px">🎨 레드버블 kiboklee 굿즈숍 ↗</a>' +
       '</div>' +
-      '<div class="blk"><h3>🛍️ 마플샵 복스튜디오 <span class="mpTag sale">판매중</span></h3>' +
-        '<p class="shopLead">스티커·에코백·머그컵·엽서 <b>10종</b>을 마플샵 「복스튜디오」에 진열했습니다. 판매 승인이 끝나 <b>지금 바로 구매</b>할 수 있어요.</p>' +
-        '<div class="shopGoods">'+goods+'</div>' +
-        '<a class="btn mp wide" href="'+SHOP_MP_SHOP+'" target="_blank" rel="noopener">🛍️ 마플샵 복스튜디오 샵 열기 <span class="mpTag sale">판매중</span> ↗</a>' +
-        '<p class="shopSoonNote">마플샵 판매 승인이 완료되었습니다 — <b>지금 바로 구매!</b> 상품을 누르면 가격과 상품 페이지를 볼 수 있어요.</p>' +
+      '<div class="blk"><h3>☕ 보따리 아뜨리에 스튜디오 · 카페 스튜디오</h3>' +
+        '<p class="shopLead">《세상에서 제일 예쁜 카페》 그림 위에 내 사진과 스티커로 <b>1분 만에 카톡 엽서·연하장</b>을 만드는 무료 스튜디오입니다.</p>' +
+        '<ul><li>무료 체험 배경 4종과 빈 도화지</li><li>내 사진·스티커로 카톡 엽서·연하장 만들기</li><li>사진은 휴대폰 안에서만 처리됩니다</li></ul>' +
+        '<a class="btn gold wide" href="'+LINKS.studio+'" target="_blank" rel="noopener">☕ 카페 스튜디오 바로 열기 ↗</a>' +
       '</div>' +
       '<div class="blk"><h3>🔗 함께 보기</h3><div class="btnRow">' +
-        '<button class="btn" type="button" data-go="apps4">🧪 앱 진열대 보기</button>' +
+        '<button class="btn" type="button" data-go="apps4">🧪 앱 체험존 보기</button>' +
         '<button class="btn" type="button" data-shopview="all">📚 책 목록 바로가기</button>' +
       '</div></div>' +
       floorNote(SHOP_NOTE);
   }
   function tplShopGood(key){
     var g = shopGoodByKey(key); if(!g) return tplAtelier();
+    var roundTxt = (g.round || "1탄") + (g.rb ? " · 레드버블 + 마플샵" : " · 마플샵 신규");
     return '<div class="shopDetail goodsDetail">' +
       '<div class="sdTop">' +
-        '<span class="sdCover mp"><span class="sdGood" aria-hidden="true">'+g.ico+'</span></span>' +
+        '<span class="sdCover mp"><img class="sdProd" src="'+g.mock+'" alt="'+g.design+' 실제 상품 사진" decoding="async"></span>' +
         '<div class="sdInfo">' +
-          '<span class="shopBadge mp">🛍️ 마플샵 복스튜디오 · 판매중</span>' +
+          '<span class="sbBadges"><span class="shopBadge mp">🛍️ 마플샵 복스튜디오 · 판매중</span><span class="shopBadge sale">'+(g.round||"1탄")+'</span></span>' +
           '<h3 class="sdTitle">'+g.design+'</h3>' +
           '<p class="sdSub">'+g.kind+' · '+g.price+'</p>' +
           '<p class="sdMeta">'+g.spec+' · 마플샵 제작배송</p>' +
           '<p class="sdPrice">'+g.price+'</p>' +
         '</div>' +
       '</div>' +
-      '<p class="sdDesc">'+g.desc+'</p>' +
       '<div class="blk"><h3>🛒 구매하러 가기</h3>' +
         '<p class="shopSoonNote">마플샵 판매 승인이 완료되어 <b>지금 바로 구매</b>할 수 있습니다. 상품 페이지에서 옵션과 배송 안내를 확인하세요.</p>' +
         '<div class="shopBuys" style="margin-top:8px">' +
-          '<a class="shopBuy mp" href="'+SHOP_MP_SHOP+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">🛍️</span><span class="sbn">마플샵 복스튜디오 샵 열기<span class="shopTag">판매중</span></span></span><span class="sbp">바로 구매 <i aria-hidden="true">↗</i></span></a>' +
-          '<a class="shopBuy mpLine" href="'+g.url+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">📦</span><span class="sbn">이 상품 페이지에서 보기</span></span><span class="sbp">'+g.price+' <i aria-hidden="true">↗</i></span></a>' +
+          '<a class="shopBuy mp primary" href="'+g.url+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">🛒</span><span class="sbn">구매하러 가기 — 마플샵 이 상품<span class="shopTag">'+roundTxt+'</span></span></span><span class="sbp">'+g.price+' <i aria-hidden="true">↗</i></span></a>' +
+          (g.rb ? '<a class="shopBuy rb" href="'+LINKS.goods+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">🎨</span><span class="sbn">레드버블에서 보기 — 1탄 5종 굿즈숍</span></span><span class="sbp">kiboklee <i aria-hidden="true">↗</i></span></a>' : '') +
+          '<a class="shopBuy mpLine" href="'+SHOP_MP_SHOP+'" target="_blank" rel="noopener"><span class="sbl"><span class="sbi" aria-hidden="true">🛍️</span><span class="sbn">마플샵 복스튜디오 샵 전체 보기</span></span><span class="sbp">10종 <i aria-hidden="true">↗</i></span></a>' +
         '</div>' +
       '</div>' +
+      '<div class="sdArt"><span class="sdArtLbl">실제 등록한 디자인</span><img src="'+g.art+'" alt="'+g.design+' 디자인" decoding="async"></div>' +
+      '<p class="sdDesc">'+g.desc+'</p>' +
       '<div class="blk"><div class="btnRow">' +
         '<button class="btn" type="button" data-go="atelier">← 보따리 아뜨리에 굿즈</button>' +
         '<button class="btn" type="button" data-shopview="all">📋 책 전체 목록</button>' +
@@ -6900,6 +7089,9 @@ var Room = (function(){
     });
     Array.prototype.forEach.call(panelBody.querySelectorAll("[data-goods-open]"), function(b){
       b.addEventListener("click", function(){ shopShowGoods(b.getAttribute("data-goods-open")); });
+    });
+    Array.prototype.forEach.call(panelBody.querySelectorAll("[data-app-open]"), function(b){
+      b.addEventListener("click", function(){ shopShowApp(b.getAttribute("data-app-open")); });
     });
     Array.prototype.forEach.call(panelBody.querySelectorAll("[data-shopview]"), function(b){
       b.addEventListener("click", function(){ shopShowView(b.getAttribute("data-shopview")); });
@@ -6952,7 +7144,15 @@ var Room = (function(){
     shopPaint(tplShopGood(key));
     if(window.OfficeVoice) window.OfficeVoice.stop();
   }
-  window.OfficeShop = { openBook: shopShowBook, openZone: shopShowZone, openView: shopShowView, openGoods: shopShowGoods };
+  function shopShowApp(key){
+    var a = shopAppByKey(key); if(!a) return;
+    cancelStroll();
+    state.zone = "apps4"; highlight("apps4");
+    shopHead(a.ico, "2F · App Zone", a.name, a.tag + " · 무료 · 설치 없음");
+    shopPaint(tplShopApp(key));
+    if(window.OfficeVoice) window.OfficeVoice.stop();
+  }
+  window.OfficeShop = { openBook: shopShowBook, openZone: shopShowZone, openView: shopShowView, openGoods: shopShowGoods, openApp: shopShowApp };
 
   function tplLab(){
     return '<div class="blk"><h3>다섯 명이 함께 일하는 방</h3>' +
@@ -7532,9 +7732,10 @@ var Room = (function(){
     if(dragMoved < 6){
       /* 2F 서점 — 3D 표지·앱을 누르면 안내 패널에서 상세를 연다 */
       var under = document.elementFromPoint(e.clientX, e.clientY);
-      var hit = (under && under.closest) ? under.closest("[data-book],[data-open],[data-goods]") : null;
+      var hit = (under && under.closest) ? under.closest("[data-book],[data-open],[data-goods],[data-app]") : null;
       if(hit && floor === "2F" && window.OfficeShop){
         if(hit.hasAttribute("data-goods")) window.OfficeShop.openGoods(hit.getAttribute("data-goods"));
+        else if(hit.hasAttribute("data-app")) window.OfficeShop.openApp(hit.getAttribute("data-app"));
         else if(hit.hasAttribute("data-book")) window.OfficeShop.openBook(hit.getAttribute("data-book"));
         else window.OfficeShop.openZone(hit.getAttribute("data-open"));
         return;
