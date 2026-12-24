@@ -1399,6 +1399,26 @@ body.stageFull .backdrop{z-index:65}
   .panelFoot{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 }
 
+/* ── 첫 방문 1줄 안내 배너 (층 탭 바로 아래) ── */
+.guideBanner{
+  position:absolute;left:clamp(8px,1.4vw,16px);top:96px;z-index:11;
+  display:flex;align-items:center;gap:6px;max-width:calc(100% - 32px);
+  padding:8px 34px 8px 13px;border-radius:999px;
+  background:linear-gradient(160deg,#fffdf5 0%,#fff3d2 55%,#ffe6ae 100%);
+  border:1px solid rgba(184,145,63,.62);color:#4a3510;
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
+  white-space:nowrap;box-shadow:0 14px 28px -18px rgba(120,86,20,.8),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.guideBanner[hidden]{display:none}
+.guideBanner .gbTx{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.guideBanner .gbClose{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:50%;border:1px solid rgba(184,145,63,.5);
+  background:rgba(255,253,248,.94);color:#6b4f1e;font-size:11px;line-height:1;
+  cursor:pointer;display:grid;place-items:center;padding:0;
+}
+.guideBanner .gbClose:hover{background:#fff}
+
 /* ── 🎁 2027 달력 한시 무료 받기 (2F 버튼 + 방명록 팝업) ── */
 .giftFab{
   position:absolute;right:16px;top:16px;z-index:10;
@@ -1423,10 +1443,28 @@ body.stageFull .backdrop{z-index:65}
   .giftFab{right:10px;top:58px}
 }
 @media (max-width:640px){
-  .giftFab{right:8px;top:48px;padding:8px 12px;font-size:12.5px;gap:5px}
+  /* 폰에서는 왼쪽 아래(안내 버튼 위)로 — 3D 벽면 간판·책 표지를 가리지 않는다 */
+  .giftFab{left:8px;right:auto;top:auto;bottom:56px;padding:7px 12px;font-size:12px;gap:5px}
   .giftFab .gfIco{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.giftFab{animation:none}}
+
+/* ── 폰(≤640px): 첫 방문 안내 배너 · 작아진 말풍선·방문객 라벨 ── */
+@media (max-width:640px){
+  .guideBanner{
+    left:50%;right:auto;top:46px;transform:translateX(-50%);
+    width:max-content;max-width:calc(100% - 12px);
+    padding:7px 30px 7px 11px;font-size:11px;gap:4px;
+  }
+  .guideBanner .gbClose{width:22px;height:22px;font-size:10px;right:4px}
+  .zoomBadge{top:86px;left:auto;right:8px}
+  .actor.visitor .tag{font-size:8px;padding:1px 6px;bottom:-2px}
+  .actor .bub{max-width:136px;font-size:10px}
+  .actor.npc .bub{max-width:140px;font-size:10px}
+  .wk{font-size:7.5px;max-width:100px;padding:1px 4px 1px 3px}
+  .wk i{width:3.6px;height:3.6px}
+  .bub2.duoA,.bub2.duoB{font-size:10px;padding:5px 8px;max-width:168px}
+}
 
 .giftModal{
   position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;
@@ -1525,9 +1563,9 @@ body.stageFull .backdrop{z-index:65}
         <svg viewBox="0 0 24 24"><path d="M4 20V9.6L12 4l8 5.6V20"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg>
       </span>
       <span class="brandTxt">
-        <span class="kick">Silicon Valley · 3D Virtual Office</span>
-        <h1>실리콘밸리 AI 가상 오피스 <em>· 이기복</em></h1>
-        <span class="role">AI 교수·작가 · 3D 가상 오피스</span>
+        <span class="kick">Lee Gibok · 3D AI Bookshop</span>
+        <h1>이기복 작가(저자)의 3D 작은 AI 책방</h1>
+        <span class="role">AI 교수·작가 · 3D 작은 AI 책방</span>
       </span>
     </div>
     <span class="spacer"></span>
@@ -1555,6 +1593,10 @@ body.stageFull .backdrop{z-index:65}
         <button class="flBtn" type="button" data-floor="3F" aria-pressed="false" role="tab"><b>3F</b><span>AI 연구소</span></button>
         <button class="flBtn" type="button" data-floor="4F" aria-pressed="false" role="tab"><b>4F</b><span>스포츠</span></button>
         <button class="flBtn" type="button" data-floor="5F" aria-pressed="false" role="tab"><b>5F</b><span>카페·식당</span></button>
+      </div>
+      <div class="guideBanner" id="guideBanner" role="note">
+        <span class="gbTx" id="guideBannerTx">👇 이기복 저자가 직접 쓴 책·무료 앱·굿즈를 톡 눌러 보세요!</span>
+        <button class="gbClose" id="guideBannerClose" type="button" aria-label="안내 배너 닫기">✕</button>
       </div>
       <div class="world" id="world"></div>
       <div class="labels" id="labels"></div>
@@ -2341,12 +2383,12 @@ var Room = (function(){
         {id:"bookk", x:300, y:500, z:0, ico:"📚", name:"① 국내 서점 · 부크크"},
         {id:"amazon", x:1340, y:404, z:0, ico:"🌎", name:"② 아마존 KDP · 영문판"},
         {id:"soon", x:900, y:520, z:0, ico:"✍️", name:"③ 저자별 서가"},
-        {id:"apps4", x:430, y:890, z:0, ico:"📱", name:"④ 앱 체험존"},
+        {id:"apps4", x:430, y:1120, z:0, ico:"📱", name:"④ 앱 체험존"},
         {id:"atelier", x:1520, y:1180, z:0, ico:"🎁", name:"보따리 아뜨리에"}
       ],
-      place:{ bookk:{x:794,y:566}, amazon:{x:1250,y:400}, soon:{x:500,y:20}, apps4:{x:450,y:880}, atelier:{x:1520,y:1150} },
-      anchor:{ entry:{x:1560,y:1290}, bookk:{x:340,y:500}, amazon:{x:1250,y:470}, soon:{x:900,y:470}, apps4:{x:470,y:1020}, atelier:{x:1490,y:1190} },
-      route:{ nodes:[[330,440],[500,470],[900,470],[1480,470],[480,690],[880,760],[1300,760],[480,900],[950,900],[1480,1210],[1560,1290],[950,1130],[1305,1180]],
+      place:{ bookk:{x:720,y:640}, amazon:{x:1250,y:400}, soon:{x:500,y:20}, apps4:{x:450,y:1120}, atelier:{x:1520,y:1150} },
+      anchor:{ entry:{x:1560,y:1290}, bookk:{x:340,y:500}, amazon:{x:1250,y:470}, soon:{x:900,y:470}, apps4:{x:470,y:1210}, atelier:{x:1490,y:1190} },
+      route:{ nodes:[[330,440],[500,470],[900,470],[1480,470],[480,690],[880,760],[1300,760],[480,1130],[950,900],[1480,1210],[1560,1290],[950,1130],[1305,1180]],
               edges:[[0,1],[1,2],[2,3],[1,4],[2,5],[3,6],[4,5],[4,7],[5,6],[5,8],[6,12],[12,9],[7,8],[8,11],[8,9],[9,10],[11,10]],
               anode:{bookk:0,amazon:3,soon:2,apps4:7,atelier:9,entry:10}, entry:10 } },
     "3F":{ kick:"AI Research Lab · 3F",
@@ -3843,22 +3885,22 @@ var Room = (function(){
     g += '<rect x="0" y="0" width="'+D+'" height="9" fill="url(#gWOKF)"/><rect x="0" y="9" width="'+D+'" height="2.6" fill="#d9a441" opacity=".9"/>';
     g += '<rect x="10" y="12" width="'+(D-20)+'" height="274" rx="4" fill="url(#gWOKF)" stroke="#d9a441" stroke-width="1.8"/>';
     g += '<rect x="18" y="20" width="'+(D-36)+'" height="258" fill="#fffbf2"/>';
-    /* 이기복 단독 구역 명패 — 화사한 크림+화이트오크 판을 책처럼 35° 비스듬히 기울여 세운다 (아래 모서리가 앞으로) */
-    var pw = 300, ph = 158, pxc = pw/2;
-    var pin = '';
-    pin += '<rect x="0" y="0" width="'+pw+'" height="'+ph+'" rx="9" fill="#fffaf0" stroke="#d9a441" stroke-width="2.8"/>';
-    pin += '<rect x="5.5" y="5.5" width="'+(pw-11)+'" height="'+(ph-11)+'" rx="5" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="1"/>';
-    pin += '<text x="'+pxc+'" y="24" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8" font-weight="700" fill="#b07d1a" letter-spacing="2.6">AUTHOR · LEE GIBOK</text>';
-    pin += '<text x="'+pxc+'" y="60" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="34" font-weight="700" fill="#0f766e" letter-spacing="1">이기복</text>';
-    pin += '<text x="'+pxc+'" y="82" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14" font-weight="700" fill="#b06f14" letter-spacing="3">단독 구역</text>';
-    pin += '<path d="M'+(pxc-84)+' 94 H'+(pxc+84)+'" stroke="#d9a441" stroke-width="1.3"/>';
-    pin += '<text x="'+pxc+'" y="113" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12.4" font-weight="700" fill="#6b4a2e">국내 서점 · 부크크 10권</text>';
-    pin += '<text x="'+pxc+'" y="128" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.4" fill="#8a6a44">종이책 5권 · 전자책 5권</text>';
-    pin += '<text x="'+pxc+'" y="140" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="8.1" fill="#8a6a44">영문판 5권은 ② 아마존 KDP 구역에</text>';
-    pin += '<text x="'+pxc+'" y="151.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7.4" font-weight="700" fill="#96661a">표지를 누르면 구매 링크가 열려요</text>';
-    pin += '<rect x="0" y="0" width="'+pw+'" height="'+ph+'" rx="9" fill="url(#gBookSheen)" pointer-events="none"/>';
-    g += shopLeanBoard(1000, 42, pw, ph, 35, pin, {attr:'data-lean="plaque"'});
-
+    /* 이기복 단독 구역 · 대표 도서 쇼케이스 — 뒤쪽 빈 벽(45° 끝쪽)을 큼직한 표지 3권으로 채운다
+       · 공개·판매 중인 이기복 단독 출간 3권(컬러링북 1 · 할머니의 비밀 정원 · 눈 오는 날)만 진열 */
+    var hhx = 1000, hhw = 396, hhv = 44, hhh = 236, hhc = hhx + hhw/2;
+    g += '<rect x="'+hhx+'" y="'+hhv+'" width="'+hhw+'" height="'+hhh+'" rx="10" fill="#fff8ea" stroke="#d9a441" stroke-width="1.7"/>';
+    g += '<rect x="'+(hhx+7)+'" y="'+(hhv+7)+'" width="'+(hhw-14)+'" height="'+(hhh-14)+'" rx="6" fill="none" stroke="rgba(217,164,65,.5)" stroke-width="1"/>';
+    g += '<rect x="'+f(hhc-166)+'" y="'+(hhv+8)+'" width="332" height="24" rx="12" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.3"/>';
+    g += '<text x="'+f(hhc)+'" y="'+(hhv+25)+'" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.6" font-weight="700" fill="#fff8e8" letter-spacing="1">이기복 단독 구역 · 대표 도서</text>';
+    g += '<text x="'+f(hhc)+'" y="'+(hhv+48)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.6" font-weight="700" fill="#6b4a2e">국내 서점 · 부크크 10권 · 종이책 5권 · 전자책 5권</text>';
+    var heroKeys = ["coloring","garden","snow"], heroH = 106, heroGap = 10, heroBase = 252;
+    var heroSp = shopRowSpan(0, heroH, heroKeys, heroGap, "left");
+    var heroU = Math.round(hhx + (hhw - (heroSp.r - heroSp.l))/2 - heroSp.l);
+    g += '<rect x="'+(hhx+12)+'" y="'+heroBase+'" width="'+(hhw-24)+'" height="8" rx="2" fill="#d9b988"/>';
+    g += '<rect x="'+(hhx+12)+'" y="'+heroBase+'" width="'+(hhw-24)+'" height="2.2" rx="1" fill="#fff3da" opacity=".85"/>';
+    g += '<rect x="'+(hhx+12)+'" y="'+(heroBase+8)+'" width="'+(hhw-24)+'" height="2.4" fill="rgba(70,44,20,.22)"/>';
+    g += shopCoverRow(heroU, heroBase, heroH, heroKeys, heroGap, null, "left");
+    g += '<text x="'+f(hhc)+'" y="'+(hhv+hhh-7)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="#96661a">표지를 누르면 책 소개와 구매 링크가 바로 열려요</text>';
     /* ① 국내 서점 · 부크크 — 이기복 단독 5권 + 공동저서 2권(정종운) = 7권을 북스탠드에 35~45° 기울여 한 줄로
        ④ 앱 체험존 백보드에 가리지 않도록 벽 왼쪽(화면 위쪽) 구간 u 231~986 안에 세운다 */
     var h = 87, vBase = 246, gap = 10, gapMid = 12;
@@ -4187,8 +4229,8 @@ var Room = (function(){
   }
   /* 기울여 세운 스마트폰·태블릿 — 카운터에 세워 18~25° 살짝만 뒤로 기울인다(관람객 쪽으로 자연스럽게).
      뒷면 두께(베젤) · 뒤쪽 받침 스탠드(경사 지지대 2개) · 받침 크래들 · 벽면 드롭 그림자 · 바닥 접촉 그림자 포함 */
-  function shopTiltDevice(D0, idx, zC){
-    var x0 = D0.x, w = D0.w, h = D0.h, yB = 824, zB = zC + 0.4;
+  function shopTiltDevice(D0, idx, zC, yBase){
+    var x0 = D0.x, w = D0.w, h = D0.h, yB = (yBase === undefined ? 824 : yBase), zB = zC + 0.4;
     var deg = 19;
     if(idx === 0) deg = 19; else if(idx === 1) deg = 22; else if(idx === 2) deg = 20; else if(idx === 3) deg = 24; else deg = 18;   /* 18~25° 살짝만 기울임 */
     var th = deg*Math.PI/180, sn = Math.sin(th), cs = Math.cos(th);
@@ -4225,14 +4267,16 @@ var Room = (function(){
     o += I.box(x0-4, yB-2, zC, w+8, 13, 5.6, {t:"#f6d998", f:"url(#gBrassF)", s:"#a5843c"});
     return o;
   }
-  /* ④ 앱 체험존 — 백보드 + 카운터 위 스마트폰·태블릿 목업 5종 (공개 앱 5종만) */
+  /* ④ 앱 체험존 — 백보드 + 카운터 위 스마트폰·태블릿 목업 5종 (공개 앱 5종만)
+     · 사용자 피드백: 앞쪽 하늘색 바닥(선 그은 구역)으로 통째로 이동 → APPS_DY 만큼 +y(앞)로 */
+  var APPS_DY = 230;
   function shopApps(){
     var o = "";
-    var bx=180, bw=620, by=744, bd=14, bzt=340;      /* 백보드 x 180..800, 높이 340 */
-    var cX=160, cW=660, cY=770, cD=56, cH=56;        /* 카운터 */
-    rugAt(150, 700, 690, 470, "#d9eef0", "rgba(60,130,140,.30)");
+    var bx=180, bw=620, by=744+APPS_DY, bd=14, bzt=340;      /* 백보드 x 180..800, 높이 340 */
+    var cX=160, cW=660, cY=770+APPS_DY, cD=56, cH=56;        /* 카운터 */
+    rugAt(150, 690+APPS_DY, 690, 430, "#d9eef0", "rgba(60,130,140,.30)");
     /* 백보드 · 기둥 */
-    o += footShadow(176, 738, 628, 18, .14);
+    o += footShadow(176, 738+APPS_DY, 628, 18, .14);
     o += I.box(bx, by, 0, 14, 12, bzt, {t:"url(#gWOKT)", f:"url(#gWOKF)", s:"url(#gWOKS)"});
     o += I.box(bx+bw-14, by, 0, 14, 12, bzt, {t:"url(#gWOKT)", f:"url(#gWOKF)", s:"url(#gWOKS)"});
     o += I.box(bx, by, 46, bw, bd, bzt-46, {t:"#fffaf0", f:"url(#gWOKF)", s:"url(#gWOKS)"});
@@ -4261,7 +4305,7 @@ var Room = (function(){
     for(var i=0;i<dev.length;i++){
       var D0 = dev[i], dcx = D0.x + D0.w/2;
       o += '<g data-app="'+D0.app+'" style="cursor:pointer"><title>'+D0.nm+' — 앱 소개 보기</title>';
-      o += shopTiltDevice(D0, i, 62);
+      o += shopTiltDevice(D0, i, 62, 824 + APPS_DY);
       o += '</g>';
       /* 카운터 앞 이름표 — 앱 이름 + 열어보기 */
       var pw = (D0.w > 100 ? 104 : 78), px = dcx - pw/2, py = cY + cD + 0.3;
@@ -4272,9 +4316,19 @@ var Room = (function(){
       o += '</g>';
     }
     /* 체험 마루의 콩 주머니 의자 2개 */
-    o += beanChair(246, 922, 0, "#57b98a") + beanChair(336, 946, 0, "#5aa9e6");
+    o += beanChair(246, 922+APPS_DY, 0, "#57b98a") + beanChair(336, 946+APPS_DY, 0, "#5aa9e6");
+    /* 앞쪽 입간판 — "무료 앱 5종 · 눌러서 바로 체험" (앞쪽 빈 마루를 채우고 한눈에 알아보게) */
+    var ax=686, ay=1254;
+    o += '<g data-open="apps4" style="cursor:pointer"><title>④ 앱 체험존 — 무료 앱 5종</title>';
+    o += I.shadow(ax-2, ay-2, 76, 56, .16);
+    o += I.box(ax+10, ay+6, 0, 4, 4, 32, "oak") + I.box(ax+58, ay+6, 0, 4, 4, 32, "oak");
+    o += I.box(ax, ay, 32, 72, 5, 54, {t:"#eefaf6", f:"#d9f2ea", s:"#b7ddd0"});
+    o += I.faceText(ax+2, ay+5.5, 79, 68, 14, "무료 앱 5종", 8.6, "#0f766e", "Noto Serif KR, serif", .2, "middle");
+    o += I.faceText(ax+2, ay+5.5, 63, 68, 12, "눌러서 바로 체험 ↗", 5.4, "#2e7d74", "Noto Sans KR, sans-serif", .1, "middle");
+    o += I.faceText(ax+2, ay+5.5, 48, 68, 10, "설치·로그인 없이", 4.8, "#6b8a82", "Noto Sans KR, sans-serif", .1, "middle");
+    o += '</g>';
     add(1340, o);
-    lightPool(490, 810, 190, .32);
+    lightPool(490, 810+APPS_DY, 190, .32);
   }
   /* ══ 2F 독서 라운지 — 벨벳 로즈 3인 소파 + 원형 대리석 티테이블 + 러그 + 플로어 램프 ══
      책장(뒤벽 ②③) 앞 가운데 광장, 동선(2F route)과 앱 체험존·보따리 아뜨리에를 가리지 않는 자리 */
@@ -4826,10 +4880,10 @@ var Room = (function(){
     flat += zoneTint(20,20,470,540,"#f9e6c2",.62);
     flat += zoneTint(20,20,1010,300,"#ece4fa",.66);
     flat += zoneTint(1040,20,730,470,"#d3e1f7",.66);
-    flat += zoneTint(120,720,740,590,"#cfeae2",.66);
+    flat += zoneTint(120,900,740,460,"#cfeae2",.66);
     flat += zoneTint(1314,860,474,368,"#f9d5e1",.68);
     flat += zoneTint(966,476,362,274,"#d2f0ea",.64);
-    flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,720,740,590) + zoneFloor(1314,860,474,368) + zoneFloor(966,476,362,274);
+    flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,900,740,460) + zoneFloor(1314,860,474,368) + zoneFloor(966,476,362,274);
     shopLedge(); shopBookk(); shopAmazon(); shopApps(); shopAtelier(); lounge2F(); liftLobby("2F", W-170, D-114);
     var col2 = "";
     var pend2 = function(s){ return '<g pointer-events="none">' + s + '</g>'; };   /* 2F 펜던트 빛무리가 클릭을 가로채지 않게 */
@@ -6289,7 +6343,7 @@ var Room = (function(){
     { id:"guest-read", name:"독자", floor:"2F", x:1129, y:573, pose:"sitread", flip:false,
       look:{ skin:"#f6d3b0", hair:"#3b2a24", hairStyle:"long", top:"#f0a93b", inner:"#fffaf4",
              bottom:"#3f4a5a", shoe:"#6b4a2e", style:"cardigan", blush:true } },
-    { id:"guest-touch", name:"체험객", floor:"2F", x:392, y:978, pose:"touch", flip:false,
+    { id:"guest-touch", name:"체험객", floor:"2F", x:392, y:1130, pose:"touch", flip:false,
       look:{ skin:"#f2c9a4", hair:"#2b2320", hairStyle:"short", top:"#2f8f86", inner:"#fffdf8",
              bottom:"#3b4a5a", shoe:"#3a3230", style:"hoodie", glasses:true } },
     { id:"guest-shelf", name:"독자", floor:"2F", x:960, y:420, pose:"touch", flip:false,
@@ -6673,6 +6727,9 @@ var Room = (function(){
     var barH = 26;
     var fb = $("floorBar");
     if(fb && fb.offsetHeight){ barH = fb.offsetTop + fb.offsetHeight + 6; }
+    /* 첫 방문 안내 배너가 떠 있으면 말풍선은 그 아래로 */
+    var gb2 = $("guideBanner");
+    if(gb2 && !gb2.hidden && gb2.offsetHeight){ barH = Math.max(barH, gb2.offsetTop + gb2.offsetHeight + 6); }
     for(var i=0;i<actors.length;i++){
       var a = actors[i];
       if(!a.wk || a.kind !== "npc" || !a.works || !show || a.floor !== floor){
@@ -6689,7 +6746,7 @@ var Room = (function(){
     /* 화면 앞쪽(아래) 직원부터 놓고, 겹치면 위로 한 칸씩 올린다.
        사람이 많을 때는 한 번에 4개만 보이고 11초마다 돌아가며 바뀐다. */
     list.sort(function(p,q){ return q.y - p.y; });
-    var maxChip = isPhone() ? 2 : (isMobile() ? 3 : 3);
+    var maxChip = isPhone() ? 1 : (isMobile() ? 3 : 3);
     if(list.length > maxChip){
       var off = (window.__wkTurn || 0) % list.length;
       list = list.slice(off).concat(list.slice(0, off)).slice(0, maxChip);
@@ -6876,7 +6933,7 @@ var Room = (function(){
 
   /* ── 소파 커피 대화 · 파크골프 · 관전 대화 (층마다 다르게) ───────
      같은 장면만 반복하지 않도록 15~25초마다 다른 장면을 골라 세운다. */
-  var CHAT = {"1F":[{"a":"bella","b":"research","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["커피 한 잔 하시면서 기다리실래요?","좋아요. 여기 앉으면 마음이 편해져요."],["새 책 표지는 마음에 드세요?","네, 이번엔 색이 참 따뜻해 보여요."],["이 라운지 참 좋네요.","창밖 보면서 이야기하기 딱이에요."]]},{"a":"marketing","b":"design","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["새 표지 색감 어때요?","이번엔 코랄이 훨씬 화사해 보여요."],["사진도 같이 찍을까요?","네, 소파에서 한 장 찍고 갈게요."],["커피 더 드릴까요?","한 잔만 더 주세요. 기분 좋네요."]]},{"a":"bella","b":"coach","zone":"apps","pose":"stand","at":[[1010,790],[1064,790]],"lines":[["4층 스포츠 라운지 파크골프 오늘도 여세요?","네, 오후에 한 판 하실래요?"],["퍼팅이 자꾸 짧게 가요.","공을 조금 오른쪽에 두고 치면 쭉 가요."]]}],"2F":[{"a":"bella","b":"research","zone":"bookk","pose":"stand","at":[[360,530],[450,530]],"lines":[["2층 서점이 훨씬 넓어졌어요.","표지가 한눈에 보여서 좋네요."],["새로 나온 책도 바로 올라와요?","네, 출간되면 서가에 바로 진열합니다."],["표지를 누르면 구매 링크가 열리나요?","네, 책마다 바로 구매 버튼이 있어요."]]},{"a":"dev","b":"build","zone":"apps4","pose":"stand","at":[[430,1004],[540,1004]],"lines":[["앱 체험존에 다섯 종 다 올라갔어요?","네, 무료 앱만 골라서 진열했어요."],["QR 스튜디오도 바로 열리나요?","네, 설치 없이 새 창에서 열립니다."],["보따리 코너도 같이 볼까요?","좋아요, 엽서 진열대가 예뻐요."]]},{"a":"design","b":"plan","zone":"atelier","pose":"stand","at":[[1430,1190],[1530,1190]],"lines":[["이 엽서 내 사진으로 만든 거예요.","색감이 정말 따뜻하네요."],["보따리 스튜디오에서 1분이면 돼요.","학생들한테도 알려 줘야겠어요."],["스티커도 같이 나오나요?","네, 카톡 이모티콘으로도 써요."]]}],"3F":[{"a":"bella","b":"plan","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["다음 강의안 목차 잡아 주실래요?","네, 세 개로 나눠서 초안 올렸어요."],["좋아요. 실습을 조금 늘려 주세요.","그럼 4대 6으로 다시 짜 볼게요."],["수강생이 바로 써먹게 해야 해요.","그럼 첫 시간에 하나씩 만들어 보게 하죠."]]},{"a":"dev","b":"research","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["이번 기능은 서버가 필요한가요?","아니요, 브라우저에서 다 돌아가요."],["그럼 설치 없이 바로 열리겠네요.","네, 링크만 누르면 열립니다."]]},{"a":"build","b":"design","zone":"vip","pose":"stand","at":[[900,500],[952,500]],"lines":[["강의 화면에 들어갈 그림 뽑았어요?","네, 네 장 준비했어요."],["글씨가 작지 않을까요?","한 번 더 키워서 다시 올릴게요."]]}],"4F":[{"a":"coach","b":"dev","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["좋아요, 그립 그대로! 한 번만 더 쳐 보세요.","이번엔 조금만 세게 칠게요."],["나이스 샷! 홀 바로 옆이에요.","이제 파크골프 재미 붙였어요."],["다음엔 3미터로 올려 볼까요?","그건 너무 어려워요, 코치님."]]},{"a":"coach","b":"research","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["처음 치시는 분은 이 채가 편해요.","가벼워요. 훨씬 잘 나가요."],["공은 조금 오른쪽에 두세요.","감이 잡혔어요. 한 번 더 해도 돼요?"],["굿! 이 속도면 라운드 나가도 되겠어요.","점심 드시고 한 판 하실래요?"]]},{"a":"build","b":"marketing","zone":"boxing","pose":"stand","at":[[520,700],[574,700]],"lines":[["탁구 한 게임 하실래요?","복싱 쉬고 있는데 좋아요!"],["공이 잘 안 넘어가네요.","라켓을 조금 세워서 쳐 보세요."]]},{"a":"plan","b":"design","zone":"stretch","pose":"stand","at":[[850,470],[912,470]],"lines":[["거울에 자세가 딱 보여서 좋네요.","매트가 푹신해서 편해요."],["운동 전에 5분만 스트레칭해요.","네, 짐볼로 허리부터 펴 볼게요."]]}],"5F":[{"a":"bella","b":"research","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["여기 커피 정말 향이 좋네요.","스카이 카페에서 무료로 타 드려요."],["창밖으로 바다가 보여요.","해 질 무렵이 제일 예뻐요."],["오늘 오후엔 뭐 하세요?","수업 준비하고, 새 영상 하나 만들 거예요."]]},{"a":"design","b":"plan","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["표지 시안 세 개 중에 뭐가 좋아요?","두 번째가 책이랑 제일 잘 어울려요."],["그럼 그걸로 정할까요?","네, 제가 원고 넘길게요."],["고생 많았어요. 커피 한 잔 해요.","고맙습니다. 오늘 진짜 필요했어요."]]},{"a":"build","b":"dev","zone":"resto","pose":"sit","at":[[830,175],[970,180]],"lines":[["새 영상 오늘 올라가요?","네, 저녁에 올려 둘게요."],["점심 메뉴 괜찮네요.","오늘 배식대에 따뜻한 국이 있어요."],["루프탑에서 커피도 마셔요.","좋아요, 이따가 파라솔 아래로 가요."]]},{"a":"plan","b":"marketing","zone":"roof","pose":"sit","cup":true,"at":[[160,645],[222,692]],"lines":[["여기 바람 좋네요.","파라솔 아래 앉으니 시원해요."],["사진 찍어서 올릴게요.","그럼 저도 한 장 받아도 돼요?"]]}]};
+  var CHAT = {"1F":[{"a":"bella","b":"research","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["커피 한 잔 하시면서 기다리실래요?","좋아요. 여기 앉으면 마음이 편해져요."],["새 책 표지는 마음에 드세요?","네, 이번엔 색이 참 따뜻해 보여요."],["이 라운지 참 좋네요.","창밖 보면서 이야기하기 딱이에요."]]},{"a":"marketing","b":"design","zone":"lounge","pose":"sit","cup":true,"at":[[578,788],[672,788]],"lines":[["새 표지 색감 어때요?","이번엔 코랄이 훨씬 화사해 보여요."],["사진도 같이 찍을까요?","네, 소파에서 한 장 찍고 갈게요."],["커피 더 드릴까요?","한 잔만 더 주세요. 기분 좋네요."]]},{"a":"bella","b":"coach","zone":"apps","pose":"stand","at":[[1010,790],[1064,790]],"lines":[["4층 스포츠 라운지 파크골프 오늘도 여세요?","네, 오후에 한 판 하실래요?"],["퍼팅이 자꾸 짧게 가요.","공을 조금 오른쪽에 두고 치면 쭉 가요."]]}],"2F":[{"a":"bella","b":"research","zone":"bookk","pose":"stand","at":[[360,530],[450,530]],"lines":[["2층 서점이 훨씬 넓어졌어요.","표지가 한눈에 보여서 좋네요."],["새로 나온 책도 바로 올라와요?","네, 출간되면 서가에 바로 진열합니다."],["표지를 누르면 구매 링크가 열리나요?","네, 책마다 바로 구매 버튼이 있어요."]]},{"a":"dev","b":"build","zone":"apps4","pose":"stand","at":[[430,1180],[540,1180]],"lines":[["앱 체험존에 다섯 종 다 올라갔어요?","네, 무료 앱만 골라서 진열했어요."],["QR 스튜디오도 바로 열리나요?","네, 설치 없이 새 창에서 열립니다."],["보따리 코너도 같이 볼까요?","좋아요, 엽서 진열대가 예뻐요."]]},{"a":"design","b":"plan","zone":"atelier","pose":"stand","at":[[1430,1190],[1530,1190]],"lines":[["이 엽서 내 사진으로 만든 거예요.","색감이 정말 따뜻하네요."],["보따리 스튜디오에서 1분이면 돼요.","학생들한테도 알려 줘야겠어요."],["스티커도 같이 나오나요?","네, 카톡 이모티콘으로도 써요."]]}],"3F":[{"a":"bella","b":"plan","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["다음 강의안 목차 잡아 주실래요?","네, 세 개로 나눠서 초안 올렸어요."],["좋아요. 실습을 조금 늘려 주세요.","그럼 4대 6으로 다시 짜 볼게요."],["수강생이 바로 써먹게 해야 해요.","그럼 첫 시간에 하나씩 만들어 보게 하죠."]]},{"a":"dev","b":"research","zone":"lab","pose":"stand","at":[[410,480],[466,480]],"lines":[["이번 기능은 서버가 필요한가요?","아니요, 브라우저에서 다 돌아가요."],["그럼 설치 없이 바로 열리겠네요.","네, 링크만 누르면 열립니다."]]},{"a":"build","b":"design","zone":"vip","pose":"stand","at":[[900,500],[952,500]],"lines":[["강의 화면에 들어갈 그림 뽑았어요?","네, 네 장 준비했어요."],["글씨가 작지 않을까요?","한 번 더 키워서 다시 올릴게요."]]}],"4F":[{"a":"coach","b":"dev","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["좋아요, 그립 그대로! 한 번만 더 쳐 보세요.","이번엔 조금만 세게 칠게요."],["나이스 샷! 홀 바로 옆이에요.","이제 파크골프 재미 붙였어요."],["다음엔 3미터로 올려 볼까요?","그건 너무 어려워요, 코치님."]]},{"a":"coach","b":"research","zone":"golf","pose":"putt","at":[[824,742],[884,742]],"lines":[["처음 치시는 분은 이 채가 편해요.","가벼워요. 훨씬 잘 나가요."],["공은 조금 오른쪽에 두세요.","감이 잡혔어요. 한 번 더 해도 돼요?"],["굿! 이 속도면 라운드 나가도 되겠어요.","점심 드시고 한 판 하실래요?"]]},{"a":"build","b":"marketing","zone":"boxing","pose":"stand","at":[[520,700],[574,700]],"lines":[["탁구 한 게임 하실래요?","복싱 쉬고 있는데 좋아요!"],["공이 잘 안 넘어가네요.","라켓을 조금 세워서 쳐 보세요."]]},{"a":"plan","b":"design","zone":"stretch","pose":"stand","at":[[850,470],[912,470]],"lines":[["거울에 자세가 딱 보여서 좋네요.","매트가 푹신해서 편해요."],["운동 전에 5분만 스트레칭해요.","네, 짐볼로 허리부터 펴 볼게요."]]}],"5F":[{"a":"bella","b":"research","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["여기 커피 정말 향이 좋네요.","스카이 카페에서 무료로 타 드려요."],["창밖으로 바다가 보여요.","해 질 무렵이 제일 예뻐요."],["오늘 오후엔 뭐 하세요?","수업 준비하고, 새 영상 하나 만들 거예요."]]},{"a":"design","b":"plan","zone":"cafe","pose":"sit","cup":true,"at":[[240,206],[302,252]],"lines":[["표지 시안 세 개 중에 뭐가 좋아요?","두 번째가 책이랑 제일 잘 어울려요."],["그럼 그걸로 정할까요?","네, 제가 원고 넘길게요."],["고생 많았어요. 커피 한 잔 해요.","고맙습니다. 오늘 진짜 필요했어요."]]},{"a":"build","b":"dev","zone":"resto","pose":"sit","at":[[830,175],[970,180]],"lines":[["새 영상 오늘 올라가요?","네, 저녁에 올려 둘게요."],["점심 메뉴 괜찮네요.","오늘 배식대에 따뜻한 국이 있어요."],["루프탑에서 커피도 마셔요.","좋아요, 이따가 파라솔 아래로 가요."]]},{"a":"plan","b":"marketing","zone":"roof","pose":"sit","cup":true,"at":[[160,645],[222,692]],"lines":[["여기 바람 좋네요.","파라솔 아래 앉으니 시원해요."],["사진 찍어서 올릴게요.","그럼 저도 한 장 받아도 돼요?"]]}]};
 
   var vigTimer = null, vigBusy = false;
   function byId(id){
@@ -8313,6 +8370,9 @@ var Room = (function(){
     /* 🎁 2027 달력 한시 무료 받기 버튼은 2층(이기복 서점)에서만 보인다 */
     var gift = document.getElementById("giftFab");
     if(gift) gift.hidden = (floor !== "2F");
+    /* 첫 방문 1줄 안내 배너 — 2층에서 보여 주고, 닫기를 누르면 다시 띄우지 않는다 */
+    var gb = document.getElementById("guideBanner");
+    if(gb) gb.hidden = (floor !== "2F") || gb.getAttribute("data-closed") === "1";
   }
 
   var floorToken = 0;
@@ -8415,7 +8475,7 @@ var Room = (function(){
   /* ── 카메라 조작 ───────────────────────────── */
   var pointers = {}, dragging = false, dragMoved = 0, lastPt = null, pinch = null,
       dragStart = null, didPan = false, pointerKind = "mouse";
-  function uiHit(t){ return !!(t && t.closest && t.closest(".lbl,.hudCtl,.chipsRail,.floorBar,.stageInfo,.giftFab")); }
+  function uiHit(t){ return !!(t && t.closest && t.closest(".lbl,.hudCtl,.chipsRail,.floorBar,.stageInfo,.giftFab,.guideBanner")); }
   function beginPinch(){
     var ids = Object.keys(pointers); if(ids.length < 2){ pinch = null; return; }
     var a = pointers[ids[0]], b = pointers[ids[1]];
@@ -9281,6 +9341,21 @@ var Room = (function(){
       });
   });
 })();
+
+/* ── 첫 방문 1줄 안내 배너 닫기 ─────────────────────────── */
+(function(){
+  var gb = document.getElementById("guideBanner");
+  var gbClose = document.getElementById("guideBannerClose");
+  if(!gb || !gbClose) return;
+  try{ if(localStorage.getItem("office.guideBanner") === "off"){ gb.setAttribute("data-closed", "1"); gb.hidden = true; } }catch(e){}
+  gbClose.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    gb.setAttribute("data-closed", "1");
+    gb.hidden = true;
+    try{ localStorage.setItem("office.guideBanner", "off"); }catch(err){}
+  });
+})();
+
 </script>
 
 </body>
