@@ -1491,6 +1491,8 @@ body.stageFull .backdrop{z-index:65}
 .giftDoneIco{font-size:42px;line-height:1}
 .giftDoneMsg{margin:9px 0 0;font-size:13.5px;line-height:1.65;color:var(--dim);word-break:keep-all}
 .giftDoneMsg b{color:var(--ink)}
+.giftDoneGuide{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #ecd28a;font-size:13px;line-height:1.6;font-weight:700;color:#4a3510;word-break:keep-all}
+.giftDoneGuide b{color:#2a1d05}
 .giftDoneBtns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .giftBtn{
   display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:12px 14px;
@@ -1499,8 +1501,8 @@ body.stageFull .backdrop{z-index:65}
 }
 .giftBtn:active{transform:scale(.985)}
 .giftBtn.pdf{background:linear-gradient(160deg,#ffe9a8 0%,#f3c65e 50%,#dfa63c 100%);color:#33220a;border:1px solid rgba(150,100,18,.7)}
-.giftBtn.room{background:linear-gradient(160deg,#3a2a12,#241708);color:#fff7e2;border:1px solid #241708}
-.giftBtn.dm{background:linear-gradient(160deg,#ffe13a,#f7c900);color:#3a2c00;border:1px solid #e0b400}
+.giftBtn.room{background:linear-gradient(160deg,#3a2a12,#241708);color:#fff7e2;border:2px solid #f3c65e;box-shadow:0 0 0 3px rgba(243,198,94,.28),0 12px 24px -14px rgba(30,20,10,.8)}
+.giftBtn.dm{align-self:center;min-height:40px;padding:8px 16px;margin-top:6px;border-radius:999px;background:rgba(255,253,248,.9);color:var(--ink-2);border:1px solid var(--line);box-shadow:none;font-size:12.5px;font-weight:700}
 .giftAgain{
   margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,248,.9);
   font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
@@ -1717,10 +1719,11 @@ body.stageFull .backdrop{z-index:65}
       <div class="giftDoneIco" aria-hidden="true">🎉</div>
       <h2 id="giftDoneTitle">신청 완료!</h2>
       <p class="giftDoneMsg" id="giftDoneMsg">아래 버튼으로 2027 달력 PDF를 바로 받아 가세요.</p>
+      <p class="giftDoneGuide" id="giftDoneGuide">💡 최신 AI 소식과 무료 자료를 함께 나누고 싶으신 분들은 아래 <b>오픈채팅방(단골방)</b>을 눌러 편하게 들어오세요!</p>
       <div class="giftDoneBtns">
         <a class="giftBtn pdf" id="giftPdfBtn" href="assets/2027-calendar-free.pdf" download="2027년_오후3시_작은책방_무료달력_이기복.pdf">📅 2027년 무료 달력 PDF 바로 받기</a>
-        <a class="giftBtn room" id="giftRoomBtn" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">💬 AI 실전·수익화 단골방 들어가기</a>
-        <a class="giftBtn dm" id="giftDmBtn" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 1:1 문의하기</a>
+        <a class="giftBtn room" id="giftRoomBtn" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">💬 AI 소식·무료 자료 단골방(오픈채팅) 들어가기</a>
+        <a class="giftBtn dm" id="giftDmBtn" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">💬 강의·협업 1:1 문의</a>
       </div>
       <button class="giftAgain" id="giftAgain" type="button">닫기</button>
     </div>
@@ -9151,7 +9154,7 @@ var Room = (function(){
    · 2층(이기복 서점)에서만 보이는 [🎁 2027 달력 한시 무료 받기] 버튼을 눌렀을 때만 열린다(입장은 아무것도 막지 않는다).
    · 이름·이메일·개인정보 수집·이용 동의는 구글 폼 '2027 달력 무료 신청 · 방명록'
      (leki975988@gmail.com) 응답으로 실제 저장된다 — formResponse 자동 POST
-   · 제출 직후: ① 2027년 무료 달력 PDF 바로 받기 ② AI 실전·수익화 단골방 ③ 1:1 문의 버튼을 자동으로 보여 준다.
+   · 제출 직후: ① 2027년 무료 달력 PDF 바로 받기 ② AI 소식·무료 자료 단골방(오픈채팅) ③ 강의·협업 1:1 문의 버튼을 자동으로 보여 준다.
    ───────────────────────────────────────────────────────────────── */
 (function(){
   "use strict";
