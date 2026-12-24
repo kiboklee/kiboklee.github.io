@@ -1296,6 +1296,12 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{
 .sdArt .sdArtLbl{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#5a3a9e;line-height:1.35}
 .sdArt img{flex:0 0 auto;width:74px;height:74px;object-fit:contain;display:block;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(120,90,50,.18)}
 .shopBuy.rb{background:linear-gradient(180deg,#c94a3e,#a1342c)}
+/* 책 상세: 제목 아래 큰 구매 버튼이 바로 보이도록 */
+.sdBuyBlock{margin:2px 0 12px;padding:10px 11px 11px;border-radius:14px;background:linear-gradient(165deg,#fff9e9,#f8edd4);border:1px solid rgba(184,145,63,.45)}
+.sdBuyBlock h3{margin:0 0 7px;font-size:13.5px;color:#5c4212}
+.sdBuyBlock .shopBuy.sdBuyNow{min-height:56px;padding:13px 15px;font-size:15px;box-shadow:0 10px 20px -12px rgba(30,20,10,.75)}
+.sdBuyBlock .shopBuy.sdBuyNow .sbn{font-size:15.5px;font-weight:800}
+.sdBuyBlock .shopBuy.sdBuyNow .sbp{font-size:14.5px}
 @media (max-width:480px){
   .shopApp{flex-wrap:wrap}
   .shopApp .saOpen{flex:1 1 100%;margin-top:2px}
@@ -6086,7 +6092,7 @@ var Room = (function(){
   var view = { z:0.5, x:0, y:0 };
   /* viewMode: "fill"(폰 기본·화면 꽉 채움) · "fit"(맞춤·전체 보기) · "free"(손으로 조절) */
   var viewMode = "fit";
-  var MIN_FIT = 0.4, MAX_FIT = 15.0;   /* 맞춤 배율의 0.4배까지 축소 · 15배(1500%)까지 확대 */
+  var MIN_FIT = 0.4, MAX_FIT = 20.0;   /* 맞춤 배율의 0.4배까지 축소 · 20배(2000%)까지 확대 */
   function stageBox(){
     var r = stage.getBoundingClientRect();
     /* 폰은 위의 층 버튼 자리(46px)를 비우고, 넓은 화면은 아래 여백(34px)만 비운다 */
@@ -7673,6 +7679,8 @@ var Room = (function(){
     }else{
       var list = b.buy || [];
       var mainBtn = list.length ? shopBuyBtn(list[0], true) : "";
+      /* 구매 버튼을 설명 위(제목 바로 아래)로 올려, 책을 탭하자마자 화면에 바로 보이게 */
+      if(mainBtn) mainBtn = mainBtn.replace('class="shopBuy ', 'class="shopBuy sdBuyNow ');
       var rest = list.slice(1);
       var tip = (list[0] && list[0].tip === "bookk") ? SHOP_BOOKK_TIP : "";
       var more = "";
@@ -7681,8 +7689,8 @@ var Room = (function(){
           rest.map(function(x){ return shopBuyBtn(x, false) + (x.tip === "bookk" && list[0].tip !== "bookk" ? SHOP_BOOKK_TIP : ""); }).join("") +
           '</div></details>';
       }
-      buyBlock = '<div class="blk"><h3>🛒 구매하러 가기</h3><div class="shopBuys">'+mainBtn+'</div>' + more +
-        (b.soon ? '<p class="shopSoonNote">'+b.soon+'</p>' : '') + tip + '</div>';
+      buyBlock = '<div class="blk sdBuyBlock"><h3>🛒 구매하기</h3><div class="shopBuys">'+mainBtn+'</div>' +
+        (b.soon ? '<p class="shopSoonNote">'+b.soon+'</p>' : '') + tip + more + '</div>';
     }
     return '<div class="shopDetail">' +
       '<div class="sdTop">' +
@@ -7697,8 +7705,8 @@ var Room = (function(){
           '<p class="sdPrice">'+b.price+'</p>' +
         '</div>' +
       '</div>' +
-      '<p class="sdDesc">'+b.desc+'</p>' +
       buyBlock +
+      '<p class="sdDesc">'+b.desc+'</p>' +
       shopSoonBadge() +
       '<div class="blk"><button class="btn wide" type="button" data-shopview="'+b.cat+'">← '+cat.label+' 목록으로</button></div>' +
       floorNote(SHOP_NOTE) +
@@ -8402,7 +8410,8 @@ var Room = (function(){
   }
 
   /* ── 카메라 조작 ───────────────────────────── */
-  var pointers = {}, dragging = false, dragMoved = 0, lastPt = null, pinch = null;
+  var pointers = {}, dragging = false, dragMoved = 0, lastPt = null, pinch = null,
+      dragStart = null, didPan = false, pointerKind = "mouse";
   function uiHit(t){ return !!(t && t.closest && t.closest(".lbl,.hudCtl,.chipsRail,.floorBar,.stageInfo,.giftFab")); }
   function beginPinch(){
     var ids = Object.keys(pointers); if(ids.length < 2){ pinch = null; return; }
@@ -8415,10 +8424,11 @@ var Room = (function(){
     stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
     var n = Object.keys(pointers).length;
     if(n === 1){
-      dragging = true; dragMoved = 0; lastPt = { x:e.clientX, y:e.clientY };
+      dragging = true; dragMoved = 0; didPan = false; pointerKind = e.pointerType || "mouse";
+      lastPt = { x:e.clientX, y:e.clientY }; dragStart = { x:e.clientX, y:e.clientY };
       stage.classList.add("dragging");
     }else if(n === 2){
-      dragging = false; dragMoved = 99;
+      dragging = false; dragMoved = 99; didPan = true;
       beginPinch();
     }
   });
@@ -8439,15 +8449,27 @@ var Room = (function(){
         else { clampPan(); applyView(); }
       }
       pinch = { d: d || 1, cx:mx, cy:my };
-      dragMoved = 99;
+      dragMoved = 99; didPan = true;
       return;
     }
     if(dragging && lastPt){
       var dx = e.clientX - lastPt.x, dy = e.clientY - lastPt.y;
-      dragMoved += Math.abs(dx)+Math.abs(dy);
-      view.x += dx; view.y += dy; lastPt = { x:e.clientX, y:e.clientY };
-      viewMode = "free";
-      clampPan(); applyView();
+      lastPt = { x:e.clientX, y:e.clientY };
+      var touchLike = (pointerKind === "touch" || pointerKind === "pen");
+      if(didPan){
+        view.x += dx; view.y += dy; viewMode = "free";
+        clampPan(); applyView();
+      }else{
+        /* 손가락 흔들림(터치 16px 안)은 탭으로 봐 주고, 16px을 넘어서야 화면을 끌기 시작 */
+        var dist = dragStart ? Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) : dragMoved;
+        dragMoved = Math.max(dragMoved, dist);
+        if(dist > (touchLike ? 16 : 3)){
+          didPan = true; dragMoved = 99;
+          view.x += e.clientX - dragStart.x; view.y += e.clientY - dragStart.y;
+          viewMode = "free";
+          clampPan(); applyView();
+        }
+      }
     }
   });
   function endPointer(e){
@@ -8457,15 +8479,18 @@ var Room = (function(){
     if(ids.length === 1){
       /* 핀치에서 손가락 하나를 떼면 남은 손가락으로 바로 이어서 끌 수 있게 */
       var p = pointers[ids[0]];
-      lastPt = { x:p.x, y:p.y }; pinch = null; dragging = true; dragMoved = 99;
+      lastPt = { x:p.x, y:p.y }; dragStart = { x:p.x, y:p.y }; pinch = null; dragging = true; dragMoved = 99; didPan = true;
       return;
     }
     if(ids.length >= 2){ beginPinch(); return; }
     pinch = null;
     dragging = false; stage.classList.remove("dragging");
-    if(dragMoved < 6){
+    var touchLike = (pointerKind === "touch" || pointerKind === "pen");
+    /* 터치는 손가락이 16px 안에서 흔들려도 누른 곳(처음 닿은 점)의 책으로 인정 */
+    if(!didPan && dragMoved < (touchLike ? 16 : 6)){
       /* 2F 서점 — 3D 표지·앱을 누르면 안내 패널에서 상세를 연다 */
-      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var tapX = dragStart ? dragStart.x : e.clientX, tapY = dragStart ? dragStart.y : e.clientY;
+      var under = document.elementFromPoint(tapX, tapY);
       var hit = (under && under.closest) ? under.closest("[data-book],[data-open],[data-goods],[data-app]") : null;
       if(hit && floor === "2F" && window.OfficeShop){
         if(hit.hasAttribute("data-goods")) window.OfficeShop.openGoods(hit.getAttribute("data-goods"));
