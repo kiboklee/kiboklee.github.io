@@ -1595,7 +1595,7 @@ body.stageFull .backdrop{z-index:65}
         <button class="flBtn" type="button" data-floor="5F" aria-pressed="false" role="tab"><b>5F</b><span>카페·식당</span></button>
       </div>
       <div class="guideBanner" id="guideBanner" role="note">
-        <span class="gbTx" id="guideBannerTx">👇 이기복 저자가 직접 쓴 책·무료 앱·굿즈를 톡 눌러 보세요!</span>
+        <span class="gbTx" id="guideBannerTx">👇 이기복 저자가 쓴 책과 개발한 앱이에요. 편하게 눌러서 보세요!</span>
         <button class="gbClose" id="guideBannerClose" type="button" aria-label="안내 배너 닫기">✕</button>
       </div>
       <div class="world" id="world"></div>
@@ -3799,6 +3799,17 @@ var Room = (function(){
     g += '<rect x="'+(W/2-270)+'" y="19" width="540" height="21" rx="4" fill="#fff8ea" stroke="#d9a441" stroke-width="1.4"/>';
     g += '<text x="'+(W/2)+'" y="34" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15.5" font-weight="700" fill="#0f766e" letter-spacing="2.2">이기복 서점 · BOOKSHOP · 2F</text>';
     g += '<circle cx="'+(W/2-248)+'" cy="29.5" r="2.4" fill="#d9a441"/><circle cx="'+(W/2+248)+'" cy="29.5" r="2.4" fill="#d9a441"/>';
+    /* 뒤쪽 벽 맨 왼쪽(귀퉁이) — 이기복 책방 세로 간판 */
+    g += '<rect x="20" y="44" width="110" height="234" rx="9" fill="#fff4d8" stroke="#d9a441" stroke-width="1.6"/>';
+    g += '<rect x="26" y="50" width="98" height="222" rx="6" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="1"/>';
+    g += '<text x="75" y="88" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="25" font-weight="700" fill="#0f766e" letter-spacing="1">이기복</text>';
+    g += '<text x="75" y="122" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="25" font-weight="700" fill="#b06f14" letter-spacing="3">책방</text>';
+    g += '<path d="M40 136 H110" stroke="#d9a441" stroke-width="1.2"/>';
+    g += '<text x="75" y="156" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700" fill="#6b4a2e">이기복이</text>';
+    g += '<text x="75" y="172" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700" fill="#6b4a2e">직접 쓴 책</text>';
+    g += '<text x="75" y="192" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9" font-weight="700" fill="#96661a">대표 7권</text>';
+    g += '<path d="M75 242 c-9 -11 -28 -4 -28 9 c0 11 15 19 28 28 c13 -9 28 -17 28 -28 c0 -13 -19 -20 -28 -9 z" fill="#e8697d" opacity=".9"/>';
+    g += '<path d="M75 250 c-5 -6 -15 -2 -15 5 c0 6 8 10 15 15 c7 -5 15 -9 15 -15 c0 -7 -10 -11 -15 -5 z" fill="#fff2f4" opacity=".55"/>';
 
     var i;
     /* ③ 저자별 서가 — 정종운 4권(공저 3 + 수필집 1) → 정우철 1권 → 정지철 1권, 북스탠드에 35~45° 기울여 한 줄로 */
@@ -3885,43 +3896,61 @@ var Room = (function(){
     g += '<rect x="0" y="0" width="'+D+'" height="9" fill="url(#gWOKF)"/><rect x="0" y="9" width="'+D+'" height="2.6" fill="#d9a441" opacity=".9"/>';
     g += '<rect x="10" y="12" width="'+(D-20)+'" height="274" rx="4" fill="url(#gWOKF)" stroke="#d9a441" stroke-width="1.8"/>';
     g += '<rect x="18" y="20" width="'+(D-36)+'" height="258" fill="#fffbf2"/>';
-    /* 이기복 단독 구역 · 대표 도서 쇼케이스 — 뒤쪽 빈 벽(45° 끝쪽)을 큼직한 표지 3권으로 채운다
-       · 공개·판매 중인 이기복 단독 출간 3권(컬러링북 1 · 할머니의 비밀 정원 · 눈 오는 날)만 진열 */
-    var hhx = 1000, hhw = 396, hhv = 44, hhh = 236, hhc = hhx + hhw/2;
-    g += '<rect x="'+hhx+'" y="'+hhv+'" width="'+hhw+'" height="'+hhh+'" rx="10" fill="#fff8ea" stroke="#d9a441" stroke-width="1.7"/>';
-    g += '<rect x="'+(hhx+7)+'" y="'+(hhv+7)+'" width="'+(hhw-14)+'" height="'+(hhh-14)+'" rx="6" fill="none" stroke="rgba(217,164,65,.5)" stroke-width="1"/>';
-    g += '<rect x="'+f(hhc-166)+'" y="'+(hhv+8)+'" width="332" height="24" rx="12" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.3"/>';
-    g += '<text x="'+f(hhc)+'" y="'+(hhv+25)+'" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="14.6" font-weight="700" fill="#fff8e8" letter-spacing="1">이기복 단독 구역 · 대표 도서</text>';
-    g += '<text x="'+f(hhc)+'" y="'+(hhv+48)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.6" font-weight="700" fill="#6b4a2e">국내 서점 · 부크크 10권 · 종이책 5권 · 전자책 5권</text>';
-    var heroKeys = ["coloring","garden","snow"], heroH = 106, heroGap = 10, heroBase = 252;
-    var heroSp = shopRowSpan(0, heroH, heroKeys, heroGap, "left");
-    var heroU = Math.round(hhx + (hhw - (heroSp.r - heroSp.l))/2 - heroSp.l);
-    g += '<rect x="'+(hhx+12)+'" y="'+heroBase+'" width="'+(hhw-24)+'" height="8" rx="2" fill="#d9b988"/>';
-    g += '<rect x="'+(hhx+12)+'" y="'+heroBase+'" width="'+(hhw-24)+'" height="2.2" rx="1" fill="#fff3da" opacity=".85"/>';
-    g += '<rect x="'+(hhx+12)+'" y="'+(heroBase+8)+'" width="'+(hhw-24)+'" height="2.4" fill="rgba(70,44,20,.22)"/>';
-    g += shopCoverRow(heroU, heroBase, heroH, heroKeys, heroGap, null, "left");
-    g += '<text x="'+f(hhc)+'" y="'+(hhv+hhh-7)+'" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="#96661a">표지를 누르면 책 소개와 구매 링크가 바로 열려요</text>';
-    /* ① 국내 서점 · 부크크 — 이기복 단독 5권 + 공동저서 2권(정종운) = 7권을 북스탠드에 35~45° 기울여 한 줄로
-       ④ 앱 체험존 백보드에 가리지 않도록 벽 왼쪽(화면 위쪽) 구간 u 231~986 안에 세운다 */
-    var h = 87, vBase = 246, gap = 10, gapMid = 12;
-    var g1 = ["coloring","garden","snow"], g2 = ["eunsol","xmas"], g3 = ["agent2","agent1"];
-    var w1 = shopRowWidth(h, g1, gap), w2 = shopRowWidth(h, g2, gap), w3 = shopRowWidth(h, g3, gap);
-    var sg1 = shopRowSpan(0, h, g1, gap, "left").r, sg2 = shopRowSpan(0, h, g2, gap, "left").r, sg3 = shopRowSpan(0, h, g3, gap, "left").r;
-    var fp1 = sg1, fp2 = w1 + gapMid + sg2, fp3 = w1 + gapMid + w2 + gapMid + sg3;
-    var fp = Math.max(fp1, fp2, fp3);
-    var u0 = Math.round(230 + (600 - fp)/2), uMid = u0 + w1 + gapMid, uMid2 = uMid + w2 + gapMid;   /* 7권이 앱 체험존 백보드에 가리지 않는 구간(230~830) 안에 */
-    var vc = u0 + fp/2;
-    g += '<rect x="'+f(vc - 152)+'" y="24" width="304" height="23" rx="11.5" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.4"/>';
-    g += '<text x="'+f(vc)+'" y="40" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="13.2" font-weight="700" fill="#fff8e8" letter-spacing=".6">① 국내 서점 · 부크크 · 이기복의 책 7권</text>';
-    g += '<text x="'+f(u0 + sg1/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#6b4a2e">종이책 · 부크크 3권</text>';
-    g += '<text x="'+f(uMid + sg2/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#6b4a2e">그림책 · 전자책 2권</text>';
-    g += '<text x="'+f(uMid2 + sg3/2)+'" y="66" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.8" font-weight="700" fill="#7a3d6a">공동저서 · AI 에이전트 2권</text>';
-    g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="8" rx="2" fill="#d9b988"/>';
-    g += '<rect x="'+f(u0-8)+'" y="'+vBase+'" width="'+f(fp+16)+'" height="2.2" rx="1" fill="#fff3da" opacity=".85"/>';
-    g += shopCoverRow(u0, vBase, h, g1, gap, null, "left");
-    g += shopCoverRow(uMid, vBase, h, g2, gap, null, "left");
-    g += shopCoverRow(uMid2, vBase, h, g3, gap, null, "left");
-    g += shopDrawerBand(u0-10, 255, fp+20, 23);
+    /* 이기복이 직접 쓴 책 — 왼쪽 귀퉁이(모서리)에 바짝 붙인 2단 책 진열대
+       · 1단: 컬러링북 1·2·3 · 그림동화 《눈 오는 날》 / 2단: 《은솔이의 수채화 동네》 · 공동저서 AI 에이전트 2권
+       · 공개·판매 중인 책만 진열(미출간 도서 없음) */
+    var hhx = 992, hhw = 392, hhc = hhx + hhw/2;
+    /* 진열대 바로 위 — 큼직한 문구 "이기복이 직접 쓴 책" */
+    g += '<rect x="996" y="25" width="384" height="34" rx="17" fill="#0f8f85" stroke="#f0d58f" stroke-width="1.7"/>';
+    g += '<text x="'+f(hhc)+'" y="50" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="23" font-weight="700" fill="#fff8e8" letter-spacing="1.5">이기복이 직접 쓴 책</text>';
+    g += '<rect x="'+hhx+'" y="62" width="'+hhw+'" height="212" rx="10" fill="#fff8ea" stroke="#d9a441" stroke-width="1.6"/>';
+    g += '<rect x="'+(hhx+6)+'" y="68" width="'+(hhw-12)+'" height="200" rx="6" fill="none" stroke="rgba(217,164,65,.45)" stroke-width="1"/>';
+    var tierKeys = [["coloring","garden","snow","xmas"],["eunsol","agent2","agent1"]];
+    var tierH = 66, tierGap = 8, tierBase = [158, 258];
+    for(var ti=0; ti<tierKeys.length; ti++){
+      var tk = tierKeys[ti], tv = tierBase[ti];
+      var tsp = shopRowSpan(0, tierH, tk, tierGap, "left");
+      var tu = Math.round(hhx + (hhw - (tsp.r - tsp.l))/2 - tsp.l);
+      g += '<rect x="'+(hhx+12)+'" y="'+tv+'" width="'+(hhw-24)+'" height="7" rx="2" fill="#d9b988"/>';
+      g += '<rect x="'+(hhx+12)+'" y="'+tv+'" width="'+(hhw-24)+'" height="2" rx="1" fill="#fff3da" opacity=".85"/>';
+      g += '<rect x="'+(hhx+12)+'" y="'+(tv+7)+'" width="'+(hhw-24)+'" height="2.2" fill="rgba(70,44,20,.20)"/>';
+      g += shopCoverRow(tu, tv, tierH, tk, tierGap, null, "left");
+    }
+    g += '<text x="'+f(hhc)+'" y="272" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.4" font-weight="700" fill="#96661a">국내 서점 부크크 10권 · 표지를 누르면 구매 링크</text>';
+    /* 왼쪽 벽 가운데 — 장식 액자 3점 + 작은 벽 선반 (아늘한 북카페 벽) */
+    function wallFrame(u0, v0, w, h, inner){
+      var o = '<rect x="'+(u0+3)+'" y="'+(v0+4)+'" width="'+w+'" height="'+h+'" rx="5" fill="rgba(90,60,30,.16)"/>';
+      o += '<rect x="'+(u0-3)+'" y="'+(v0-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" rx="6" fill="#d9b57a" stroke="#b98a4a" stroke-width="3"/>';
+      o += '<rect x="'+(u0+5)+'" y="'+(v0+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="3" fill="#fff8ec"/>';
+      return o + inner + '<rect x="'+(u0-3)+'" y="'+(v0-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" rx="6" fill="url(#gBookSheen)" pointer-events="none"/>';
+    }
+    g += wallFrame(298, 58, 126, 130,
+      '<path d="M361 170 C 340 154 318 140 318 121 C 318 105 336 97 349 104 C 355 107 359 111 361 115 C 363 111 367 107 373 104 C 386 97 404 105 404 121 C 404 140 382 154 361 170 Z" fill="#e8697d"/>' +
+      '<circle cx="339" cy="121" r="7" fill="rgba(255,255,255,.35)"/>');
+    g += wallFrame(458, 76, 100, 100,
+      '<rect x="480" y="104" width="36" height="38" rx="7" fill="#d9a24a"/>' +
+      '<path d="M516 114 a11 11 0 0 1 0 22" fill="none" stroke="#d9a24a" stroke-width="5"/>' +
+      '<rect x="480" y="104" width="36" height="7" rx="3.5" fill="#f4dca0"/>' +
+      '<path d="M490 96 q4 -6 0 -12 M502 96 q4 -6 0 -12" fill="none" stroke="#c9a67e" stroke-width="2.6" stroke-linecap="round"/>');
+    g += wallFrame(600, 52, 156, 142,
+      '<rect x="610" y="62" width="136" height="122" rx="2" fill="#eaf5f0"/>' +
+      '<rect x="618" y="128" width="20" height="46" rx="2" fill="#0f8f85"/>' +
+      '<rect x="640" y="110" width="22" height="64" rx="2" fill="#e8a23b"/>' +
+      '<rect x="664" y="134" width="18" height="40" rx="2" fill="#c9522e"/>' +
+      '<rect x="610" y="174" width="136" height="5" fill="#d9b57a"/>' +
+      '<rect x="704" y="146" width="30" height="28" rx="3" fill="#d9a24a"/>' +
+      '<circle cx="710" cy="130" r="10" fill="#57a67c"/><circle cx="721" cy="120" r="9" fill="#3f8f68"/><circle cx="730" cy="134" r="8" fill="#69b38a"/>');
+    /* 벽 선반 + 미니 화분 · 책 세 권 · 꽃병 */
+    g += '<rect x="294" y="212" width="468" height="9" rx="3" fill="#c9a45c"/>';
+    g += '<rect x="294" y="212" width="468" height="2.6" rx="1.2" fill="#f6dca0"/>';
+    g += '<rect x="300" y="221" width="456" height="4" fill="rgba(70,44,20,.16)"/>';
+    g += '<path d="M322 212 h30 l-4 -24 h-22 z" fill="#f0d3b0" stroke="#c9a06a" stroke-width="1"/>' +
+         '<circle cx="330" cy="184" r="9" fill="#3f8f68"/><circle cx="342" cy="182" r="9" fill="#57a67c"/><circle cx="337" cy="173" r="8" fill="#69b38a"/>';
+    g += '<rect x="470" y="198" width="62" height="14" rx="3" fill="#1f6e58"/><rect x="476" y="186" width="52" height="12" rx="3" fill="#e8a23b"/><rect x="482" y="175" width="42" height="11" rx="3" fill="#c9522e"/>';
+    g += '<path d="M700 212 q-12 -14 -6 -30 q14 12 6 30 z" fill="#8fc0a8"/>' +
+         '<path d="M704 212 v-34 M704 186 q-12 -4 -16 -14 M704 192 q12 -6 16 -16" stroke="#5a8a6c" stroke-width="2" fill="none"/>' +
+         '<circle cx="686" cy="182" r="6" fill="#e8697d"/><circle cx="722" cy="176" r="6" fill="#f0c24a"/><circle cx="704" cy="170" r="6" fill="#c9aae4"/>';
+    g += '<path d="M690 212 h28 l-5 -22 h-18 z" fill="#fff6ec" stroke="#c9a06a" stroke-width="1"/>';
     /* 안내판 — 표지를 누르면 구매 링크 (벽 왼쪽 끝, 책 줄 왼쪽). 책처럼 36° 비스듬히 기울여 세운다 */
     var nw = 150, nh = 112, nxc = nw/2;
     var nin = '';
@@ -3935,6 +3964,40 @@ var Room = (function(){
     nin += '<rect x="0" y="0" width="'+nw+'" height="'+nh+'" rx="8" fill="url(#gBookSheen)" pointer-events="none"/>';
     g += shopLeanBoard(4, 82, nw, nh, 36, nin, {attr:'data-lean="notice"'});
     return g;
+  }
+  /* ══ 2F 귀퉁이 북카페 소품 — 이기복 책 진열대 앞을 화사하고 아늑하게 ══
+     원목빛 러그 · 작은 원형 사이드 테이블(책·머그) · 원목 의자 · 관엽 화분 · 따뜻한 플로어 스탠드 조명 */
+  function shopCornerCozy(){
+    /* 러그 */
+    rugs += rrPoly(30, 30, 150, 214, 30, 1.55, "#edcf9f");
+    rugs += rrPoly(37, 37, 136, 200, 24, 1.75, "#fbf0d8");
+    rugs += rrPoly(43, 43, 124, 188, 19, 1.95, "none", 'stroke="url(#gGoldLine)" stroke-width="1.7" opacity=".85"');
+    rugs += rrPoly(49, 49, 112, 176, 15, 2.05, "none", 'stroke="rgba(185,140,70,.35)" stroke-width="1" stroke-dasharray="2.2 3"');
+    var cz = "";
+    /* 작은 원형 사이드 테이블 + 책 한 권 + 머그컵 */
+    var cstx = 96, csty = 84, cth = 34;
+    cz += I.shadow(cstx-20, csty-20, 40, 40, .16);
+    cz += cylS(cstx, csty, 15, 0, 2.4, {t:"#f4dca0", f:"url(#gBrassF)", s:"#a5843c"}, 16);
+    cz += cylS(cstx, csty, 2.2, 2.4, cth-7, {t:"#f4dca0", f:"url(#gBrassF)", s:"#a5843c"}, 10);
+    cz += cylS(cstx, csty, 21, cth-4.6, 4.6, {t:"url(#gMarbleT)", f:"url(#gBrassF)", s:"#a5843c"}, 20);
+    cz += coverFlat(cstx-15, csty-13, cth+0.2, "snow", 20);
+    cz += cylS(cstx+10, csty+8, 4.4, cth+0.1, 5, {t:"#fff7ea", f:"url(#gMugF)", s:"#d9c6a3"}, 14);
+    add(890, cz);
+    var cz2 = "";
+    /* 원목 의자 (책방 쪽을 바라봄) */
+    cz2 += I.chair(112, 196, 46, 42, "+x", "cream");
+    /* 관엽 화분 */
+    cz2 += I.bigLeaf(152, 122, .8);
+    /* 따뜻한 플로어 스탠드 조명 */
+    var clx = 186, cly = 432, clh = 118;
+    cz2 += I.shadow(clx-12, cly-12, 24, 24, .18);
+    cz2 += cylS(clx, cly, 10, 0, 2.4, {t:"#f4dca0", f:"url(#gBrassF)", s:"#a5843c"}, 16);
+    cz2 += cylS(clx, cly, 1.8, 2.4, clh, {t:"#f4dca0", f:"url(#gBrassF)", s:"#a5843c"}, 10);
+    cz2 += coneS(clx, cly, 19, 10, clh, 25, {t:"#fff4dc", f:"url(#gThrowF)", s:"#d9be9a"}, 18);
+    cz2 += '<ellipse cx="'+f(I.SX(clx,cly))+'" cy="'+f(I.SY(clx,cly,clh+1.5))+'" rx="13" ry="5.5" fill="#fff6d8" opacity=".9" filter="url(#soft)"/>';
+    add(900, cz2);
+    lightPool(100, 130, 110, .30);
+    lightPool(186, 432, 120, .26);
   }
   function shopFloor(){
     var o = floorGrid("url(#gFloorShop)", 100, "rgba(168,130,84,.36)", "rgba(255,255,255,.55)");
@@ -4884,7 +4947,7 @@ var Room = (function(){
     flat += zoneTint(1314,860,474,368,"#f9d5e1",.68);
     flat += zoneTint(966,476,362,274,"#d2f0ea",.64);
     flat += zoneFloor(20,20,470,540) + zoneFloor(20,20,1010,300) + zoneFloor(1040,20,730,470) + zoneFloor(120,900,740,460) + zoneFloor(1314,860,474,368) + zoneFloor(966,476,362,274);
-    shopLedge(); shopBookk(); shopAmazon(); shopApps(); shopAtelier(); lounge2F(); liftLobby("2F", W-170, D-114);
+    shopLedge(); shopBookk(); shopCornerCozy(); shopAmazon(); shopApps(); shopAtelier(); lounge2F(); liftLobby("2F", W-170, D-114);
     var col2 = "";
     var pend2 = function(s){ return '<g pointer-events="none">' + s + '</g>'; };   /* 2F 펜던트 빛무리가 클릭을 가로채지 않게 */
     col2 += pend2(colorPendant(300,320,200,26,"#f0c674") + colorPendant(1150,300,200,26,"#6fa8dc"));
@@ -4893,6 +4956,9 @@ var Room = (function(){
     col2 += flowerPot(66,690,.8,"#e8697d") + flowerPot(1748,64,.8,"#f0a83c");
     col2 += I.bigLeaf(122,1230,1.0) + I.bigLeaf(1764,790,1.0);
     col2 += I.tallPlant(1110,1010,.92) + I.plant(64,1340,.8,0);
+    /* 가운데 빈 바닥 — 아늘한 독서 테이블 (원형 대리석 테이블 + 원목 의자 2개) + 관엽 화분 */
+    col2 += cafeTable(760, 300, 26) + I.chair(690, 306, 42, 40, "+x", "cream") + I.chair(796, 284, 42, 40, "-x", "cream");
+    col2 += I.bigLeaf(660, 130, .9);
     add(1680, col2);
     W = w0; D = d0;
     VB.x = SHOP_VB.x; VB.y = SHOP_VB.y; VB.w = SHOP_VB.w; VB.h = SHOP_VB.h;
