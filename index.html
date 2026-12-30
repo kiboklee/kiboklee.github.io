@@ -184,13 +184,15 @@
   .snsbar a.sn-fb{background:#1877F2;border-color:#1466D6;box-shadow:0 2px 4px rgba(24,119,242,.25),0 5px 12px -6px rgba(24,119,242,.70)}
   .snsbar a.sn-kch{background:#FEE500;border-color:#E6CE00;color:#191919;text-shadow:none;box-shadow:0 2px 4px rgba(230,206,0,.30),0 5px 12px -6px rgba(230,206,0,.80)}
   .snsbar a.sn-k1{background:#FEE500;border-color:#191919;color:#191919;text-shadow:none;box-shadow:0 2px 4px rgba(25,25,25,.20),0 5px 12px -6px rgba(25,25,25,.55)}
+  .snsbar a.sn-tt{background:#010101;border-color:#25F4EE;text-shadow:-1px 0 rgba(37,244,238,.55),1px 0 rgba(254,44,85,.65);box-shadow:0 2px 4px rgba(1,1,1,.25),0 5px 12px -6px rgba(254,44,85,.75)}
   .snsbar a:active{filter:brightness(.92);transform:scale(.97)}
   .snsbar a:focus-visible{outline:2px solid #0B1F3A;outline-offset:2px}
   @media (hover:hover){.snsbar a:hover{filter:brightness(1.08);transform:translateY(-1px)}}
   @media (max-width:449px){
-    /* 좁은 폰: 6개를 3+3 두 줄로 가지런히 (마지막 하나만 외톨이로 떨어지지 않게) */
+    /* 좁은 폰: 3칸씩 줄 맞춤 — 줄 끝에 하나만 남으면 가운데 칸에 놓아 외톨이로 떨어지지 않게 */
     .snsbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 5px}
     .snsbar a{justify-content:center;padding:6px 3px;font-size:10.5px}
+    .snsbar a:last-child:nth-child(3n+1){grid-column:2}
   }
   .share-top{
     order:3;position:static;flex:0 0 auto;margin-left:auto;
@@ -818,6 +820,7 @@
     "https://www.youtube.com/@AI_Senior_School",
     "https://www.instagram.com/leki975997/",
     "https://www.facebook.com/profile.php?id=100023731490515",
+    "https://www.tiktok.com/@user4878357659381",
     "https://kiboklee.github.io/coloring-book/",
     "https://kiboklee.github.io/livefit-ai/",
     "https://kiboklee.github.io/procurement-quiz/",
@@ -852,6 +855,7 @@
     <a class="sn-yt" href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener" aria-label="유튜브 이기복 AI TV"><em aria-hidden="true">▶️</em> 유튜브</a>
     <a class="sn-ig" href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener" aria-label="인스타그램"><em aria-hidden="true">📸</em> 인스타</a>
     <a class="sn-fb" href="https://www.facebook.com/profile.php?id=100023731490515" target="_blank" rel="noopener" aria-label="페이스북"><em aria-hidden="true">👍</em> 페북</a>
+    <a class="sn-tt" href="https://www.tiktok.com/@user4878357659381" target="_blank" rel="noopener" aria-label="틱톡 TikTok @user4878357659381"><em aria-hidden="true">🎵</em> TikTok</a>
     <a class="sn-kch" href="https://pf.kakao.com/_kwSDX" target="_blank" rel="noopener" aria-label="카카오톡 채널 이기복 AI 실전교실"><em aria-hidden="true">📢</em> 카톡채널</a>
     <a class="sn-k1" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 오픈채팅"><em aria-hidden="true">💬</em> 카톡 1:1</a>
   </nav>
