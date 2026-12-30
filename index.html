@@ -146,6 +146,19 @@
     box-shadow:0 1px 2px rgba(11,31,58,.05),0 8px 18px -12px rgba(212,175,55,.55);
     font-size:12.5px;font-weight:700;line-height:1.5;letter-spacing:-.005em;color:var(--gold-soft);
   }
+  /* SNS 한 줄 칩 */
+  .snsbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:13px 0 0}
+  .snsbar a{
+    display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    padding:3px 7px;border-radius:999px;text-decoration:none;
+    font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#0B1F3A;
+    background:linear-gradient(180deg,#ffffff,#FFFAEC);border:1px solid var(--line-gold);
+    box-shadow:0 1px 2px rgba(11,31,58,.04),0 4px 10px -8px rgba(212,175,55,.55);
+  }
+  .snsbar a em{font-style:normal;font-size:11px;line-height:1}
+  .snsbar a:active{background:#FFF6DC;border-color:#D9BE7C}
+  .snsbar a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  @media (hover:hover){.snsbar a:hover{background:#FFF6DC;border-color:#D4AF37}}
   .share-top{
     order:3;position:static;flex:0 0 auto;margin-left:auto;
     width:30px;height:30px;border-radius:50%;
@@ -457,6 +470,11 @@
     color:#8a2e00;background:linear-gradient(180deg,#fff8f2,#ffe6d4);border-color:#f0b086;
     box-shadow:0 4px 10px -8px rgba(170,70,10,.55);
   }
+  .tl .sub-link.goods-link.lp{
+    color:#0B3D4F;background:linear-gradient(180deg,#f4fbfd,#e2f4f8);border-color:#9dd2df;
+    box-shadow:0 4px 10px -8px rgba(20,110,140,.5);
+  }
+  .stack > .sub-link{margin:-1px 0 3px 61px;font-size:11.8px}
   .tl .sub-link.goods-link:active{transform:scale(.985)}
   .sns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
   .sns .card{padding:13px 11px;gap:10px}
@@ -814,6 +832,16 @@
     <p class="soon">📚 《제미나이 왕초보 탈출기》 출간 예정 · 크라운출판사</p>
   </section>
 
+  <!-- ══════════ SNS 한 줄 바로가기 ══════════ -->
+  <nav class="snsbar" aria-label="SNS 바로 가기">
+    <a href="https://blog.naver.com/leki9797" target="_blank" rel="noopener" aria-label="네이버 블로그"><em aria-hidden="true">📝</em> 블로그</a>
+    <a href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener" aria-label="유튜브 이기복 AI TV"><em aria-hidden="true">▶️</em> 유튜브</a>
+    <a href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener" aria-label="인스타그램"><em aria-hidden="true">📸</em> 인스타</a>
+    <a href="https://www.facebook.com/profile.php?id=100023731490515" target="_blank" rel="noopener" aria-label="페이스북"><em aria-hidden="true">👍</em> 페북</a>
+    <a href="https://pf.kakao.com/_kwSDX" target="_blank" rel="noopener" aria-label="카카오톡 채널 이기복 AI 실전교실"><em aria-hidden="true">📢</em> 카톡채널</a>
+    <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 오픈채팅"><em aria-hidden="true">💬</em> 카톡 1:1</a>
+  </nav>
+
   <!-- ══════════ 흐르는 홍보 배너 · 뉴스 전광판 (3D 오피스 아래로) ══════════ -->
   <div class="ticker" role="region" aria-label="책과 무료 앱 홍보">
     <span class="tk-lb" aria-hidden="true"><i></i>NOW</span>
@@ -905,8 +933,9 @@
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
         </a>
         <div class="goods-links">
-          <a class="sub-link goods-link" href="https://www.redbubble.com/people/kiboklee/shop" target="_blank" rel="noopener">🛍️ 보따리 아뜨리에 굿즈 매장 (레드버블) · 스티커·머그컵·액자 5종 판매 중 ↗</a>
-          <a class="sub-link goods-link mp" href="https://marpple.shop/kr/bokstudio" target="_blank" rel="noopener">🛍️ 마플샵 굿즈 매장 (복스튜디오 · 5종) ↗</a>
+          <a class="sub-link goods-link" href="https://www.redbubble.com/people/kiboklee/shop" target="_blank" rel="noopener">🛍️ 보따리 아뜨리에 굿즈 매장 (레드버블) · 스티커·머그컵·액자 등 13종 판매 중 ↗</a>
+          <a class="sub-link goods-link mp" href="https://marpple.shop/kr/bokstudio" target="_blank" rel="noopener">🛍️ 마플샵 굿즈 매장 (복스튜디오 · 10종) ↗</a>
+          <a class="sub-link goods-link lp" href="https://www.latpeed.com/stores/TEBWt" target="_blank" rel="noopener">⚡ 래피드 스토어 (이기복의 스페이스 · 24시간 전자책 10개 상품 판매 중) ↗</a>
           <a class="sub-link goods-link km" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">💼 크몽 AI 서비스·1:1 세팅 (4개 승인 · 업무 세팅·웹앱·AI 코칭·쇼츠/블로그) ↗</a>
         </div>
       </li>
@@ -1164,13 +1193,13 @@
       </a>
     </div>
 
-    <div class="grp" id="family-books"><span>🤝 가족·지인 단행본 (출간 예정 · 부크크) · 3권</span><i></i></div>
+    <div class="grp" id="family-books"><span>🤝 가족·지인 단행본 · 3권</span><i></i></div>
     <div class="stack">
       <div class="card bk plain">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/jjw-slowclock.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《느린 시계가 알려준 것들》<span class="bb b-soon">출간 예정</span></span>
-          <span class="ss">정종운 지음 · 수필집 · 52쪽 · 부크크</span>
+          <span class="tt">《느린 시계가 알려준 것들》<span class="bb b-sale">✨ 판매중</span></span>
+          <span class="ss">정종운 지음 · 수필집 · 52쪽 · 종이책 6,800원 · 부크크</span>
         </span>
       </div>
       <div class="card bk plain">
@@ -1180,13 +1209,15 @@
           <span class="ss">정우철 지음 · 단편소설집 · 84쪽 · 부크크</span>
         </span>
       </div>
-      <div class="card bk plain">
+      <a class="card bk" href="https://bookk.co.kr/bookStore/6b2a587f2ebdf134ef652b29" target="_blank" rel="noopener">
         <span class="bc" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/jjc-twokeys.webp" width="60" height="82" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
         <span class="tx">
-          <span class="tt">《열쇠가 두 개인 저녁》<span class="bb b-soon">출간 예정</span></span>
-          <span class="ss">정지철 지음 · 단편소설집 · 72쪽 · 부크크</span>
+          <span class="tt">《열쇠가 두 개인 저녁》<span class="bb b-sale">✨ 판매중</span></span>
+          <span class="ss">정지철 지음 · 단편소설집 · 72쪽 · 종이책 11,500원 · 부크크</span>
         </span>
-      </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="sub-link" href="https://www.latpeed.com/products/UuQ0R" target="_blank" rel="noopener">⚡ 래피드 전자책 PDF 7,900원 ↗</a>
     </div>
 
     <p class="note">새 책이 출간되면 표지와 구매 링크를 달아 이 목록에 바로 올립니다. 책을 통째로 만들고 싶으시면 <a href="#contact" style="color:var(--gold-soft)">문의</a>로 원고만 보내 주세요.</p>
