@@ -802,6 +802,88 @@
     .timeline::before{background:#ddd}
     .js .rv{opacity:1;transform:none}
   }
+
+  /* ============================================================
+     2026-12-30 4칸 탭 리디자인 — 상단 고정 탭(명함 / 책 · 굿즈 / SNS · 영상 / 문의)
+     ============================================================ */
+  html{scroll-padding-top:78px}
+  .page{padding:0 18px calc(38px + env(safe-area-inset-bottom))}
+  .tabbar{
+    position:sticky;top:0;z-index:30;margin:0 -18px;
+    padding:calc(9px + env(safe-area-inset-top)) 12px 9px;
+    background:linear-gradient(180deg,#081A38 0%,#0F2858 100%);
+    border-bottom:2px solid #D4AF37;
+    box-shadow:0 10px 22px -14px rgba(11,31,58,.70);
+  }
+  .tabbar-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:520px;margin:0 auto}
+  .tab{
+    position:relative;display:flex;align-items:center;justify-content:center;gap:3px;
+    min-height:46px;padding:8px 2px;border-radius:11px;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;
+    color:#F5D77F;background:rgba(255,255,255,.07);border:1px solid rgba(245,215,127,.30);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    transition:background .16s ease,color .16s ease,transform .1s ease;
+  }
+  .tab .ti{font-style:normal;font-size:13px;line-height:1}
+  .tab:active{transform:scale(.97)}
+  .tab[aria-selected="true"]{
+    color:#0B1F3A;background:linear-gradient(180deg,#F8E3AC 0%,#E2BD6E 55%,#C9A04E 100%);
+    border-color:#FBEEC8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 12px rgba(212,175,55,.45);
+  }
+  .tab:focus-visible{outline:2px solid #F5D77F;outline-offset:2px}
+  @media (max-width:400px){
+    .tab{font-size:12.5px;gap:2px}
+    .tab .ti{font-size:12px}
+  }
+  @media (max-width:340px){ .tab .ti{display:none} }
+  @media (max-width:360px){ .tabbar{margin-left:-15px;margin-right:-15px} }
+
+  .tabpanel{display:block;padding-top:14px;animation:tabIn .24s ease both}
+  @keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .tabpanel{animation:none} }
+
+  /* ── 명함 탭 · 대표 버튼 4개 ───────────── */
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+  .qbtn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    min-height:76px;padding:12px 8px;border-radius:16px;text-decoration:none;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-align:center;
+    border:1.5px solid transparent;transition:transform .12s ease,filter .15s ease;
+  }
+  .qbtn em{font-style:normal;font-size:22px;line-height:1}
+  .qbtn:active{transform:scale(.975);filter:brightness(.97)}
+  .qbtn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  .q-book{color:#2b1c04;background:linear-gradient(180deg,#F8E3AC 0%,#E2BD6E 55%,#C9A04E 100%);border-color:#FBEEC8;box-shadow:inset 0 1px 0 rgba(255,255,255,.60),0 10px 22px -12px rgba(11,31,58,.55),0 0 22px -10px rgba(227,190,111,.65)}
+  .q-kakao{color:#191919;background:#FEE500;border-color:#E6CE00;box-shadow:0 8px 18px -10px rgba(230,206,0,.75)}
+  .q-video{color:#0B1F3A;background:#ffffff;border-color:#D4AF37;box-shadow:0 1px 2px rgba(11,31,58,.05),0 10px 22px -16px rgba(11,31,58,.30)}
+  .q-office{color:#FFFDF5;background:linear-gradient(180deg,#1E4EA8 0%,#14306B 60%,#0B1F3A 100%);border-color:#E3BE6F;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -12px rgba(11,31,58,.70),0 0 18px -10px rgba(227,190,111,.55)}
+
+  /* ── 탭 머리글 ─────────────────────────── */
+  .tabhead{margin:2px 0 4px}
+  .tabhead .kicker{display:block;margin:0 2px 3px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold-deep)}
+  .tabhead h2{margin:0;font-family:"Noto Serif KR",Batang,serif;font-size:20px;font-weight:700;letter-spacing:-.01em;color:#0B1F3A;line-height:1.3}
+  .tabhead p{margin:5px 2px 0;font-size:12.5px;line-height:1.55;color:var(--text-dim)}
+
+  /* ── SNS 탭: 브랜드 칩 4칸 정렬 + 스레드 칩 ── */
+  .snsbar a.sn-th{background:#18181B;border-color:#71717A;box-shadow:0 2px 4px rgba(0,0,0,.22),0 5px 12px -6px rgba(24,24,27,.70)}
+  .snsbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;margin-top:14px}
+  .snsbar a{justify-content:center;padding:6px 2px;font-size:11px;gap:3px}
+  .snsbar a em{font-size:11px}
+  .snsbar a:last-child:nth-child(3n+1){grid-column:auto}
+
+  /* 탭 안 여백 정리 */
+  .tabpanel > .sec:first-child{margin-top:0}
+  .tabpanel .o3d{margin-top:16px}
+  .tabpanel .contact{margin-top:14px}
+
+  /* PC(넓은 화면): 탭 바를 명함처럼 둥근 네이비·골드 판으로 */
+  @media (min-width:600px){
+    .page{padding-top:16px}
+    .tabbar{top:12px;margin:0;padding:9px 10px;border:1.5px solid #D4AF37;border-radius:16px}
+    .tabpanel{padding-top:18px}
+  }
+
 </style>
 
 <script type="application/ld+json">
@@ -836,8 +918,21 @@
 </script>
 </head>
 <body>
+<body>
 <main class="page">
 
+  <!-- ══════════ 상단 고정 4칸 탭 — 명함 / 책 · 굿즈 / SNS · 영상 / 문의 ══════════ -->
+  <nav class="tabbar" aria-label="쇼룸 메뉴">
+    <div class="tabbar-in" role="tablist" aria-label="이기복 AI 실전교실 4칸 메뉴">
+      <button class="tab" type="button" role="tab" id="tabbtn-card" aria-controls="panel-card" aria-selected="true" data-tab="card"><em class="ti" aria-hidden="true">🪪</em>명함</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-books" aria-controls="panel-books" aria-selected="false" tabindex="-1" data-tab="books"><em class="ti" aria-hidden="true">📚</em>책 · 굿즈</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-sns" aria-controls="panel-sns" aria-selected="false" tabindex="-1" data-tab="sns"><em class="ti" aria-hidden="true">🎬</em>SNS · 영상</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact"><em class="ti" aria-hidden="true">✉️</em>문의</button>
+    </div>
+  </nav>
+
+  <!-- ══════════ 탭 1 · 명함 (기본 첫 화면) — 대표 명함 + 1줄 소개 + 대표 버튼 4개 ══════════ -->
+  <section class="tabpanel" id="panel-card" role="tabpanel" aria-labelledby="tabbtn-card" data-panel="card">
   <!-- ══════════ 맨 위 히어로: 진한 네이비·골드 명함 (og:image 실제 파일 = og-card.png 그대로) ══════════ -->
   <header class="hero" aria-label="이기복 명함">
     <h1 class="sr-only">이기복의 AI 실전교실 — AI 교수·작가·크리에이터</h1>
@@ -849,16 +944,34 @@
     </figure>
   </header>
 
-  <!-- ══════════ SNS 한 줄 바로가기 — 브랜드 원래 쨍한 색 (명함 바로 아래) ══════════ -->
-  <nav class="snsbar" aria-label="SNS 바로 가기">
-    <a class="sn-blog" href="https://blog.naver.com/leki9797" target="_blank" rel="noopener" aria-label="네이버 블로그"><em aria-hidden="true">📝</em> 블로그</a>
-    <a class="sn-yt" href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener" aria-label="유튜브 이기복 AI TV"><em aria-hidden="true">▶️</em> 유튜브</a>
-    <a class="sn-ig" href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener" aria-label="인스타그램"><em aria-hidden="true">📸</em> 인스타</a>
-    <a class="sn-fb" href="https://www.facebook.com/profile.php?id=100023731490515" target="_blank" rel="noopener" aria-label="페이스북"><em aria-hidden="true">👍</em> 페북</a>
-    <a class="sn-tt" href="https://www.tiktok.com/@user4878357659381" target="_blank" rel="noopener" aria-label="틱톡 TikTok @user4878357659381"><em aria-hidden="true">🎵</em> TikTok</a>
-    <a class="sn-kch" href="https://pf.kakao.com/_kwSDX" target="_blank" rel="noopener" aria-label="카카오톡 채널 이기복 AI 실전교실"><em aria-hidden="true">📢</em> 카톡채널</a>
-    <a class="sn-k1" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 오픈채팅"><em aria-hidden="true">💬</em> 카톡 1:1</a>
-  </nav>
+  <!-- ══════════ 소개 (3D 오피스 아래 · 이름·직함·한 줄 소개는 맨 위 명함에 이미 있어 중복 정리) ══════════ -->
+  <section class="about" aria-label="이기복 소개">
+    <p class="intro">AI를 처음 접하는 분도 그날 바로 써먹게.<br>제가 만든 책·무료 AI 앱·강의를 번호 순으로 모았습니다.</p>
+    <p class="soon">📚 《제미나이 왕초보 탈출기》 출간 예정 · 크라운출판사</p>
+  </section>
+
+    <!-- 자주 누르는 대표 버튼 4개 -->
+    <div class="quick" role="group" aria-label="대표 바로가기">
+      <a class="qbtn q-book" href="#tab=books"><em aria-hidden="true">📚</em>책 보러 가기</a>
+      <a class="qbtn q-kakao" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener"><em aria-hidden="true">💬</em>카톡 1:1 문의</a>
+      <a class="qbtn q-video" href="#tab=sns"><em aria-hidden="true">🎬</em>유튜브 · SNS</a>
+      <a class="qbtn q-office" href="https://kiboklee.github.io/office/?v=2" target="_blank" rel="noopener"><em aria-hidden="true">🏢</em>3D 가상 오피스</a>
+    </div>
+
+  <section class="livebar" aria-label="지금 시각과 업데이트 상태">
+    <div><span class="lb-live"><i aria-hidden="true"></i>LIVE</span><b>서울</b></div>
+    <div><b id="clock">--:--:--</b><span id="date">2026년 12월 13일 일요일</span></div>
+    <div><b id="upd">12.13</b><span>마지막 업데이트</span></div>
+  </section>
+
+  <section class="stats" aria-label="쇼룸 규모">
+    <div class="stat"><b>9</b><span>✨ 만든 것</span></div>
+    <div class="stat"><b>3</b><span>🧰 무료 AI 앱</span></div>
+    <div class="stat"><b>13</b><span>📚 지은 책</span></div>
+    <div class="stat"><b>4</b><span>🎬 유튜브 채널</span></div>
+  </section>
+
+  
 
   <!-- ══════════ 3D AI 가상 오피스 · 입장 없이 바로 (명함·SNS 바로 아래) ══════════ -->
   <section class="o3d" aria-labelledby="o3d-t">
@@ -877,12 +990,35 @@
     <p class="o3d-note" id="o3dNote">스크롤하여 다른 내용 보기 · 3D 조작은 탭 또는 '전체화면 ↗'</p>
   </section>
 
-  <!-- ══════════ 소개 (3D 오피스 아래 · 이름·직함·한 줄 소개는 맨 위 명함에 이미 있어 중복 정리) ══════════ -->
-  <section class="about" aria-label="이기복 소개">
-    <p class="intro">AI를 처음 접하는 분도 그날 바로 써먹게.<br>제가 만든 책·무료 AI 앱·강의를 번호 순으로 모았습니다.</p>
-    <p class="soon">📚 《제미나이 왕초보 탈출기》 출간 예정 · 크라운출판사</p>
+  <section class="career" aria-labelledby="car-title">
+    <div class="sec-title"><h2 id="car-title">🏅 경력사항</h2><span></span></div>
+
+    <div class="block">
+      <h3>현)</h3>
+      <ul>
+        <li>인천시민대학 AI 시민교수</li>
+        <li>(전) ㈜지우티엔씨 대표</li>
+        <li>고려직업전문학교 교수</li>
+        <li>필리핀 GTCC대학교 객원교수</li>
+        <li>재단법인 국제평생교육개발원 교수</li>
+        <li>사단법인 국제유니버시티평생교육원 교수</li>
+        <li>사단법인 국제레크리에이션협회 교수</li>
+        <li>한국전문직업능력개발원 교수</li>
+        <li>대학교 외 AI 다수 출강</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>전)</h3>
+      <ul>
+        <li>국제라이온스협회 354-F지구 1지역부총재 역임</li>
+      </ul>
+    </div>
+  </section>
   </section>
 
+  <!-- ══════════ 탭 2 · 책 · 굿즈 — 책 13권 · 굿즈/전자책 샵 · 만든 것 ══════════ -->
+  <section class="tabpanel" id="panel-books" role="tabpanel" aria-labelledby="tabbtn-books" data-panel="books" hidden>
   <!-- ══════════ 흐르는 홍보 배너 · 뉴스 전광판 (3D 오피스 아래로) ══════════ -->
   <div class="ticker" role="region" aria-label="책과 무료 앱 홍보">
     <span class="tk-lb" aria-hidden="true"><i></i>NOW</span>
@@ -906,194 +1042,10 @@
     </div>
   </div>
 
-
-  <section class="livebar" aria-label="지금 시각과 업데이트 상태">
-    <div><span class="lb-live"><i aria-hidden="true"></i>LIVE</span><b>서울</b></div>
-    <div><b id="clock">--:--:--</b><span id="date">2026년 12월 13일 일요일</span></div>
-    <div><b id="upd">12.13</b><span>마지막 업데이트</span></div>
-  </section>
-
-  <section class="stats" aria-label="쇼룸 규모">
-    <div class="stat"><b>9</b><span>✨ 만든 것</span></div>
-    <div class="stat"><b>3</b><span>🧰 무료 AI 앱</span></div>
-    <div class="stat"><b>13</b><span>📚 지은 책</span></div>
-    <div class="stat"><b>1</b><span>🎬 유튜브 채널</span></div>
-  </section>
-
-  
-  <!-- ══════════ 강의 요청서 상단 배너 ══════════ -->
-  <section style="margin:18px 0 6px;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#FFF8E1 100%);border:1.5px solid #D4AF37;text-align:center;box-shadow:0 1px 2px rgba(11,31,58,.05),0 16px 34px -20px rgba(11,31,58,.32),0 6px 16px -12px rgba(212,175,55,.45);">
-    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#7D5F17;letter-spacing:.05em;">🏛️ 기관 · 복지관 · 문화센터 · 기업 출강</p>
-    <h3 style="margin:0 0 10px;font-family:'Noto Serif KR',Batang,serif;font-size:17px;font-weight:700;color:#0B1F3A;">🎓 이기복 교수의 AI 실전 강의 신청·요청서</h3>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-      <a href="https://kiboklee.github.io/class/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#F5D77F,#D4AF37);color:#0B1F3A;border:1px solid #B8860B;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(212,175,55,.65);">
-        📝 온라인 강의 요청서 작성하기 →
-      </a>
-      <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#FEE500;color:#191919;border:1px solid #E6CE00;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(230,206,0,.55);">
-        💬 카카오톡 1:1 문의하기
-      </a>
-      <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#1D4ED8,#1E3A8A);color:#ffffff;border:1.5px solid #1E3A8A;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -6px rgba(30,58,138,.60);">
-        👥 AI 실전·수익화 단골방
-      </a>
-    </div>
-  </section>
-<nav class="nav" aria-label="바로 가기">
-    <a href="#work"><em aria-hidden="true">🆕</em> 만든 것</a>
-    <a href="#books"><em aria-hidden="true">📚</em> 책</a>
-    <a href="#video"><em aria-hidden="true">🎬</em> 영상</a>
-    <a href="#guestbook"><em aria-hidden="true">✍️</em> 방명록</a>
-    <a href="#contact"><em aria-hidden="true">✉️</em> 문의</a>
-  </nav>
-
-  <!-- ══════════ 만든 것 (번호 순) ══════════ -->
-  <section class="sec" id="work" aria-labelledby="h-work">
-    <div class="sec-head">
-      <span class="sec-no">01</span>
-      <h2 id="h-work">🆕 만든 것</h2>
-      <span class="sec-cnt" id="workCount">9개</span>
-    </div>
-    <p class="sec-sub">1번이 가장 최근에 만든 것입니다. 누르면 바로 열립니다.</p>
-
-    <div class="filters" role="group" aria-label="종류별로 보기">
-      <button class="filter" type="button" data-f="all" aria-pressed="true">✨ 전체<span class="n">9</span></button>
-      <button class="filter" type="button" data-f="app" aria-pressed="false">📱 앱<span class="n">3</span></button>
-      <button class="filter" type="button" data-f="book" aria-pressed="false">📚 책<span class="n">3</span></button>
-      <button class="filter" type="button" data-f="tool" aria-pressed="false">🧰 공간·도구<span class="n">3</span></button>
-    </div>
-
-    <ol class="timeline">
-      <li class="tl new feat rv" data-type="tool">
-        <div class="tl-no"><b>1</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/cafe-studio/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">🎨</span>
-          <span class="tl-tx">
-            <span class="tl-name">보따리 아뜨리에 스튜디오<span class="k k-studio">✨ 무료 스튜디오</span></span>
-            <span class="tl-desc">내 사진·스티커로 1분 카톡 엽서·이모티콘 만들기</span>
-            <span class="tl-meta">무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-        <div class="goods-links">
-          <a class="sub-link goods-link" href="https://www.redbubble.com/people/kiboklee/shop" target="_blank" rel="noopener">🛍️ 보따리 아뜨리에 굿즈 매장 (레드버블) · 스티커·머그컵·액자 등 13종 판매 중 ↗</a>
-          <a class="sub-link goods-link mp" href="https://marpple.shop/kr/bokstudio" target="_blank" rel="noopener">🛍️ 마플샵 굿즈 매장 (복스튜디오 · 10종) ↗</a>
-          <a class="sub-link goods-link cs" href="https://cshop.naver.com/ailife_pick" target="_blank" rel="noopener">🛍️ AI 라이프 샵 (네이버 크리에이터샵 · 작가 추천 실용템 5개 컬렉션) ↗</a>
-          <a class="sub-link goods-link lp" href="https://www.latpeed.com/stores/TEBWt" target="_blank" rel="noopener">⚡ 래피드 스토어 (이기복의 스페이스 · 24시간 전자책 11개 상품 판매 중) ↗</a>
-          <a class="sub-link goods-link km" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">💼 크몽 AI 서비스·1:1 세팅 (4개 승인 · 업무 세팅·웹앱·AI 코칭·쇼츠/블로그) ↗</a>
-        </div>
-      </li>
-
-      <li class="tl rv" data-type="tool">
-        <div class="tl-no"><b>2</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/office/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">🏢</span>
-          <span class="tl-tx">
-            <span class="tl-name">3D AI 가상 오피스<span class="k k-space">공간</span></span>
-            <span class="tl-desc">아바타로 걸어 다니며 앱 5종 체험 · 책·강의 상담</span>
-            <span class="tl-meta">설치 없이 24시간 OPEN</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="tool">
-        <div class="tl-no"><b>3</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/qr-link/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">🔗</span>
-          <span class="tl-tx">
-            <span class="tl-name">단축 URL · QR 스튜디오<span class="k k-tool">도구</span></span>
-            <span class="tl-desc">긴 주소를 짧게, QR 코드를 바로 만들기</span>
-            <span class="tl-meta">무료 · 가입 없음 · 기록은 내 폰에만</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="book">
-        <div class="tl-no"><b>4</b></div>
-        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
-          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/garden.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
-          <span class="tl-tx">
-            <span class="tl-name">《할머니의 비밀 정원》<span class="k k-book">책</span></span>
-            <span class="tl-desc">사계절 기억 여행 · 컬러링북 2권</span>
-            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 114쪽 · 도안 50장 · 13,900원</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="book">
-        <div class="tl-no"><b>5</b></div>
-        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
-          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/coloring.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
-          <span class="tl-tx">
-            <span class="tl-name">《마음을 채우는 컬러링북》<span class="k k-book">책</span></span>
-            <span class="tl-desc">시니어 컬러링북 1권 · 하루 한 장</span>
-            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 A4 114쪽 · 도안 50장 · 13,900원</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="app">
-        <div class="tl-no"><b>6</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/procurement-quiz/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">📑</span>
-          <span class="tl-tx">
-            <span class="tl-name">공공조달관리사 모의고사<span class="k k-app">앱</span></span>
-            <span class="tl-desc">필기·실기 모의고사와 암기카드</span>
-            <span class="tl-meta">무료 · 법령 조문과 출제기준으로 새로 씀</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="app">
-        <div class="tl-no"><b>7</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/coloring-book/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">🎨</span>
-          <span class="tl-tx">
-            <span class="tl-name">시니어 컬러링북<span class="k k-app">앱</span></span>
-            <span class="tl-desc">도안 100가지를 손끝으로 콕 찍어 칠하기</span>
-            <span class="tl-meta">무료 · 저장 가능 · 설치 없음</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="app">
-        <div class="tl-no"><b>8</b></div>
-        <a class="tl-card" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
-          <span class="tl-ico" aria-hidden="true">🚀</span>
-          <span class="tl-tx">
-            <span class="tl-name">라이브핏 AI<span class="k k-app">앱</span></span>
-            <span class="tl-desc">내 상품 한 편 정하고, 대본과 판매 기록까지</span>
-            <span class="tl-meta">무료 · 소상공인 첫 판매 준비</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-
-      <li class="tl rv" data-type="book">
-        <div class="tl-no"><b>9</b></div>
-        <a class="tl-card" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
-          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/auto.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
-          <span class="tl-tx">
-            <span class="tl-name">《나만의 AI 자동비서 만들기》<span class="k k-book">책</span></span>
-            <span class="tl-desc">코딩 없이 업무 자동화 · 이기복·정종운 공저</span>
-            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 예스24 전자책 · 10,000원</span>
-          </span>
-          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
-        </a>
-      </li>
-    </ol>
-
-    <p class="note">1번이 가장 최근에 만든 것입니다. 새로 만든 것이 생기면 1번으로 올라옵니다. 책 13권 전체와 출간 준비 중인 책은 아래 📚 책에서 보실 수 있습니다.</p>
-  </section>
-
   <!-- ══════════ 책 ══════════ -->
   <section class="sec" id="books" aria-labelledby="h-books">
     <div class="sec-head">
-      <span class="sec-no">02</span>
+      <span class="sec-no">01</span>
       <h2 id="h-books">📚 책 <span class="hb">13권</span></h2>
       <span class="sec-cnt">확인 완료</span>
     </div>
@@ -1267,16 +1219,258 @@
     <p class="note">새 책이 출간되면 표지와 구매 링크를 달아 이 목록에 바로 올립니다. 책을 통째로 만들고 싶으시면 <a href="#contact" style="color:var(--gold-soft)">문의</a>로 원고만 보내 주세요.</p>
   </section>
 
-  <!-- ══════════ 영상 ══════════ -->
-  <section class="sec" id="video" aria-labelledby="h-video">
+  <!-- ══════════ 굿즈 · 전자책 샵 ══════════ -->
+  <section class="sec" id="shops" aria-labelledby="h-shops">
     <div class="sec-head">
-      <span class="sec-no">03</span>
-      <h2 id="h-video">🎬 유튜브 채널 <span class="hb">1개</span></h2>
-      <span class="sec-cnt">확인 완료</span>
+      <span class="sec-no">02</span>
+      <h2 id="h-shops">🛍️ 굿즈 · 전자책 샵</h2>
+      <span class="sec-cnt">바로 구매</span>
     </div>
-    <p class="sec-sub">AI 강의·책·실전 활용 팁을 짧고 쉽게 올려 드리는 공식 유튜브 채널입니다.</p>
+    <p class="sec-sub">굿즈·전자책·AI 서비스를 파는 공식 매장입니다. 카드를 누르면 바로 열립니다.</p>
 
     <div class="stack">
+      <a class="card" href="https://www.redbubble.com/people/kiboklee/shop" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🛍️</span>
+        <span class="tx">
+          <span class="tt">보따리 아뜨리에 굿즈 매장 (레드버블)</span>
+          <span class="ss">스티커·머그컵·액자 등 13종 판매 중</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card" href="https://marpple.shop/kr/bokstudio" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎁</span>
+        <span class="tx">
+          <span class="tt">마플샵 「복스튜디오」</span>
+          <span class="ss">엽서·스티커·머그·에코백 · 10종 판매 중</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card" href="https://cshop.naver.com/ailife_pick" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🟢</span>
+        <span class="tx">
+          <span class="tt">네이버 AI 라이프 샵 (크리에이터샵)</span>
+          <span class="ss">작가 추천 실용템 5개 컬렉션 · 구매·결제는 네이버에서</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card" href="https://www.latpeed.com/stores/TEBWt" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">⚡</span>
+        <span class="tx">
+          <span class="tt">래피드 스토어 (이기복의 스페이스)</span>
+          <span class="ss">24시간 전자책 11개 상품 판매 중</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">💼</span>
+        <span class="tx">
+          <span class="tt">크몽 AI 서비스 · 1:1 세팅</span>
+          <span class="ss">4개 승인 · 업무 세팅·웹앱·AI 코칭·쇼츠/블로그</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <div class="card plain">
+        <span class="ic" aria-hidden="true">🛒</span>
+        <span class="tx">
+          <span class="tt">네이버 스마트스토어</span>
+          <span class="ss">첫 상품 「AI 에이전트 실전 패키지」 24,900원 · 공개 주소 확인 중</span>
+        </span>
+      </div>
+    </div>
+    <p class="note">스마트스토어는 판매자 승인 뒤 첫 상품을 올렸습니다. 공개 상품 주소가 확인되면 이곳에 바로 연결합니다. 책은 위 📚 책 목록의 부크크·아마존(영문판)·예스24 카드를 눌러 구매할 수 있습니다.</p>
+  </section>
+
+  <!-- ══════════ 만든 것 (번호 순) ══════════ -->
+  <section class="sec" id="work" aria-labelledby="h-work">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 id="h-work">🆕 만든 것</h2>
+      <span class="sec-cnt" id="workCount">9개</span>
+    </div>
+    <p class="sec-sub">1번이 가장 최근에 만든 것입니다. 누르면 바로 열립니다.</p>
+
+    <div class="filters" role="group" aria-label="종류별로 보기">
+      <button class="filter" type="button" data-f="all" aria-pressed="true">✨ 전체<span class="n">9</span></button>
+      <button class="filter" type="button" data-f="app" aria-pressed="false">📱 앱<span class="n">3</span></button>
+      <button class="filter" type="button" data-f="book" aria-pressed="false">📚 책<span class="n">3</span></button>
+      <button class="filter" type="button" data-f="tool" aria-pressed="false">🧰 공간·도구<span class="n">3</span></button>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl new feat rv" data-type="tool">
+        <div class="tl-no"><b>1</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/cafe-studio/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🎨</span>
+          <span class="tl-tx">
+            <span class="tl-name">보따리 아뜨리에 스튜디오<span class="k k-studio">✨ 무료 스튜디오</span></span>
+            <span class="tl-desc">내 사진·스티커로 1분 카톡 엽서·이모티콘 만들기</span>
+            <span class="tl-meta">무료 체험 · 설치·로그인 없음 · 사진은 폰 안에서만</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+        <div class="goods-links">
+          <a class="sub-link goods-link" href="https://www.redbubble.com/people/kiboklee/shop" target="_blank" rel="noopener">🛍️ 보따리 아뜨리에 굿즈 매장 (레드버블) · 스티커·머그컵·액자 등 13종 판매 중 ↗</a>
+          <a class="sub-link goods-link mp" href="https://marpple.shop/kr/bokstudio" target="_blank" rel="noopener">🛍️ 마플샵 굿즈 매장 (복스튜디오 · 10종) ↗</a>
+          <a class="sub-link goods-link cs" href="https://cshop.naver.com/ailife_pick" target="_blank" rel="noopener">🛍️ AI 라이프 샵 (네이버 크리에이터샵 · 작가 추천 실용템 5개 컬렉션) ↗</a>
+          <a class="sub-link goods-link lp" href="https://www.latpeed.com/stores/TEBWt" target="_blank" rel="noopener">⚡ 래피드 스토어 (이기복의 스페이스 · 24시간 전자책 11개 상품 판매 중) ↗</a>
+          <a class="sub-link goods-link km" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">💼 크몽 AI 서비스·1:1 세팅 (4개 승인 · 업무 세팅·웹앱·AI 코칭·쇼츠/블로그) ↗</a>
+        </div>
+      </li>
+
+      <li class="tl rv" data-type="tool">
+        <div class="tl-no"><b>2</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/office/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🏢</span>
+          <span class="tl-tx">
+            <span class="tl-name">3D AI 가상 오피스<span class="k k-space">공간</span></span>
+            <span class="tl-desc">아바타로 걸어 다니며 앱 5종 체험 · 책·강의 상담</span>
+            <span class="tl-meta">설치 없이 24시간 OPEN</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="tool">
+        <div class="tl-no"><b>3</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/qr-link/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🔗</span>
+          <span class="tl-tx">
+            <span class="tl-name">단축 URL · QR 스튜디오<span class="k k-tool">도구</span></span>
+            <span class="tl-desc">긴 주소를 짧게, QR 코드를 바로 만들기</span>
+            <span class="tl-meta">무료 · 가입 없음 · 기록은 내 폰에만</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>4</b></div>
+        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b190b6a9b4c75776a466821" target="_blank" rel="noopener">
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/garden.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+          <span class="tl-tx">
+            <span class="tl-name">《할머니의 비밀 정원》<span class="k k-book">책</span></span>
+            <span class="tl-desc">사계절 기억 여행 · 컬러링북 2권</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 114쪽 · 도안 50장 · 13,900원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>5</b></div>
+        <a class="tl-card" href="https://bookk.co.kr/bookStore/6b18011762b504ee68e08439" target="_blank" rel="noopener">
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/coloring.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+          <span class="tl-tx">
+            <span class="tl-name">《마음을 채우는 컬러링북》<span class="k k-book">책</span></span>
+            <span class="tl-desc">시니어 컬러링북 1권 · 하루 한 장</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 종이책 A4 114쪽 · 도안 50장 · 13,900원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>6</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/procurement-quiz/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">📑</span>
+          <span class="tl-tx">
+            <span class="tl-name">공공조달관리사 모의고사<span class="k k-app">앱</span></span>
+            <span class="tl-desc">필기·실기 모의고사와 암기카드</span>
+            <span class="tl-meta">무료 · 법령 조문과 출제기준으로 새로 씀</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>7</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/coloring-book/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🎨</span>
+          <span class="tl-tx">
+            <span class="tl-name">시니어 컬러링북<span class="k k-app">앱</span></span>
+            <span class="tl-desc">도안 100가지를 손끝으로 콕 찍어 칠하기</span>
+            <span class="tl-meta">무료 · 저장 가능 · 설치 없음</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="app">
+        <div class="tl-no"><b>8</b></div>
+        <a class="tl-card" href="https://kiboklee.github.io/livefit-ai/" target="_blank" rel="noopener">
+          <span class="tl-ico" aria-hidden="true">🚀</span>
+          <span class="tl-tx">
+            <span class="tl-name">라이브핏 AI<span class="k k-app">앱</span></span>
+            <span class="tl-desc">내 상품 한 편 정하고, 대본과 판매 기록까지</span>
+            <span class="tl-meta">무료 · 소상공인 첫 판매 준비</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+
+      <li class="tl rv" data-type="book">
+        <div class="tl-no"><b>9</b></div>
+        <a class="tl-card" href="https://www.yes24.com/product/goods/201371303" target="_blank" rel="noopener">
+          <span class="bc tl" aria-hidden="true"><span class="bc-in"><span class="bc-front"><img src="books/covers/auto.webp" width="44" height="60" alt="" loading="lazy" decoding="async"></span><i class="bc-pages"></i><i class="bc-spine"></i></span></span>
+          <span class="tl-tx">
+            <span class="tl-name">《나만의 AI 자동비서 만들기》<span class="k k-book">책</span></span>
+            <span class="tl-desc">코딩 없이 업무 자동화 · 이기복·정종운 공저</span>
+            <span class="tl-meta"><span class="sale">✨ 판매중</span> · 예스24 전자책 · 10,000원</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </li>
+    </ol>
+
+    <p class="note">1번이 가장 최근에 만든 것입니다. 새로 만든 것이 생기면 1번으로 올라옵니다. 책 13권 전체와 출간 준비 중인 책은 위 📚 책 목록에서 보실 수 있습니다.</p>
+  </section>
+  </section>
+
+  <!-- ══════════ 탭 3 · SNS · 영상 ══════════ -->
+  <section class="tabpanel" id="panel-sns" role="tabpanel" aria-labelledby="tabbtn-sns" data-panel="sns" hidden>
+    <div class="tabhead">
+      <span class="kicker">SNS · 영상</span>
+      <h2 id="h-sns">🎬 SNS · 영상</h2>
+      <p>AI 강의·책·실전 활용 팁을 짧고 쉽게 올려 드리는 공식 유튜브 4채널과 SNS입니다. 브랜드 색 칩을 누르면 바로 열립니다.</p>
+    </div>
+
+    <nav class="snsbar" aria-label="SNS 바로 가기">
+      <a class="sn-blog" href="https://blog.naver.com/leki9797" target="_blank" rel="noopener" aria-label="네이버 블로그"><em aria-hidden="true">📝</em> 블로그</a>
+      <a class="sn-yt" href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener" aria-label="유튜브 이기복 AI TV"><em aria-hidden="true">▶️</em> 유튜브</a>
+      <a class="sn-ig" href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener" aria-label="인스타그램"><em aria-hidden="true">📸</em> 인스타</a>
+      <a class="sn-fb" href="https://www.facebook.com/profile.php?id=100023731490515" target="_blank" rel="noopener" aria-label="페이스북"><em aria-hidden="true">👍</em> 페북</a>
+      <a class="sn-th" href="https://www.threads.com/@leki975997" target="_blank" rel="noopener" aria-label="스레드 Threads @leki975997"><em aria-hidden="true">🧵</em> 스레드</a>
+      <a class="sn-tt" href="https://www.tiktok.com/@user4878357659381" target="_blank" rel="noopener" aria-label="틱톡 TikTok @user4878357659381"><em aria-hidden="true">🎵</em> TikTok</a>
+      <a class="sn-kch" href="https://pf.kakao.com/_kwSDX" target="_blank" rel="noopener" aria-label="카카오톡 채널 이기복 AI 실전교실"><em aria-hidden="true">📢</em> 카톡채널</a>
+      <a class="sn-k1" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 오픈채팅"><em aria-hidden="true">💬</em> 카톡 1:1</a>
+    </nav>
+
+    <div class="grp"><span>▶️ 유튜브 채널 · 4채널</span><i></i></div>
+    <div class="stack">
+      <a class="card vid" href="https://www.youtube.com/@달빛극장-i1e" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎭</span>
+        <span class="tx">
+          <span class="tt">달빛극장</span>
+          <span class="ss">2~3인 대화식 사극 야담 · 매일 18:00</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card vid" href="https://www.youtube.com/@권투깨알일기" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🥊</span>
+        <span class="tx">
+          <span class="tt">권투 깨알일기</span>
+          <span class="ss">코치와 관원의 권투 깨알 이야기 · 매일 11:00</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
+      <a class="card vid" href="https://www.youtube.com/@인생멜로디-q6d" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎵</span>
+        <span class="tx">
+          <span class="tt">인생멜로디</span>
+          <span class="ss">4060 세대를 위한 창작곡 · 음악 영상</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </a>
       <a class="card vid" href="https://www.youtube.com/@AI_Senior_School" target="_blank" rel="noopener">
         <span class="ic" aria-hidden="true">📺</span>
         <span class="tx">
@@ -1287,9 +1481,15 @@
       </a>
     </div>
 
-    <p class="note">채널 이름과 주소는 유튜브에서 직접 확인한 값입니다.</p>
-
+    <div class="grp"><span>📣 SNS 채널</span><i></i></div>
     <div class="sns">
+      <a class="card" href="https://blog.naver.com/leki9797" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">📝</span>
+        <span class="tx">
+          <span class="tt">네이버 블로그</span>
+          <span class="ss">@leki9797</span>
+        </span>
+      </a>
       <a class="card" href="https://www.instagram.com/leki975997/" target="_blank" rel="noopener">
         <span class="ic" aria-hidden="true">📸</span>
         <span class="tx">
@@ -1304,8 +1504,117 @@
           <span class="ss">강의 소식과 일상</span>
         </span>
       </a>
+      <a class="card" href="https://www.threads.com/@leki975997" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🧵</span>
+        <span class="tx">
+          <span class="tt">스레드 Threads</span>
+          <span class="ss">@leki975997</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.tiktok.com/@user4878357659381" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎵</span>
+        <span class="tx">
+          <span class="tt">틱톡 TikTok</span>
+          <span class="ss">@user4878357659381 · 닉네임 베라</span>
+        </span>
+      </a>
+      <a class="card" href="https://pf.kakao.com/_kwSDX" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">📢</span>
+        <span class="tx">
+          <span class="tt">카카오톡 채널</span>
+          <span class="ss">이기복 AI 실전교실</span>
+        </span>
+      </a>
+    </div>
+
+    <p class="note">채널 이름과 주소는 유튜브에서 직접 확인한 값입니다. SNS 주소도 각 플랫폼에서 직접 확인한 것입니다. 틱톡 소개글: “1분 만에 마스터하는 AI &amp; 글로벌 트렌드 / 지루함은 빼고 유익함만 배달하는 교수님”.</p>
+  </section>
+
+  <!-- ══════════ 탭 4 · 문의 — 카톡 1:1 · 강의 요청서 · 지우컨설팅 · 3D 오피스 · 방명록 ══════════ -->
+  <section class="tabpanel" id="panel-contact" role="tabpanel" aria-labelledby="tabbtn-contact" data-panel="contact" hidden>
+    <div class="tabhead">
+      <span class="kicker">문의</span>
+      <h2 id="h-contact-top">✉️ 문의 · 강의 · 제작 상담</h2>
+      <p>강의·특강·출간·대행 문의는 카카오톡 1:1 오픈채팅이나 메일로 남겨 주세요. 빠르게 답장 드립니다.</p>
+    </div>
+
+  <!-- ══════════ 문의 ══════════ -->
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      강의·제작 문의
+    </h2>
+    <p>일반인·소상공인·시니어·AI 초보자 등 모든 분들을 위한 AI 실전 강의, 책·앱 제작. 인천·서울·경기 어디든 찾아갑니다. 카카오톡 1:1 문의·AI 실전 단골방이나 메일로 편하게 주세요.</p>
+    <div class="acts">
+      <a class="act kakao wide" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">
+        💬 카카오톡 1:1 문의하기
+      </a>
+      <a class="act room wide" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">
+        👥 AI 실전·수익화 단골방
+      </a>
+      <a class="act kmong wide" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">
+        💼 크몽 AI 서비스 4개 판매중 · 1:1 세팅 보기 ↗
+      </a>
+      <a class="act" href="mailto:leki975988@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><polyline points="3 6.5 12 13 21 6.5"/></svg>
+        메일 보내기
+      </a>
+      <button class="act" type="button" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.8"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.2"/></svg>
+        카톡으로 공유
+      </button>
+      <a class="act wide slim" href="/contact.vcf" download="이기복_연락처.vcf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 20h16"/></svg>
+        연락처 저장
+      </a>
+    </div>
+    <p class="gb-to"><a href="#guestbook">✍️ 방명록·문의 폼에 바로 남기기 →</a></p>
+  </section>
+
+  <!-- ══════════ 강의 요청서 상단 배너 ══════════ -->
+  <section style="margin:18px 0 6px;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#FFF8E1 100%);border:1.5px solid #D4AF37;text-align:center;box-shadow:0 1px 2px rgba(11,31,58,.05),0 16px 34px -20px rgba(11,31,58,.32),0 6px 16px -12px rgba(212,175,55,.45);">
+    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#7D5F17;letter-spacing:.05em;">🏛️ 기관 · 복지관 · 문화센터 · 기업 출강</p>
+    <h3 style="margin:0 0 10px;font-family:'Noto Serif KR',Batang,serif;font-size:17px;font-weight:700;color:#0B1F3A;">🎓 이기복 교수의 AI 실전 강의 신청·요청서</h3>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://kiboklee.github.io/class/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#F5D77F,#D4AF37);color:#0B1F3A;border:1px solid #B8860B;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(212,175,55,.65);">
+        📝 온라인 강의 요청서 작성하기 →
+      </a>
+      <a href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#FEE500;color:#191919;border:1px solid #E6CE00;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px -6px rgba(230,206,0,.55);">
+        💬 카카오톡 1:1 문의하기
+      </a>
+      <a href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#1D4ED8,#1E3A8A);color:#ffffff;border:1.5px solid #1E3A8A;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -6px rgba(30,58,138,.60);">
+        👥 AI 실전·수익화 단골방
+      </a>
     </div>
   </section>
+
+    <!-- ══════════ 함께 보기 — 지우컨설팅 · 3D 오피스 ══════════ -->
+    <section class="sec" id="more-links" aria-labelledby="h-more-links">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="h-more-links">🔗 함께 보기</h2>
+        <span class="sec-cnt">바로 열림</span>
+      </div>
+      <p class="sec-sub">지우컨설팅 공식 홈페이지와 3D 가상 오피스입니다.</p>
+      <div class="stack">
+        <a class="card" href="https://kiboklee.github.io/jiwoo-consulting/" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">🏢</span>
+          <span class="tx">
+            <span class="tt">지우컨설팅 홈페이지</span>
+            <span class="ss">AI 교육·앱 외주·컨설팅 공식 홈페이지 (서비스·포트폴리오·문의)</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+        <a class="card" href="https://kiboklee.github.io/office/?v=2" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">🕹️</span>
+          <span class="tx">
+            <span class="tt">3D AI 가상 오피스</span>
+            <span class="ss">아바타로 걸어 들어가 앱 5종 체험 · 책·강의 상담 · 24시간 OPEN</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </a>
+      </div>
+    </section>
 
   <!-- ══════════ 방명록 · 강의/상담 문의 ══════════ -->
   <section class="sec" id="guestbook" aria-labelledby="h-gb">
@@ -1363,64 +1672,6 @@
     <p class="gb-hint">‘문의 내용 복사’는 적으신 내용을 복사합니다. 위 <b>💬 카카오톡 1:1 문의하기</b>를 눌러 열린 대화방에 붙여 넣어 주세요.</p>
     <p class="note">방명록은 구글 설문지로 접수되어 이기복의 구글 계정에만 저장됩니다. 광고·홍보 글은 알리지 않고 지웁니다.</p>
   </section>
-
-  <!-- ══════════ 문의 ══════════ -->
-  <section class="contact" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      강의·제작 문의
-    </h2>
-    <p>일반인·소상공인·시니어·AI 초보자 등 모든 분들을 위한 AI 실전 강의, 책·앱 제작. 인천·서울·경기 어디든 찾아갑니다. 카카오톡 1:1 문의·AI 실전 단골방이나 메일로 편하게 주세요.</p>
-    <div class="acts">
-      <a class="act kakao wide" href="https://open.kakao.com/o/sTxg7QFi" target="_blank" rel="noopener">
-        💬 카카오톡 1:1 문의하기
-      </a>
-      <a class="act room wide" href="https://open.kakao.com/o/pHZjVtKi" target="_blank" rel="noopener">
-        👥 AI 실전·수익화 단골방
-      </a>
-      <a class="act kmong wide" href="https://kmong.com/@이기복AI" target="_blank" rel="noopener">
-        💼 크몽 AI 서비스 4개 판매중 · 1:1 세팅 보기 ↗
-      </a>
-      <a class="act" href="mailto:leki975988@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><polyline points="3 6.5 12 13 21 6.5"/></svg>
-        메일 보내기
-      </a>
-      <button class="act" type="button" id="shareBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.8"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.2"/></svg>
-        카톡으로 공유
-      </button>
-      <a class="act wide slim" href="/contact.vcf" download="이기복_연락처.vcf">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 20h16"/></svg>
-        연락처 저장
-      </a>
-    </div>
-    <p class="gb-to"><a href="#guestbook">✍️ 방명록·문의 폼에 바로 남기기 →</a></p>
-  </section>
-
-  <section class="career" aria-labelledby="car-title">
-    <div class="sec-title"><h2 id="car-title">🏅 경력사항</h2><span></span></div>
-
-    <div class="block">
-      <h3>현)</h3>
-      <ul>
-        <li>인천시민대학 AI 시민교수</li>
-        <li>(전) ㈜지우티엔씨 대표</li>
-        <li>고려직업전문학교 교수</li>
-        <li>필리핀 GTCC대학교 객원교수</li>
-        <li>재단법인 국제평생교육개발원 교수</li>
-        <li>사단법인 국제유니버시티평생교육원 교수</li>
-        <li>사단법인 국제레크리에이션협회 교수</li>
-        <li>한국전문직업능력개발원 교수</li>
-        <li>대학교 외 AI 다수 출강</li>
-      </ul>
-    </div>
-
-    <div class="block">
-      <h3>전)</h3>
-      <ul>
-        <li>국제라이온스협회 354-F지구 1지역부총재 역임</li>
-      </ul>
-    </div>
   </section>
 
   <div class="legal">
@@ -1445,6 +1696,69 @@
 <script>
 (function(){
   document.documentElement.classList.add('js');
+
+  /* ── 4칸 탭 (명함 / 책 · 굿즈 / SNS · 영상 / 문의) — 순수 JS 즉시 전환 + URL hash #tab=… ── */
+  var TAB_NAMES = ['card', 'books', 'sns', 'contact'];
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel'));
+  var OLD_HASH = { work: 'books', books: 'books', 'family-books': 'books', shops: 'books', video: 'sns', guestbook: 'contact', contact: 'contact' };
+  function showTab(name){
+    if (TAB_NAMES.indexOf(name) < 0) name = 'card';
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    tabPanels.forEach(function(p){
+      var on = p.getAttribute('data-panel') === name;
+      p.hidden = !on;
+      if (on){
+        Array.prototype.forEach.call(p.querySelectorAll('.rv'), function(el){ el.classList.add('on'); });
+      }
+    });
+  }
+  function tabFromHash(){
+    var h = (location.hash || '').replace(/^#/, '');
+    try { h = decodeURIComponent(h); } catch(e){}
+    var m = h.match(/^tab=([a-z]+)/);
+    if (m) return { tab: m[1], target: null };
+    if (OLD_HASH[h]) return { tab: OLD_HASH[h], target: (document.getElementById(h) ? h : null) };
+    return { tab: 'card', target: null };
+  }
+  function applyTabHash(scrollTop){
+    var r = tabFromHash();
+    showTab(r.tab);
+    if (r.target){
+      var el = document.getElementById(r.target);
+      if (el){ el.scrollIntoView({ block: 'start' }); return; }
+    }
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var name = b.getAttribute('data-tab');
+      if (location.hash === '#tab=' + name){ applyTabHash(true); }
+      else { location.hash = 'tab=' + name; }
+    });
+    b.addEventListener('keydown', function(e){
+      var i = TAB_NAMES.indexOf(b.getAttribute('data-tab')), n = -1;
+      if (e.key === 'ArrowRight') n = (i + 1) % TAB_NAMES.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + TAB_NAMES.length) % TAB_NAMES.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = TAB_NAMES.length - 1;
+      if (n >= 0){ e.preventDefault(); tabBtns[n].focus(); tabBtns[n].click(); }
+    });
+  });
+  window.addEventListener('hashchange', function(){
+    var r = tabFromHash();
+    showTab(r.tab);
+    if (r.target){
+      var el = document.getElementById(r.target);
+      if (el){ el.scrollIntoView({ block: 'start' }); return; }
+    }
+    window.scrollTo(0, 0);
+  });
+  applyTabHash(false);
 
   /* ── 공유 ─────────────────────────────── */
   var shareText = '이기복 · 공개 AI 쇼룸 (무료 AI 앱 3종 · 책 · 강의)';
@@ -1704,3 +2018,4 @@ window.openOfficeFull = openOfficeFull;
 </script>
 </body>
 </html>
+
